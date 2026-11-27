@@ -91,13 +91,72 @@ pub(crate) fn cpu_percent_between(previous: (u64, u64), current: (u64, u64)) -> 
         .then(|| (total.saturating_sub(idle) as f64 / total as f64 * 100.0).clamp(0.0, 100.0))
 }
 
+/// A handle that is created on first use and created again after a failure,
+/// so one refused initialisation never switches a safety reading off for good.
+/// `sysinfo` 0.40 made `System::new` fallible (it cannot fail on Windows or
+/// macOS today); a failure is remembered, reported once on stderr, and retried
+/// on the next sample.
+pub(crate) struct Lazy<T> {
+    value: Option<T>,
+    last_error: Option<String>,
+    reported: bool,
+}
+
+impl<T> Default for Lazy<T> {
+    fn default() -> Self {
+        Self {
+            value: None,
+            last_error: None,
+            reported: false,
+        }
+    }
+}
+
+impl<T> Lazy<T> {
+    /// The handle, created when missing. `None` means it could not be created
+    /// this time; callers report the reading as unknown, never as zero.
+    pub(crate) fn get_or_init<E: std::fmt::Display>(
+        &mut self,
+        what: &str,
+        init: impl FnOnce() -> Result<T, E>,
+    ) -> Option<&mut T> {
+        if self.value.is_none() {
+            match init() {
+                Ok(value) => {
+                    self.value = Some(value);
+                    self.last_error = None;
+                    self.reported = false;
+                }
+                Err(error) => {
+                    let message = error.to_string();
+                    if !std::mem::replace(&mut self.reported, true) {
+                        eprintln!(
+                            "Could not open the {what}: {message}. Its readings stay unknown until it recovers."
+                        );
+                    }
+                    self.last_error = Some(message);
+                }
+            }
+        }
+        self.value.as_mut()
+    }
+
+    /// Why the handle is unavailable right now, if it is.
+    pub(crate) fn last_error(&self) -> Option<&str> {
+        self.last_error.as_deref()
+    }
+}
+
 #[cfg(not(target_os = "linux"))]
 pub(crate) use probe::Probe;
 
 #[cfg(not(target_os = "linux"))]
 mod probe {
-    use super::{ProcessRow, GIB};
+    use super::{Lazy, ProcessRow, GIB};
     use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System};
+
+    /// What the log says when the OS counters cannot be opened.
+    const COUNTERS: &str = "operating-system resource counters";
 
     /// Host memory in GiB: (total, available, swap total, swap free).
     pub(crate) type HostMemory = (Option<f64>, Option<f64>, Option<f64>, Option<f64>);
@@ -105,7 +164,10 @@ mod probe {
     /// A long-lived `sysinfo` handle. CPU usage is a delta between two
     /// refreshes, so the handle must survive across samples.
     pub(crate) struct Probe {
-        system: System,
+        /// Created on first use and retried after a failure (`System::new`
+        /// is fallible since sysinfo 0.40), so a refusal never disables the
+        /// memory guard for the rest of the run.
+        system: Lazy<System>,
         #[cfg(not(windows))]
         cpu_primed: bool,
         #[cfg(windows)]
@@ -115,7 +177,7 @@ mod probe {
     impl Default for Probe {
         fn default() -> Self {
             Self {
-                system: System::new(),
+                system: Lazy::default(),
                 #[cfg(not(windows))]
                 cpu_primed: false,
                 #[cfg(windows)]
@@ -162,8 +224,11 @@ mod probe {
 
     impl Probe {
         pub(crate) fn memory(&mut self) -> HostMemory {
-            self.system.refresh_memory();
-            let total = self.system.total_memory();
+            let Some(system) = self.system.get_or_init(COUNTERS, System::new) else {
+                return (None, None, None, None);
+            };
+            system.refresh_memory();
+            let total = system.total_memory();
             if total == 0 {
                 // The OS refused to say; "unknown" is honest, "0 GiB free" would
                 // make the guard stop a healthy run.
@@ -171,9 +236,9 @@ mod probe {
             }
             (
                 Some(total as f64 / GIB),
-                Some(self.system.available_memory() as f64 / GIB),
-                Some(self.system.total_swap() as f64 / GIB),
-                Some(self.system.free_swap() as f64 / GIB),
+                Some(system.available_memory() as f64 / GIB),
+                Some(system.total_swap() as f64 / GIB),
+                Some(system.free_swap() as f64 / GIB),
             )
         }
 
@@ -188,20 +253,24 @@ mod probe {
             }
             #[cfg(not(windows))]
             {
-                self.system.refresh_cpu_usage();
+                let system = self.system.get_or_init(COUNTERS, System::new)?;
+                system.refresh_cpu_usage();
                 let primed = std::mem::replace(&mut self.cpu_primed, true);
-                primed.then(|| f64::from(self.system.global_cpu_usage()).clamp(0.0, 100.0))
+                primed.then(|| f64::from(system.global_cpu_usage()).clamp(0.0, 100.0))
             }
         }
 
         /// Every process with its parent and resident size.
         pub(crate) fn processes(&mut self) -> Vec<ProcessRow> {
-            self.system.refresh_processes_specifics(
+            let Some(system) = self.system.get_or_init(COUNTERS, System::new) else {
+                return Vec::new();
+            };
+            system.refresh_processes_specifics(
                 ProcessesToUpdate::All,
                 true,
                 ProcessRefreshKind::nothing().with_memory(),
             );
-            self.system
+            system
                 .processes()
                 .iter()
                 .map(|(pid, process)| ProcessRow {
@@ -218,6 +287,50 @@ mod probe {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_failed_handle_is_retried_then_kept_once_it_opens() {
+        let mut lazy: Lazy<u32> = Lazy::default();
+        let mut attempts = 0;
+
+        let first = lazy.get_or_init("test counters", || {
+            attempts += 1;
+            Err::<u32, _>("refused")
+        });
+        assert!(first.is_none(), "a refusal reads as unknown, not as zero");
+        assert_eq!(lazy.last_error(), Some("refused"));
+
+        let second = lazy.get_or_init("test counters", || {
+            attempts += 1;
+            Ok::<u32, &str>(7)
+        });
+        assert_eq!(second.copied(), Some(7), "the next sample recovers");
+        assert_eq!(lazy.last_error(), None);
+
+        let third = lazy.get_or_init("test counters", || {
+            attempts += 1;
+            Err::<u32, _>("must not run again")
+        });
+        assert_eq!(third.copied(), Some(7), "an open handle is never recreated");
+        assert_eq!(attempts, 2);
+    }
+
+    #[test]
+    fn a_new_failure_after_recovery_is_reported_again() {
+        let mut lazy: Lazy<u32> = Lazy::default();
+        assert!(lazy
+            .get_or_init("test counters", || Err::<u32, _>("first"))
+            .is_none());
+        assert!(lazy.reported);
+        assert!(lazy
+            .get_or_init("test counters", || Err::<u32, _>("second"))
+            .is_none());
+        assert_eq!(lazy.last_error(), Some("second"));
+        assert!(lazy
+            .get_or_init("test counters", || Ok::<u32, &str>(1))
+            .is_some());
+        assert!(!lazy.reported, "recovery re-arms the one-time report");
+    }
 
     fn row(pid: u32, parent: Option<u32>, name: &str, rss_mib: u64) -> ProcessRow {
         ProcessRow {

@@ -8,6 +8,13 @@ The GUI, CLI, MCP server, queue, and metadata workflows are intended to be
 available on Linux, Windows, and macOS. Host setup, app-data locations, and
 installer formats are platform adapters; see the [platform support contract](PLATFORM-SUPPORT.md).
 
+One button installs and updates everything the app needs. It asks for your
+administrator password once on Linux, for one approval on Windows, and for
+nothing on macOS (Homebrew runs as you). The same plan is available from the
+CLI (`json provision-plan`, then `json provision --confirm`) and MCP.
+
+<p align="center"><img src="screenshots/HEVC-Rebuild-Studio-setup.png" alt="The Install and update everything dialog listing packages to install and update and the HDR10+ helper" width="520" /></p>
+
 Required for a full rebuild:
 
 - FFmpeg and FFprobe with the required x264/x265 encoders.

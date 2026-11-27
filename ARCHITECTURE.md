@@ -9,9 +9,9 @@ Every tracked or non-ignored project file (except the derived `ARCHITECTURE.md` 
 
 | Measure | Value |
 |---|---|
-| Files | 587 |
-| Text lines | 231,178 |
-| Size on disk | 17068.7 KiB |
+| Files | 588 |
+| Text lines | 230,783 |
+| Size on disk | 16898.8 KiB |
 | Files marked for legacy cleanup | 0 |
 | Files over their advisory line budget | 1 |
 
@@ -27,7 +27,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `/`
 
-16 files · 1,949 lines · 228.7 KiB
+15 files · 945 lines · 37.1 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -35,15 +35,14 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `.gitignore` | 82 | 1.2 KiB | Ignore rules: build output, dependencies, local notes (MEMORY.md, todos.md), artifact drop, credentials. |
 | `.mcp.json` | 8 | 130 B | Claude Code project MCP servers: the local Svelte MCP (svelte-autofixer, docs). |
 | `.nvmrc` | 1 | 8 B | Recommended Node LTS for builds. |
-| `AGENTS.md` | 178 | 9.0 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
-| `CHANGELOG.md` | 54 | 4.2 KiB | User-facing changes since the last published release. |
+| `AGENTS.md` | 179 | 9.1 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
+| `CHANGELOG.md` | 67 | 5.7 KiB | User-facing changes since the last published release. |
 | `CLAUDE.md` | 15 | 821 B | Entry point for Claude: follow AGENTS.md; lists the checks to run before reporting work. |
 | `install.sh` | 78 | 2.4 KiB | Linux source installer that builds and installs the native Rust/Tauri executable. |
 | `LICENSE` | 133 | 4.5 KiB | PolyForm Noncommercial 1.0.0 license text. |
-| `MEMORY.md` | 879 | 184.1 KiB | Local, git-ignored session memory and acceptance evidence. |
 | `package.json` | 25 | 1.0 KiB | Root package manifest for repository-level scripts (architecture map, release checks). |
-| `pnpm-lock.yaml` | 167 | 4.6 KiB | Root lockfile for repository-level scripts. |
-| `README.md` | 291 | 15.0 KiB | Public README: install, CLI/MCP/GUI usage, verified outputs. |
+| `pnpm-lock.yaml` | 186 | 5.2 KiB | Root lockfile for repository-level scripts. |
+| `README.md` | 133 | 5.4 KiB | Short public README: features, install, quick use, modes, safety and a map to docs/. |
 | `todos.md` | 15 | 1.1 KiB | Tracked backlog of unscheduled feature ideas (interactive tutorial guide). |
 | `uninstall.sh` | 18 | 502 B | Linux launcher uninstaller that preserves application data. |
 | `VERSION` | 1 | 6 B | Single-line product version; keep aligned with package.json, Cargo.toml and tauri.conf.json. |
@@ -66,11 +65,11 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `.github/workflows/`
 
-2 files · 455 lines · 17.1 KiB
+2 files · 456 lines · 17.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `ci.yml` | 248 | 8.6 KiB | CI: source gates (Rust fmt/clippy/tests, frontend check, browser contracts) on every push and pull request. |
+| `ci.yml` | 249 | 8.6 KiB | CI: source gates (Rust fmt/clippy/tests, frontend check, browser contracts) on every push and pull request. |
 | `release.yml` | 207 | 8.6 KiB | Release pipeline: builds, signs and publishes platform bundles and updater artifacts. |
 
 ### `App/`
@@ -83,14 +82,14 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/`
 
-9 files · 2,465 lines · 113.3 KiB
+9 files · 2,557 lines · 116.4 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `.gitignore` | 10 | 132 B | Desktop-local ignore rules. |
 | `CSS_CONTRACT.md` | 47 | 14.9 KiB | Theme, cascade and responsive CSS contract. |
-| `package.json` | 117 | 7.7 KiB | Frontend manifest: dependencies, pinned package manager, build and test scripts. |
-| `pnpm-lock.yaml` | 2,058 | 65.5 KiB | Frontend lockfile (committed for reproducible installs). |
+| `package.json` | 118 | 7.8 KiB | Frontend manifest: dependencies, pinned package manager, build and test scripts. |
+| `pnpm-lock.yaml` | 2,149 | 68.5 KiB | Frontend lockfile (committed for reproducible installs). |
 | `pnpm-workspace.yaml` | 16 | 651 B | pnpm workspace and build-script allowlist. |
 | `README.md` | 115 | 7.4 KiB | Desktop app build, test and architecture guide. |
 | `tsconfig.json` | 11 | 155 B | TypeScript configuration for the SvelteKit frontend. |
@@ -116,16 +115,16 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/`
 
-11 files · 6,411 lines · 153.6 KiB
+11 files · 6,670 lines · 160.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `.gitignore` | 7 | 166 B | Rust build output ignore rules. |
 | `build.rs` | 26 | 1.4 KiB | Tauri build script; also embeds the Windows manifest into every target so the unit-test executable can load Common Controls v6. |
-| `Cargo.lock` | 6,174 | 144.6 KiB | Rust dependency lockfile (committed). |
+| `Cargo.lock` | 6,409 | 150.5 KiB | Rust dependency lockfile (committed). |
 | `Cargo.toml` | 86 | 3.6 KiB | Rust crate manifest: Tauri 2 app, library and dependency floors. |
-| `linux-post-install.sh` | 18 | 577 B | Debian package post-install hook. |
-| `linux-post-remove.sh` | 11 | 294 B | Debian package post-remove hook. |
+| `linux-post-install.sh` | 34 | 1.1 KiB | Debian package post-install hook; preserves the stable launcher and repairs first upgrades from old cleanup behavior. |
+| `linux-post-remove.sh` | 19 | 497 B | Debian package post-remove hook; ignores upgrade callbacks and removes launcher files only on uninstall. |
 | `linux.desktop.hbs` | 9 | 171 B | Linux .desktop entry template. |
 | `tauri.conf.json` | 59 | 2.3 KiB | Tauri app, window, bundle and security configuration. |
 | `tauri.release.conf.json` | 6 | 107 B | Release-only Tauri overrides (updater artifacts). |
@@ -458,11 +457,11 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/resource_monitor/`
 
-1 file · 335 lines · 12.3 KiB
+1 file · 448 lines · 16.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `portable.rs` | 335 | 12.3 KiB | Memory, swap, CPU and process-tree sampling for macOS and Windows. |
+| `portable.rs` | 448 | 16.2 KiB | Memory, swap, CPU and process-tree sampling for macOS and Windows. |
 
 ### `desktop/src-tauri/src/validation/`
 
@@ -766,7 +765,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/tests/`
 
-80 files · 10,934 lines · 731.1 KiB
+81 files · 11,035 lines · 736.1 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -795,6 +794,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `library-contract.mjs` | 33 | 3.5 KiB | Browser contract: Library grid, selection and review. |
 | `library-rename.test.mjs` | 334 | 24.6 KiB | Node tests for library-rename.ts with fake invoke, host and actions. |
 | `library-review.test.mjs` | 250 | 17.5 KiB | Node tests for library-review.ts with a fake host. |
+| `linux-package-hooks.test.mjs` | 101 | 5.0 KiB | Fail-closed isolated Debian launcher lifecycle tests, including legacy-upgrade recovery and metadata parity with the Tauri bundle config. |
 | `local-assets.test.mjs` | 128 | 8.7 KiB | Node tests for local-assets.ts with a fake bridge and host (scan merge and skip, root reset, stale scans, preview limits and failures). |
 | `match-assignments.test.mjs` | 209 | 18.5 KiB | Node tests for match-assignments.ts with a plain-object host and fakes (match sets, assignments, drafts, catalog and season text against the real fill helpers). |
 | `match-lookup.test.mjs` | 301 | 24.7 KiB | Node tests for match-lookup.ts with a plain-object host and fake actions (guards, skip rules, cache, association, failures, progress, stopping). |
@@ -911,22 +911,23 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `docs/`
 
-13 files · 78,728 lines · 2665.2 KiB
+14 files · 78,771 lines · 2668.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `architecture-descriptions.json` | 324 | 49.5 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
+| `architecture-descriptions.json` | 326 | 50.0 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
 | `interaction-map.json` | 63,765 | 1939.0 KiB | Generated machine-readable Svelte interaction inventory, handler traces, task click budgets and redundancy groups. |
 | `interaction-map.md` | 853 | 180.2 KiB | Generated human-readable UI click-flow map, task minimums and redundancy hotspots. |
 | `interaction-tasks.json` | 320 | 9.8 KiB | Reviewed task journey selectors used to compute shortest click paths and over-tap deltas. |
 | `interaction-waterfall.json` | 10,333 | 335.9 KiB | Generated machine-readable state inventories, source-resolved waterfall steps, click formulas and native/system boundaries. |
 | `interaction-waterfall.md` | 769 | 68.1 KiB | Generated human-readable multiflow waterfall map with active controls, transitions and minimum click formulas. |
 | `interaction-waterfalls.json` | 1,579 | 42.4 KiB | Reviewed state/action/flow configuration for the reusable Svelte/Tauri interaction waterfall tool. |
-| `PLATFORM-SUPPORT.md` | 68 | 4.0 KiB | Platform support contract |
+| `PLATFORM-SUPPORT.md` | 77 | 4.6 KiB | Platform support contract |
 | `PROJECT-STRUCTURE.md` | 60 | 3.2 KiB | Project structure |
 | `RELEASE.md` | 111 | 5.9 KiB | Release and update workflow |
 | `SUPPORT.md` | 41 | 1.8 KiB | Support and troubleshooting |
-| `TOOLS.md` | 149 | 7.4 KiB | Installation and external tools |
+| `THEMES.md` | 25 | 1.5 KiB | Gallery of the eight application themes with screenshots. |
+| `TOOLS.md` | 156 | 7.8 KiB | Installation and external tools |
 | `USAGE.md` | 356 | 18.1 KiB | Human usage guide |
 
 ### `docs/maintainer/`
@@ -950,15 +951,15 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `HEVC-Rebuild-Studio-breach.png` | — | 325.2 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-cinema.png` | — | 626.0 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-dark.png` | — | 256.9 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-dos.png` | — | 149.9 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-ion.png` | — | 485.6 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-light.png` | — | 315.4 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-oled.png` | — | 195.5 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-phosphor.png` | — | 256.9 KiB | Themed application screenshots used by the README. |
-| `HEVC-Rebuild-Studio-setup.png` | — | 52.3 KiB | Themed application screenshots used by the README. |
+| `HEVC-Rebuild-Studio-breach.png` | — | 325.2 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-cinema.png` | — | 626.0 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-dark.png` | — | 256.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-dos.png` | — | 149.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-ion.png` | — | 485.6 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-light.png` | — | 315.4 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-oled.png` | — | 195.5 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-phosphor.png` | — | 256.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-setup.png` | — | 52.3 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
 
 ### `tests/fixtures/`
 

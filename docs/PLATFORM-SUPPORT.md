@@ -29,6 +29,15 @@ Only host integration varies by operating system:
 | Package targets | `.deb`, AppImage | NSIS | `.dmg`, `.app` |
 | Resource telemetry | Linux metrics where available | Portable metrics; unavailable fields are reported as unknown | Portable metrics; unavailable fields are reported as unknown |
 
+There is one Linux `.deb` for every Debian-based distribution (Debian, Ubuntu,
+Linux Mint and others) and every desktop environment (GNOME, KDE Plasma, XFCE,
+and so on); it installs a standard FreeDesktop launcher. Fresh installs,
+upgrades (including the first upgrade from 1.5.0 and earlier) and re-installs
+keep the launcher; only removal or purge deletes it. No operating system reboot
+is part of the app update flow. A real-machine upgrade from 1.5.0 on a current
+Ubuntu or Linux Mint system (XFCE was the reported case) remains a native
+package acceptance check.
+
 All GUI, CLI, JSON, and MCP media workflows use the shared native Rust
 coordinators. No secondary scripting runtime is required. The HDR10+ helper remains an
 optional host capability for sources that need dynamic-metadata preservation;

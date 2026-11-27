@@ -5,7 +5,8 @@
 This file is the canonical repository instruction file. At the start of a
 session, read this file, run `node tools/tasklist-check.mjs --open`, read the
 newest sibling tasklist in `../tasklist/`, then read `ARCHITECTURE.md` and
-`MEMORY.md`. Inspect only the source and documentation needed for the task.
+`MEMORY.md` (a local, git-ignored file; a fresh clone does not have it).
+Inspect only the source and documentation needed for the task.
 
 The user request and current source/tests take precedence over older notes.
 Preserve unrelated dirty work. Do not reset, clean, commit, or push unless the

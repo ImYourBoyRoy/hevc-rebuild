@@ -1,9 +1,9 @@
 {
   "name": "hevc-rebuild-studio",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Cross-platform desktop studio for safe HEVC library rebuilds",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "packageManager": "pnpm@12.16.1",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": "^22.17.0 || ^24.0.0 || ^26.0.0"
   },
@@ -55,6 +55,7 @@
     "test:app-version": "node --experimental-strip-types --test tests/app-version.test.mjs",
     "test:explanations": "node --experimental-strip-types --test tests/explanations.test.mjs",
     "test:setup-updates": "node --experimental-strip-types --test tests/setup-updates.test.mjs",
+    "test:linux-package-hooks": "node --test tests/linux-package-hooks.test.mjs",
     "test:tool-setup": "node --experimental-strip-types --test \"tests/tool-setup-*.test.mjs\"",
     "test:window-state-controller": "node --experimental-strip-types --test tests/window-state.test.mjs",
     "test:browser-preferences": "node --experimental-strip-types --test tests/browser-preferences.test.mjs",
@@ -91,24 +92,24 @@
     "test:route-golden": "node tests/route-golden-contract.mjs"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.68.0",
-    "@tauri-apps/api": "^2.12.4",
+    "@lucide/svelte": "^1.80.0",
+    "@tauri-apps/api": "^2.12.5",
     "@tauri-apps/plugin-dialog": "^2.8.4",
-    "@tauri-apps/plugin-opener": "^2.7.2",
+    "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.1.1",
+    "@sveltejs/kit": "^3.4.0",
     "@sveltejs/mcp": ">=0.1.30",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tauri-apps/cli": "^2.12.4",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tauri-apps/cli": "^2.12.6",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "svelte": "^5.57.3",
+    "svelte": "^5.59.2",
     "svelte-check": "^4.7.8",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.5"
+    "typescript": ">=6.0.3 <7",
+    "vite": "^8.3.8"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

@@ -2,6 +2,19 @@
 
 All notable changes to HEVC Rebuild Studio. The newest version is first.
 
+## 1.5.1
+
+### Fixed
+- Linux `.deb` upgrades preserve the desktop launcher on every Debian-based distribution and desktop environment (reported on Linux Mint XFCE): the removal hook no longer deletes the newly installed launcher during an upgrade, and the install hook restores it when upgrading from 1.5.0 or earlier.
+
+### Security
+- Update the transitive `cookie` crate to 0.18.3, which fixes RUSTSEC-2026-0594 (repeating private-cookie nonces in forked processes). It reaches the application only through Tauri's desktop runtime; the headless server does not link it.
+
+### Updated
+- Refresh the Rust and frontend dependency locks, including Tauri 2.12.7 and its current v2 plugins. The application TypeScript compiler remains on 6.0.3 and is now constrained below 7 (`>=6.0.3 <7`); TypeScript 7 is used only by the optional `--tsgo` type-check lane.
+- Update the remaining dependencies to their latest compatible releases: Svelte 5.59.2, `@sveltejs/vite-plugin-svelte` 7.3.2, `@lucide/svelte` 1.80.0, `getrandom` 0.4, `sysinfo` 0.40 (its `System::new` is now fallible; the Windows and macOS resource monitor retries on the next sample and logs the first failure instead of leaving the memory guard silently off), and current patch releases of the Rust crates (including `wry`, `hyper`, `rmcp` and `zip`).
+- Build tooling: pnpm 12.23.0, Node 26 (current LTS) for `.nvmrc` and CI, and refreshed GitHub Actions pins (`pnpm/action-setup`, `rust-cache`, `rust-toolchain`). Rust 1.100.0 and Tauri 2.12.7 were already current.
+
 ## 1.5.0
 
 ### Security (headless server)
