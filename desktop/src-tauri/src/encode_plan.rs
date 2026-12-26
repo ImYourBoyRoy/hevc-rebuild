@@ -486,9 +486,9 @@ pub(crate) fn build_plan(request: &Value) -> Result<Value, String> {
         "pipe:1".into(),
     ];
     if test_seconds.is_none() {
-        // Keep the tracks' relative timing, but drop a common start offset: broadcast and
-        // Blu-ray transport streams can start hours in, which would lengthen the output.
-        args.extend(["-copyts".into(), "-start_at_zero".into()]);
+        // Not with -start_at_zero: FFmpeg 6.1 then also moves ordinary files by the AAC lead-in
+        // (23 ms), and the sync check rightly refuses the output.
+        args.push("-copyts".into());
     }
     args.extend(["-i".into(), path]);
     if let Some(seconds) = test_seconds.filter(|seconds| *seconds != 0) {

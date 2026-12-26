@@ -10,8 +10,8 @@ Every tracked or non-ignored project file (except the derived `ARCHITECTURE.md` 
 | Measure | Value |
 |---|---|
 | Files | 603 |
-| Text lines | 233,456 |
-| Size on disk | 18489.0 KiB |
+| Text lines | 233,459 |
+| Size on disk | 18489.2 KiB |
 | Files marked for legacy cleanup | 0 |
 | Files over their advisory line budget | 2 |
 
@@ -28,7 +28,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `/`
 
-15 files · 1,036 lines · 43.8 KiB
+15 files · 1,039 lines · 44.0 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -36,7 +36,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `.gitignore` | 82 | 1.2 KiB | Ignore rules: build output, dependencies, local notes (MEMORY.md, todos.md), artifact drop, credentials. |
 | `.mcp.json` | 8 | 130 B | Claude Code project MCP servers: the local Svelte MCP (svelte-autofixer, docs). |
 | `.nvmrc` | 1 | 8 B | Recommended Node LTS for builds. |
-| `AGENTS.md` | 221 | 11.5 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
+| `AGENTS.md` | 224 | 11.7 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
 | `CHANGELOG.md` | 101 | 9.0 KiB | User-facing changes since the last published release. |
 | `CLAUDE.md` | 15 | 821 B | Entry point for Claude: follow AGENTS.md; lists the checks to run before reporting work. |
 | `install.sh` | 78 | 2.4 KiB | Linux source installer that builds and installs the native Rust/Tauri executable. |

@@ -93,7 +93,10 @@ Remote_Build server. Follow its remote-project-build skill, use a unique project
 slug, and use a reviewed project task template with the exact per-project cache
 policy. The project slug is `hevc-rebuild` (registered 2026-12-26): upload the
 repository root, then run `tauri-linux-vm` with `app_dir=desktop`,
-`bundles=deb`, `checks=run` for Clippy-free lib tests plus a package.
+`bundles=deb`, `checks=run` for Clippy-free lib tests plus a package. That
+guest has no media tools, so the synthetic-clip rebuild tests skip there and
+still count as passed; only CI (FFmpeg 6.1, `HEVC_REQUIRE_MEDIA_TOOLS=1`) runs
+them. Do not tag a release before CI is green on the exact commit.
 Do not guess a generic task, upload the checkout blindly, or run repeated full
 Tauri builds on this workstation; treat the gate list below as the required
 matrix for anything that template does not cover.
