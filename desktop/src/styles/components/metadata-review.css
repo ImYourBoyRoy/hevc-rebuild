@@ -59,7 +59,7 @@
 .app-shell .review-more label { display: grid; gap: 6px; color: var(--theme-muted); font-size: 12px; font-weight: 700; }
 .app-shell .review-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .app-shell .review-fields label.review-animated { display: flex; align-items: center; gap: 10px; width: fit-content; color: var(--theme-text); font-size: 14px; font-weight: 700; }
-.app-shell .review-fields label.review-animated input { width: 18px; height: 18px; min-height: 18px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent; accent-color: var(--theme-accent); }
+.app-shell .review-fields label.review-animated input { width: 18px; height: 18px; min-height: 18px; margin: 0; padding: 0; accent-color: var(--theme-accent); }
 .app-shell .review-fields label.review-animated span { display: inline-flex; align-items: baseline; gap: 8px; }
 .app-shell .review-animated small { color: var(--theme-muted); font-size: 12px; font-weight: 500; }
 .app-shell .review-fields input::placeholder,

@@ -19,6 +19,7 @@ fn run_native_job(
     stop_file: &Path,
     work: impl FnOnce(&dyn Fn(String)) -> Result<NativeOutcome, String>,
 ) {
+    let _awake = keep_awake::hold("Processing media");
     let resource_monitor = resource_monitor::monitor_process(
         std::process::id(),
         Some(disk_path),

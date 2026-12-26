@@ -3,9 +3,12 @@
   // Instrument themes key off <html>, so the gallery loads one of these per iframe.
   import ShellSidebar from '../../src/lib/views/ShellSidebar.svelte';
   import ShellHeader from '../../src/lib/views/ShellHeader.svelte';
+  import ShellStatusBar from '../../src/lib/views/ShellStatusBar.svelte';
+  import { libraryFilters, librarySorts } from '../../src/lib/library-organize.js';
   import HomeDashboard from '../../src/lib/HomeDashboard.svelte';
   import LibraryPosterGrid from '../../src/lib/LibraryPosterGrid.svelte';
   import LibraryQueueStatus from '../../src/lib/LibraryQueueStatus.svelte';
+  import { Search } from '@lucide/svelte';
   import ThemeBackdrop from '../../src/lib/ThemeBackdrop.svelte';
   import { selectQueuePaths } from '../../src/lib/workspace-state.js';
   import type { LibraryPosterCard } from '../../src/lib/types.js';
@@ -54,22 +57,28 @@
     workspace.queue.selectedPaths = [cards[0].path];
   }
 </script>
+{#snippet scanOptions()}
+  <details class="library-scan-options">
+    <summary>Scan options</summary>
+    <div class="folder-field"><input aria-label="Path to add to queue" placeholder="Paste a media file or folder path to add" /></div>
+    <div class="toolbar-options"><label class="check-label"><input type="checkbox" checked /> Include subfolders</label></div>
+  </details>
+{/snippet}
 <div class="app-shell" data-theme={themeAttributes(theme as never).theme} data-palette={theme} data-instrument={instrument(theme) ?? undefined}>
-  <ShellSidebar {environment} environmentLoading={false} booting={false} root="/media/Movies" failedCount={1} navItemActive={(id) => id === 'library' && page === 'home'} openPage={() => {}} browseFolder={() => {}} fileName={(p) => p.split('/').pop() ?? p} />
+  <ShellSidebar {environment} failedCount={1} navItemActive={(id) => id === 'library' && page === 'home'} openPage={() => {}} />
   <main class="main-panel">
     <ThemeBackdrop bind:this={backdrop} {theme} />
-    <ShellHeader page="home" {theme} {environment} environmentLoading={false} booting={false} setupGapDetail="" setupGapLabel="" notice={workspace.notice} applyTheme={(value) => runTransition(() => { theme = value; })} openPage={() => {}} openToolchainSettings={() => {}} loadEnvironment={() => {}} dismissNotice={() => {}} />
+    <ShellHeader page="home" libraryName="Movies" libraryPath="/media/Movies" browseFolder={() => {}} openCommandPalette={() => {}} {theme} {environment} environmentLoading={false} booting={false} setupGapDetail="" setupGapLabel="" notice={workspace.notice} applyTheme={(value) => runTransition(() => { theme = value; })} openPage={() => {}} openToolchainSettings={() => {}} loadEnvironment={() => {}} dismissNotice={() => {}} />
     <div class="page-wrap" class:page-wrap-library={view === 'library' || view === 'home'}>
       {#if view === 'library'}
-        <section class="library-toolbar library-toolbar-idle">
-          <details class="library-scan-options">
-            <summary>Scan options</summary>
-            <div class="folder-field"><input aria-label="Path to add to queue" placeholder="Paste a media file or folder path to add" /></div>
-            <div class="toolbar-options"><label class="check-label"><input type="checkbox" checked /> Include subfolders</label></div>
-          </details>
-        </section>
-        <LibraryQueueStatus queue={workspace.queue} busy={false} scanning={false} scanProgress={null} fileName={(path) => path.split('/').at(-1) ?? path} onActivate={() => {}} onRefresh={() => {}} onRemove={() => {}} onAddFolder={() => {}} onAddFiles={() => {}} onReorderSources={() => {}} onMoveSource={() => {}} onRemoveFile={() => {}} onReorderFiles={() => {}} onMoveFile={() => {}} />
-        <div class="table-header-tools library-poster-search"><label class="search-box"><input aria-label="Search files" placeholder="Search files or status" /></label></div>
+        <LibraryQueueStatus {scanOptions} queue={workspace.queue} busy={false} scanning={false} scanProgress={null} fileName={(path) => path.split('/').at(-1) ?? path} onActivate={() => {}} onRefresh={() => {}} onRemove={() => {}} onAddFolder={() => {}} onAddFiles={() => {}} onReorderSources={() => {}} onMoveSource={() => {}} onRemoveFile={() => {}} onReorderFiles={() => {}} onMoveFile={() => {}} />
+        <div class="library-command-bar">
+          <div class="segmented" role="group" aria-label="Filter the library">
+            {#each libraryFilters as option, i (option.value)}<button type="button" aria-pressed={option.value === 'all'}>{option.label}<span>{[4, 2, 1, 1, 1, 1][i]}</span></button>{/each}
+          </div>
+          <label class="library-sort"><span>Sort</span><select aria-label="Sort the library">{#each librarySorts as option (option.value)}<option value={option.value}>{option.label}</option>{/each}</select></label>
+          <label class="search-box"><Search size={16} /><input aria-label="Search files" placeholder="Search files or status" /></label>
+        </div>
         <LibraryPosterGrid {cards} busy={false} selectedOnPage={1} selectedTotal={1} readyCount={4} lookupMessage="" lookupFailed={false} crumbs={[]} reviewCurrentLabel="" onReviewCurrent={() => {}} canRename={true} canProcess={true} observeArtwork={() => {}} onToggleSelect={(values, selected) => { workspace.queue.selectedPaths = selectQueuePaths(workspace.queue.selectedPaths, values, selected); }} onToggleAnimated={() => {}} onOpenReview={() => {}} onOpenLocation={() => {}} onReview={() => {}} onRename={() => {}} onMetadata={() => {}} onIntegrity={() => {}} onRebuild={() => {}} onSetOutput={() => {}} onClearOutput={() => {}} onSelectPage={() => {}} />
       {:else if view === 'reports'}
         <section class="report-failures" aria-label="Failed results">
@@ -95,5 +104,6 @@
         <input aria-label="Sample input" placeholder="Search titles" /><select aria-label="Sample select"><option>HEVC 10-bit</option></select>
       </section>
     </div>
+    <ShellStatusBar engineReady={true} engineChecking={false} queuedCount={30} selectedCount={1} sizeLabel="18.4 GB" activity="" openToolSettings={() => {}} />
   </main>
 </div>

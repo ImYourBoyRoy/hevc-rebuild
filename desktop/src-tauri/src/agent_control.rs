@@ -254,7 +254,7 @@ fn dispatch(request: ControlRequest, app: &AppHandle, state: &AgentControlState)
           const snapshot = () => {{
             const active = document.activeElement;
             const current = document.querySelector('[aria-current="page"]');
-            const label = document.querySelector(".breadcrumbs strong");
+            const label = document.querySelector(".toolbar-library span");
             return {{
               page: current?.getAttribute("aria-label")?.toLowerCase() ?? null,
               page_label: label?.textContent?.trim() ?? null,

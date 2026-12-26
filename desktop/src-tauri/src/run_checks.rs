@@ -40,6 +40,7 @@ pub(crate) fn start_integrity_run(
     let worker_id = id.clone();
     thread::spawn(move || {
         let _stop_token = stop_token;
+        let _awake = keep_awake::hold("Checking media");
         let resource_monitor = resource_monitor::monitor_process(
             std::process::id(),
             Some(disk_path),
@@ -213,6 +214,7 @@ pub(crate) fn start_check_run(
     let worker_id = id.clone();
     thread::spawn(move || {
         let _stop_token = stop_token;
+        let _awake = keep_awake::hold("Checking media");
         let resource_monitor = resource_monitor::monitor_process(
             std::process::id(),
             Some(disk_path),

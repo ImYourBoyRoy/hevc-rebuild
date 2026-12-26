@@ -34,6 +34,11 @@
   --theme-shadow: 0 1px 2px rgb(52 42 20 / 6%), 0 8px 22px rgb(52 42 20 / 6%);
   --theme-elev-2: 0 2px 4px rgb(52 42 20 / 8%), 0 14px 30px rgb(52 42 20 / 10%);
 }
+/* Material: laid paper under a window to the upper right. The grain also dithers the gradient, so it never bands. */
+.app-shell[data-theme="light"] { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0.11 0 0 0 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.app-shell[data-theme="light"] .main-panel { background-color: var(--theme-page); background-image: var(--grain), radial-gradient(120% 90% at 88% -10%, #fffaf0 0%, #f4f1ea 46%, #ebe7dc 100%); }
+.app-shell[data-theme="light"] .sidebar { background-image: var(--grain), linear-gradient(180deg, #20342b 0%, #15221c 100%); box-shadow: inset -1px 0 0 rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 6%); }
+.app-shell[data-theme="light"] :is(.card-surface, .table-card, .settings-card, .library-poster-card) { border-color: #ddd6c6; box-shadow: 0 1px 0 #fff inset, 0 1px 2px rgb(52 42 20 / 7%), 0 6px 16px rgb(52 42 20 / 5%); }
 .app-shell[data-theme="light"] .topbar { backdrop-filter: saturate(1.3) blur(10px); border-bottom-color: var(--theme-line); }
 .app-shell[data-theme="light"] .button.primary { box-shadow: 0 1px 0 rgb(255 255 255 / 18%) inset, 0 4px 10px rgb(21 82 56 / 22%); }
 .app-shell[data-theme="light"] .button.secondary { background: var(--theme-surface); box-shadow: 0 1px 0 rgb(255 255 255 / 80%) inset; }

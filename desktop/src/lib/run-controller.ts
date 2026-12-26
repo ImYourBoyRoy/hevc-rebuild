@@ -10,6 +10,7 @@ import { reportOutcome } from './workspace-state.ts';
 import type { RunEventBuffer, WorkspaceState } from './workspace-state.ts';
 import { fileName, queuePathKey } from './queue-paths.ts';
 import { makeQueueRunState, runProgressStatus } from './queue-run-state.ts';
+import { dropFromSelection } from './run-selection.ts';
 import type { createQueuePersistence } from './queue-persistence.ts';
 import type { AppPreferences } from './ui-contracts.js';
 import type {
@@ -61,8 +62,8 @@ export interface RunHost {
   openPage(page: "run" | "youtube" | "library" | "reports"): void;
   currentToolPaths(): ToolPaths;
   loadReports(): Promise<void>;
-  /** Re-read the saved queue (another client updated it on disk while this window followed its run). */
-  loadMediaQueue(): Promise<unknown>;
+  /** Take the file results another client saved while this window followed its run. Local edits stay. */
+  refreshQueueRunStates(): Promise<unknown>;
   selectedPosterOverrides(entries: MediaEntry[]): Record<string, string>;
   selectedMetadataOverrides(entries: MediaEntry[]): Record<string, Record<string, string | string[]>>;
   fileTuneOverridesForBatch(entries: MediaEntry[], settings: Settings): Record<string, "animation" | "none">;
@@ -110,7 +111,7 @@ export function createRunController(deps: RunControllerDeps) {
     if (followedRunId && event.runId === followedRunId && event.batchNumber !== followedBatchNumber) {
       // The other client saves each file's result to the queue as it goes; show it.
       followedBatchNumber = event.batchNumber;
-      void h.loadMediaQueue();
+      void h.refreshQueueRunStates();
     }
     workspace.run.progress = event;
     workspace.run.progressSeenAt = Date.now();
@@ -150,6 +151,24 @@ export function createRunController(deps: RunControllerDeps) {
     await startNextRunBatch();
   }
 
+  function endPlan() {
+    h.pendingRunBatches = [];
+    h.activeRunBatchIndex = -1;
+    workspace.run.stopAfterCurrent = false;
+    workspace.run.aborting = false;
+  }
+
+  /** Send a stop the user asked for before the run had an id. */
+  async function requestStop(command: "request_stop" | "request_abort", runId: string) {
+    try {
+      await invoke(command, { runId });
+    } catch (error) {
+      workspace.run.stopAfterCurrent = false;
+      workspace.run.aborting = false;
+      h.setNotice(`Could not stop the run: ${String(error)}`, "error");
+    }
+  }
+
   async function startNextRunBatch() {
     const runMode = workspace.run.mode;
     const nextIndex = h.activeRunBatchIndex + 1;
@@ -172,6 +191,18 @@ export function createRunController(deps: RunControllerDeps) {
       h.pendingRunBatches = [];
       h.activeRunBatchIndex = -1;
       h.setNotice(`The queue could not record the active batch, so it was not started: ${workspace.queue.persistenceError}`, "error");
+      return;
+    }
+    if (workspace.run.stopAfterCurrent || workspace.run.aborting) {
+      // The stop arrived while the batch was being recorded, before there was a run to stop.
+      await persistence.persistQueueRunStates(Object.fromEntries(batch.entries.map((entry) => [
+        entry.path,
+        makeQueueRunState("queued", runMode, { message: "Not started before the stop." }),
+      ])));
+      const remaining = h.pendingRunBatches.length - nextIndex;
+      endPlan();
+      workspace.run.message = `Stopped between sources. ${remaining} source batch${remaining === 1 ? "" : "es"} remain${remaining === 1 ? "s" : ""} queued.`;
+      h.setNotice(workspace.run.message, "success");
       return;
     }
     h.activeRunBatchIndex = nextIndex;
@@ -229,6 +260,8 @@ export function createRunController(deps: RunControllerDeps) {
       workspace.run.message = runMode === "full" ? `Full rebuild ${batchLabel}. Originals stay protected until each rebuilt file validates.` : runMode === "test" ? `Short tests ${batchLabel}. Originals remain untouched.` : runMode === "metadata" ? `Metadata-only copies ${batchLabel}. All tracks are preserved; no video is encoded and sources stay in place.` : runMode === "youtube" ? `Separate YouTube copies ${batchLabel}. Originals stay in place.` : runMode === "integrity" ? `Integrity check (${h.integrityLevel}) ${batchLabel}. Nothing is written.` : `Check-only pass ${batchLabel}. No media will be encoded.`;
       h.openPage(runMode === "youtube" ? "youtube" : "run");
       h.setNotice("Run started. Live progress and diagnostics are shown below.", "success");
+      if (workspace.run.aborting) await requestStop("request_abort", runId);
+      else if (workspace.run.stopAfterCurrent) await requestStop("request_stop", runId);
       const earlyFinish = earlyEvents.finished;
       if (earlyFinish?.runId === runId) await finishRun(earlyFinish);
     } catch (error) {
@@ -273,6 +306,16 @@ export function createRunController(deps: RunControllerDeps) {
   }
 
   async function finishRun(payload: RunFinishedEvent) {
+    // Reports and results are saved before the next source starts; the run must not look finished meanwhile.
+    workspace.run.advancing = h.pendingRunBatches.length > 0;
+    try {
+      await settleFinishedRun(payload);
+    } finally {
+      workspace.run.advancing = false;
+    }
+  }
+
+  async function settleFinishedRun(payload: RunFinishedEvent) {
     workspace.run.id = "";
     if (payload.error) workspace.run.message = payload.error;
     else if (payload.stopRequested) workspace.run.message = "Queue stopped safely after the active file.";
@@ -282,7 +325,7 @@ export function createRunController(deps: RunControllerDeps) {
     if (followedRunId && payload.runId === followedRunId) {
       followedRunId = "";
       followedBatchNumber = 0;
-      await h.loadMediaQueue();
+      await h.refreshQueueRunStates();
     }
     const finishedBatch = h.pendingRunBatches[h.activeRunBatchIndex];
     const matchingReport = payload.reportPath
@@ -347,7 +390,14 @@ export function createRunController(deps: RunControllerDeps) {
   }
 
   async function stopAfterCurrent() {
-    if (!workspace.run.id || workspace.run.aborting) return;
+    if (workspace.run.aborting) return;
+    if (!workspace.run.id) {
+      if (!workspace.run.advancing && !workspace.run.starting) return;
+      workspace.run.stopAfterCurrent = true;
+      workspace.run.message = "Safe stop requested. No further source will start.";
+      h.setNotice(workspace.run.message, "success");
+      return;
+    }
     try {
       workspace.run.stopAfterCurrent = true;
       await invoke("request_stop", { runId: workspace.run.id });
@@ -360,7 +410,14 @@ export function createRunController(deps: RunControllerDeps) {
   }
 
   async function confirmStopNow() {
-    if (!workspace.run.id || workspace.run.stopAfterCurrent) return;
+    if (!workspace.run.id && !workspace.run.advancing && !workspace.run.starting) return;
+    if (!workspace.run.id) {
+      workspace.run.aborting = true;
+      h.abortConfirmOpen = false;
+      workspace.run.message = "Stop now requested. No further source will start.";
+      h.setNotice(workspace.run.message, "success");
+      return;
+    }
     try {
       workspace.run.aborting = true;
       h.abortConfirmOpen = false;
@@ -434,10 +491,12 @@ export function createRunController(deps: RunControllerDeps) {
       reportStatus: state.reportStatus,
     });
     const previousSelection = workspace.queue.selectedPaths;
-    workspace.queue.selectedPaths = workspace.queue.selectedPaths.filter((path) => queuePathKey(path) !== queuePathKey(entry.path));
+    const previouslyLost = workspace.queue.selectionLost;
+    dropFromSelection(workspace.queue, workspace.queue.selectedPaths.filter((path) => queuePathKey(path) !== queuePathKey(entry.path)));
     if (!await persistence.persistQueueRunStates({ [entry.path]: skipped })) {
       workspace.queue.runStates = { ...workspace.queue.runStates, [entry.path]: state };
       workspace.queue.selectedPaths = previousSelection;
+      workspace.queue.selectionLost = previouslyLost;
       h.setNotice(`The skipped state could not be saved: ${workspace.queue.persistenceError}`, "error");
       return;
     }

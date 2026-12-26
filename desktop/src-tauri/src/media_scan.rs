@@ -29,6 +29,7 @@ use color::*;
 use discovery::*;
 pub(crate) use discovery::{
     discover_cli_mode, discover_media_paths, filename_matches_filters, validate_filename_patterns,
+    MEDIA_EXTENSIONS,
 };
 pub(crate) use engine_profile::{
     engine_profile, engine_profile_cli_mode, engine_track_profiles, engine_track_profiles_cli_mode,

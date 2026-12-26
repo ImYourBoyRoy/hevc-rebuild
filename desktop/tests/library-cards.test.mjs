@@ -6,7 +6,8 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createLibraryCards } from "../src/lib/library-cards.ts";
+import { libraryItems } from "../src/lib/library-organize.ts";
+import { createLibraryCards, withRunProgress } from "../src/lib/library-cards.ts";
 import { bytes } from "../src/lib/format.ts";
 import { proposedFilenameForEntry } from "../src/lib/filename-template.ts";
 import { queuePathKey } from "../src/lib/queue-paths.ts";
@@ -22,7 +23,7 @@ const profile = (over = {}) => ({ video: { secondary_count: 0, ...over.video }, 
 
 function harness(over = {}) {
   const state = {
-    movieReviews: {}, seriesReviews: {}, suggestions: {}, previews: {}, localPosters: {}, selected: [], progress: null,
+    movieReviews: {}, seriesReviews: {}, suggestions: {}, previews: {}, localPosters: {}, selected: [],
     lookup: null, browse: null, groups: [], visible: [], page: [], queued: [], tuneOverrides: {},
     prefs: { organizerTemplates: templates, fileOutputDirs: {}, rebuildOutputDir: null },
     ...over.state,
@@ -36,15 +37,14 @@ function harness(over = {}) {
     getLibraryLocalPosters: () => state.localPosters,
     getAppPreferences: () => state.prefs,
     getMetadataLookupStatus: () => state.lookup,
-    getQueuedEntries: () => state.queued,
+    queuedEntry: (path) => state.queued.find((item) => item.path === path),
     getFileTuneOverrides: () => state.tuneOverrides,
-    getSelectedPaths: () => state.selected,
-    getRunProgress: () => state.progress,
+    isSelected: (path) => state.selected.includes(path),
     getLibraryBrowse: () => state.browse,
     setLibraryBrowse: (value) => { state.browse = value; setBrowse.push(value); },
     getLibrarySeriesGroups: () => state.groups,
     getVisibleEntries: () => state.visible,
-    getCurrentPageEntries: () => state.page,
+    getPageItems: () => state.items ?? [],
     reviewedSeriesForPath: (path) => state.seriesReviews[path] ?? state.seriesReviews[path.split("/").slice(0, -1).join("/")],
     seriesReviewStorageKey: (root) => `key:${root}`,
     settingsForEntry: () => ({ settings: true }),
@@ -143,11 +143,17 @@ test("libraryPosterCard provider, animation flag, proposed name and output line"
 test("libraryPosterCard run label and progress only for the matching running file", () => {
   const item = entry();
   const progress = { filePath: item.path, phase: "Encoding", filePercent: 42 };
-  const h = harness({ state: { progress, runStates: { [item.path]: { status: "running", mode: "organize" } } } });
+  const h = harness({ state: { runStates: { [item.path]: { status: "running", mode: "organize" } } } });
   const card = h.cards.libraryPosterCard(item);
-  assert.deepEqual([card.progressLabel, card.progressPercent], ["Encoding", 42]);
+  const idle = { ...card, path: "/z.mkv", mediaPaths: ["/z.mkv"] };
+  const shown = withRunProgress([idle, card], progress);
+  assert.deepEqual([shown[1].progressLabel, shown[1].progressPercent], ["Encoding", 42]);
+  assert.equal(shown[0], idle, "every other card stays the same object, so it is not redrawn");
+  const cards = [idle];
+  assert.equal(withRunProgress(cards, progress), cards);
+  assert.equal(withRunProgress(cards, null), cards);
   assert.match(card.runLabel, / · Rename$/);
-  const other = harness({ state: { progress: { ...progress, filePath: "/other.mkv" }, runStates: { [item.path]: { status: "running", mode: "full" } } } }).cards.libraryPosterCard(item);
+  const other = harness({ state: { runStates: { [item.path]: { status: "running", mode: "full" } } } }).cards.libraryPosterCard(item);
   assert.deepEqual([other.progressLabel, other.progressPercent], ["", null]);
   assert.match(other.runLabel, / · full$/);
   assert.equal(harness({ state: { runStates: { [item.path]: { status: "running" } } } }).cards.libraryPosterCard(item).runLabel.includes(" · "), false);
@@ -239,7 +245,8 @@ test("buildLibraryPosterCards lists series cards then ungrouped movies from the 
   const group = showGroup();
   const movie = entry();
   const grouped = entry({ path: group.episodePaths[0], name: "S01E01.Pilot.mkv" });
-  const h = harness({ state: { groups: [group], page: [movie, grouped], visible: [movie, grouped] } });
+  const items = libraryItems([movie, grouped], [group], "queue", () => undefined);
+  const h = harness({ state: { groups: [group], items, visible: [movie, grouped] } });
   const cards = h.cards.buildLibraryPosterCards();
   assert.deepEqual(cards.map((card) => [card.kind, card.path]), [["series", group.root], ["media", movie.path]]);
 });

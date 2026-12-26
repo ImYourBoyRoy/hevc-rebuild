@@ -1,0 +1,274 @@
+/* ./desktop/src/styles/themes/theme-shell.css
+   The window itself, for every theme: toolbar, source list, content area, status bar, and the size and
+   behaviour of controls. This part owns geometry; the themes own colour and material through the
+   `--theme-*` and `--shell-*` tokens. `:is(#shell, .app-shell)` gives these rules the weight of an id
+   (no element has that id), so a skin cannot change the layout by accident. Loaded last. */
+.app-shell {
+  --shell-bar: 46px;
+  --shell-status: 26px;
+  --shell-list: 196px;
+  --shell-gutter: 20px;
+  --control: 30px;
+  --control-radius: 6px;
+  --shell-chrome-text: var(--theme-text);
+  --shell-chrome-muted: var(--theme-muted);
+  --shell-field: color-mix(in srgb, var(--theme-text) 5%, transparent);
+  --shell-field-line: color-mix(in srgb, var(--theme-text) 14%, transparent);
+  --shell-hover: color-mix(in srgb, var(--theme-text) 8%, transparent);
+  --shell-status-fill: var(--theme-topbar-fill);
+}
+.app-shell[data-palette="dos"], .app-shell[data-instrument="breach"], .app-shell[data-instrument="phosphor"] { --control-radius: 0px; }
+
+/* A window, not a document: chrome does not select, controls keep the arrow cursor, nothing lifts on hover. */
+:is(#shell, .app-shell) { user-select: none; -webkit-user-select: none; cursor: default; }
+:is(#shell, .app-shell) :is(input, textarea, code, pre, [data-selectable], .diagnostic-card pre, .file-cell-sub, .detail-cell, .queue-output-list, .help-card) { user-select: text; -webkit-user-select: text; }
+:is(#shell, .app-shell) :is(button, summary, select, label, input[type="checkbox"], input[type="radio"], input[type="range"]) { cursor: default; }
+:is(#shell, .app-shell) a[href] { cursor: pointer; color: var(--theme-accent-strong); }
+
+/* Source list */
+:is(#shell, .app-shell) .sidebar { width: var(--shell-list); flex: 0 0 var(--shell-list); padding: 0 8px 8px; }
+:is(#shell, .app-shell) .brand-lockup { height: var(--shell-bar); flex: 0 0 var(--shell-bar); gap: 9px; padding: 0 8px; margin-bottom: 8px; }
+:is(#shell, .app-shell) .brand-mark { width: 24px; height: 24px; border-radius: var(--control-radius); }
+:is(#shell, .app-shell) .brand-name { font-size: 12.5px; letter-spacing: .04em; white-space: nowrap; }
+:is(#shell, .app-shell) .sidebar nav { gap: 1px; }
+:is(#shell, .app-shell) .nav-item { min-height: 32px; gap: 10px; padding: 0 9px; border-radius: var(--control-radius); }
+:is(#shell, .app-shell) .nav-item > span:nth-child(2) { font-size: 13px; }
+:is(#shell, .app-shell) .nav-count { min-width: 18px; height: 18px; border-radius: 9px; font-size: 11px; }
+.app-shell .sidebar-separator { height: 1px; margin: 8px 9px; background: color-mix(in srgb, var(--theme-sidebar-text) 14%, transparent); }
+
+/* Toolbar */
+:is(#shell, .app-shell) .topbar { height: var(--shell-bar); flex: 0 0 var(--shell-bar); display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 380px) minmax(0, 1fr); gap: 14px; align-items: center; padding: 0 12px 0 14px; }
+:is(#shell, .app-shell) .top-actions { justify-content: flex-end; gap: 6px; min-width: 0; }
+.app-shell .toolbar-library { justify-self: start; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; height: var(--control); padding: 0 10px 0 8px; border: 1px solid transparent; border-radius: var(--control-radius); color: var(--shell-chrome-text); background: transparent; font-size: 13px; font-weight: 600; }
+.app-shell .toolbar-library span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell .toolbar-library svg { flex: none; color: var(--shell-chrome-muted); }
+.app-shell .toolbar-library:hover { background: var(--shell-hover); }
+.app-shell .toolbar-search { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 6px 0 10px; border: 1px solid var(--shell-field-line); border-radius: var(--control-radius); color: var(--shell-chrome-muted); background: var(--shell-field); font-size: 12.5px; text-align: left; }
+.app-shell .toolbar-search span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell .toolbar-search:hover { background: var(--shell-hover); }
+.app-shell kbd { flex: none; padding: 1px 5px; border: 1px solid var(--shell-field-line); border-radius: 4px; color: var(--shell-chrome-muted); background: transparent; font: 500 11px/1.4 inherit; font-family: inherit; }
+:is(.app-shell .page-wrap, dialog) kbd { border-color: var(--theme-line); color: var(--theme-text); }
+:is(#shell, .app-shell) .theme-control { height: var(--control); gap: 6px; padding: 0 0 0 8px; border: 1px solid transparent; border-radius: var(--control-radius); color: var(--shell-chrome-muted); background: transparent; box-shadow: none; }
+:is(#shell, .app-shell) .theme-control:hover { background: var(--shell-hover); }
+:is(#shell, .app-shell) .theme-control select { min-width: 0; min-height: 0; height: 28px; padding: 0 4px; border: 0; color: var(--shell-chrome-text); background: transparent; box-shadow: none; font-size: 12.5px; }
+:is(#shell, .app-shell) .theme-control option { color: var(--theme-text); background: var(--theme-surface); }
+:is(#shell, .app-shell) .topbar .icon-button { width: var(--control); height: var(--control); min-height: 0; border-color: transparent; border-radius: var(--control-radius); color: var(--shell-chrome-muted); background: transparent; box-shadow: none; clip-path: none; }
+:is(#shell, .app-shell) .topbar .icon-button:is(:hover:not(:disabled), .active-help) { color: var(--shell-chrome-text); background: var(--shell-hover); }
+:is(#shell, .app-shell) .status-pill { height: 24px; padding: 0 9px; border-radius: var(--control-radius); font-size: 11.5px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+
+/* Content */
+:is(#shell, .app-shell) .page-wrap { max-width: none; padding: 16px var(--shell-gutter) 20px; }
+:is(#shell, .app-shell) .page-wrap-library { padding-top: 12px; gap: 12px; }
+:is(#shell, .app-shell) .page-heading { align-items: center; gap: 16px; margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--theme-line); border-image: none; }
+:is(#shell, .app-shell) .page-heading h1 { margin: 0; font-size: 18px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+:is(#shell, .app-shell) .page-heading p { margin-top: 2px; font-size: 12.5px; }
+:is(#shell, .app-shell) :is(.section-title-row h2, .table-header h2, .report-heading h2, .report-list-heading h2, .settings-card-heading :is(h2, h3), .run-review-settings h2) { margin: 0; font-size: 14px; line-height: 1.35; letter-spacing: 0; }
+:is(#shell, .app-shell) :is(.section-title-row, .table-header) { min-height: 0; }
+:is(#shell, .app-shell) .notice { margin: 10px var(--shell-gutter) 0; min-height: 34px; padding: 4px 10px; font-size: 12.5px; }
+
+/* Controls: one height, one radius, no lift */
+:is(#shell, .app-shell) .button { min-height: var(--control); padding: 0 12px; border-radius: var(--control-radius); font-size: 12.5px; font-weight: 600; letter-spacing: 0; }
+:is(#shell, .app-shell) .button:hover:not(:disabled) { transform: none; }
+:is(#shell, .app-shell) .icon-button { border-radius: var(--control-radius); }
+:is(#shell, .app-shell) :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select) { min-height: var(--control); border-radius: var(--control-radius); font-size: 12.5px; }
+:is(#shell, .app-shell) .small-field { background: transparent; border: 0; box-shadow: none; }
+:is(#shell, .app-shell) summary { border-radius: var(--control-radius); }
+
+/* Checkboxes and radio buttons take the theme's colour everywhere (DOS draws its own [X]). */
+.app-shell:not([data-palette="dos"]) :is(input[type="checkbox"], input[type="radio"]) { appearance: none; -webkit-appearance: none; flex: none; display: inline-grid; place-content: center; width: 16px; height: 16px; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--theme-line-strong); border-radius: 4px; background: var(--theme-raised); box-shadow: none; vertical-align: -3px; }
+.app-shell:not([data-palette="dos"]) input[type="radio"] { border-radius: 50%; }
+.app-shell:not([data-palette="dos"]) :is(input[type="checkbox"], input[type="radio"]):is(:checked, :indeterminate) { border-color: var(--theme-accent); background: var(--theme-accent); }
+.app-shell:not([data-palette="dos"]) input[type="checkbox"]::before { content: ""; width: 10px; height: 10px; background: var(--theme-on-accent); clip-path: polygon(12% 48%, 0 62%, 38% 98%, 100% 20%, 86% 6%, 37% 70%); transform: scale(0); }
+.app-shell:not([data-palette="dos"]) input[type="checkbox"]:checked::before { transform: none; }
+.app-shell:not([data-palette="dos"]) input[type="checkbox"]:indeterminate::before { clip-path: inset(40% 0); transform: none; }
+.app-shell:not([data-palette="dos"]) input[type="radio"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--theme-on-accent); transform: scale(0); }
+.app-shell:not([data-palette="dos"]) input[type="radio"]:checked::before { transform: none; }
+.app-shell:not([data-palette="dos"]) :is(input[type="checkbox"], input[type="radio"]):disabled { opacity: .5; }
+
+/* Status bar */
+.app-shell .status-bar { flex: 0 0 var(--shell-status); display: flex; align-items: center; gap: 2px; min-width: 0; padding: 0 8px; border-top: 1px solid var(--theme-line); color: var(--shell-chrome-muted); background: var(--shell-status-fill); font-size: 11.5px; position: relative; z-index: 3; }
+.app-shell .status-bar-item { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 8px; border: 0; color: inherit; background: transparent; font: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.app-shell button.status-bar-item:hover { color: var(--shell-chrome-text); background: var(--shell-hover); }
+.app-shell .status-bar-activity { flex: 1; min-width: 0; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Library toolbar, filters and sources */
+:is(#shell, .app-shell) .library-queue-manager { gap: 10px; }
+:is(#shell, .app-shell) .library-toolbar-idle { display: contents; }
+:is(#shell, .app-shell) .library-queue-heading { display: flex; align-items: center; justify-content: flex-end; padding: 0; margin: 0; border: 0; }
+:is(#shell, .app-shell) .library-queue-manager { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+:is(#shell, .app-shell) .library-queue-manager > * { grid-column: 1 / -1; }
+:is(#shell, .app-shell) .library-queue-manager > .library-queue-heading { grid-column: 2; grid-row: 1; }
+:is(#shell, .app-shell) .library-queue-manager > .library-source-strip { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+:is(#shell, .app-shell) .library-source-chip { min-height: var(--control); gap: 2px; padding: 0 6px 0 2px; border-radius: var(--control-radius); }
+:is(#shell, .app-shell) .library-source-chip :is(.queue-drag-handle, .queue-move) { width: 22px; height: 24px; min-width: 22px; min-height: 24px; }
+:is(#shell, .app-shell) .library-source-chip .library-source-name { min-width: 0; padding: 0 6px; font-size: 12.5px; }
+:is(#shell, .app-shell) .library-source-chip .text-button { padding: 2px 6px; font-size: 12px; }
+.app-shell .library-queue-disclosures { display: flex; flex-wrap: wrap; gap: 0 18px; }
+:is(#shell, .app-shell) .library-queue-disclosures > details { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+:is(#shell, .app-shell) .library-queue-disclosures > details[open] { flex: 1 0 100%; }
+:is(#shell, .app-shell) .library-queue-disclosures summary { padding: 2px; color: var(--theme-muted); font-size: 12.5px; font-weight: 500; }
+:is(#shell, .app-shell) .library-queue-disclosures summary:hover { color: var(--theme-text); }
+.app-shell .library-command-bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.app-shell .library-command-bar .search-box { flex: 0 1 260px; min-width: 150px; height: var(--control); }
+.app-shell .segmented { display: flex; min-width: 0; margin-right: auto; padding: 2px; border: 1px solid var(--shell-field-line); border-radius: calc(var(--control-radius) + 1px); background: color-mix(in srgb, var(--theme-page) 55%, var(--theme-surface)); overflow-x: auto; scrollbar-width: none; }
+.app-shell .segmented button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border: 0; border-radius: calc(var(--control-radius) - 1px); color: var(--theme-muted); background: transparent; font-size: 12.5px; font-weight: 500; }
+.app-shell .segmented button span { font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.app-shell .segmented button:hover:not(:disabled) { color: var(--theme-text); }
+.app-shell .segmented button[aria-pressed="true"] { color: var(--theme-text); background: var(--theme-raised); box-shadow: 0 0 0 1px var(--theme-line-strong), 0 1px 2px rgb(0 0 0 / 12%); }
+.app-shell .segmented button:disabled { color: color-mix(in srgb, var(--theme-muted) 65%, transparent); }
+.app-shell .library-sort { flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--theme-muted); font-size: 12.5px; }
+.app-shell .library-no-match { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 40px 0; color: var(--theme-muted); font-size: 13px; }
+
+/* Totals in Reports */
+.app-shell .report-totals { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; margin: 0 0 14px; padding: 12px 16px; }
+.app-shell .report-totals dt { color: var(--theme-muted); font-size: 12px; }
+.app-shell .report-totals dd { margin: 2px 0 0; color: var(--theme-text); font-size: 17px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.app-shell .report-totals p { flex: 1 0 100%; margin: 0; color: var(--theme-muted); font-size: 12px; }
+
+/* Command palette */
+:is(#shell, .app-shell, html) dialog.command-palette { inset: 64px 0 auto; margin: 0 auto; width: min(560px, calc(100vw - 32px)); padding: 0; overflow: hidden; border: 1px solid var(--theme-line-strong); border-radius: calc(var(--control-radius) * 1.6); color: var(--theme-text); background: var(--theme-surface); box-shadow: 0 24px 64px rgb(0 0 0 / 38%); clip-path: none; }
+dialog.command-palette::backdrop { background: rgb(0 0 0 / 28%); backdrop-filter: none; }
+.app-shell .command-palette-field { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--theme-line); color: var(--theme-muted); }
+:is(#shell, .app-shell) .command-palette-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; color: var(--theme-text); background: transparent; box-shadow: none; outline: 0; font-size: 14px; }
+.app-shell .command-palette-list { max-height: min(380px, calc(100dvh - 160px)); padding: 6px; overflow-y: auto; }
+.app-shell .command-palette-row { display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 10px; border: 0; border-radius: var(--control-radius); color: var(--theme-text); background: transparent; font-size: 13px; text-align: left; }
+.app-shell .command-palette-row > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-shell .command-palette-row small { color: var(--theme-muted); font-size: 12px; }
+.app-shell .command-palette-row.active:not(:disabled) { background: var(--theme-accent-soft); }
+.app-shell .command-palette-row:disabled { color: var(--theme-muted); opacity: .6; }
+.app-shell .command-palette-empty { margin: 0; padding: 24px; color: var(--theme-muted); font-size: 13px; text-align: center; }
+
+@media (max-width: 1080px) {
+  .app-shell { --shell-list: 52px; }
+  :is(#shell, .app-shell) .brand-lockup { justify-content: center; padding: 0; }
+  :is(#shell, .app-shell) .nav-item { justify-content: center; padding: 0; }
+  .app-shell .status-bar-safety { display: none; }
+}
+@media (max-width: 800px) {
+  .app-shell { --shell-list: 46px; --shell-gutter: 12px; }
+  :is(#shell, .app-shell) .sidebar { padding: 0 5px 6px; }
+  :is(#shell, .app-shell) .topbar { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; padding: 0 8px; }
+  .app-shell .toolbar-search { width: var(--control); padding: 0; justify-content: center; border-color: transparent; background: transparent; }
+  .app-shell .toolbar-search :is(span, kbd) { display: none; }
+  .app-shell .library-command-bar { flex-wrap: wrap; }
+  .app-shell .segmented { flex: 1 0 100%; }
+  .app-shell .library-command-bar .search-box { flex: 1 1 150px; }
+  :is(#shell, .app-shell) .page-heading { align-items: flex-start; }
+}
+@media (max-width: 520px) {
+  :is(#shell, .app-shell) .theme-control > svg, .app-shell .status-bar-activity, .app-shell .library-sort > span { display: none; }
+  :is(#shell, .app-shell) .library-queue-manager { grid-template-columns: minmax(0, 1fr); }
+  :is(#shell, .app-shell) .library-queue-manager > .library-queue-heading { grid-column: 1; grid-row: 1; justify-content: flex-start; }
+  :is(#shell, .app-shell) .library-queue-manager > .library-source-strip { grid-row: 2; }
+}
+
+/* Poster cards: the art leads. Selection sits on the poster and the actions are one quiet row. */
+:is(#shell, .app-shell) .library-poster-grid { gap: 10px; margin-inline: calc(var(--shell-gutter) * -1); margin-bottom: -20px; padding-inline: var(--shell-gutter); padding-bottom: 20px; }
+:is(#shell, .app-shell) .library-poster-cards { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: 14px; }
+:is(#shell, .app-shell) .library-poster-card { position: relative; gap: 8px; padding: 8px; border-radius: calc(var(--control-radius) * 1.6); }
+:is(#shell, .app-shell) .library-poster-frame { border-radius: calc(var(--control-radius) * 1.1); }
+:is(#shell, .app-shell) .library-poster-topline { position: absolute; z-index: 2; top: 14px; left: 14px; right: 14px; pointer-events: none; }
+:is(#shell, .app-shell) .library-poster-topline > * { pointer-events: auto; }
+:is(#shell, .app-shell) .library-poster-check { gap: 0; padding: 4px; border-radius: var(--control-radius); background: color-mix(in srgb, var(--theme-surface) 88%, transparent); }
+:is(#shell, .app-shell) .library-poster-check span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:is(#shell, .app-shell) .library-poster-badge { border-radius: var(--control-radius); font-weight: 600; }
+:is(#shell, .app-shell) .library-poster-copy { gap: 2px; }
+:is(#shell, .app-shell) .library-poster-copy strong { font-size: 13.5px; }
+:is(#shell, .app-shell) :is(.library-poster-copy small, .library-poster-proposed, .library-poster-proposed code, .library-poster-details, .library-poster-note) { font-size: 12px; }
+.app-shell .library-poster-tools { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; padding-top: 6px; border-top: 1px solid color-mix(in srgb, var(--theme-text) 10%, transparent); }
+.app-shell .library-poster-buttons { display: inline-flex; gap: 1px; }
+:is(#shell, .app-shell) .library-poster-tools .icon-button { width: 26px; height: 26px; min-height: 0; border-color: transparent; color: var(--theme-muted); background: transparent; box-shadow: none; clip-path: none; }
+:is(#shell, .app-shell) .library-poster-tools .icon-button:hover:not(:disabled) { color: var(--theme-text); background: var(--shell-hover); }
+:is(#shell, .app-shell) .library-poster-animated { gap: 6px; font-size: 12px; color: var(--theme-muted); }
+:is(#shell, .app-shell) .library-poster-toolbar { min-height: 28px; justify-content: flex-start; }
+:is(#shell, .app-shell) .library-poster-select { font-size: 12.5px; font-weight: 500; }
+:is(#shell, .app-shell) .library-poster-actions { position: sticky; z-index: 3; bottom: -20px; margin: 4px calc(var(--shell-gutter) * -1) -20px; padding: 8px var(--shell-gutter); gap: 8px; border-width: 1px 0 0; border-radius: 0; background: var(--theme-surface); box-shadow: 0 -8px 20px rgb(0 0 0 / 8%); clip-path: none; }
+
+/* Run: the task picker is a tool strip */
+:is(#shell, .app-shell) .run-mode-picker { gap: 10px; margin-top: 0; }
+.app-shell:is([data-palette="cinema"], [data-palette="dos"], [data-instrument]) .run-mode-picker { padding: 12px 14px; }
+:is(#shell, .app-shell) .run-mode-tabs { gap: 2px; padding: 3px; border-radius: calc(var(--control-radius) + 2px); }
+:is(#shell, .app-shell) .run-mode-tab { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 34px; padding: 0 10px; border-radius: var(--control-radius); }
+:is(#shell, .app-shell) .run-mode-tab-icon, :is(#shell, .app-shell) .run-mode-tab.selected .run-mode-tab-icon { width: auto; height: auto; color: inherit; background: transparent; box-shadow: none; border: 0; }
+:is(#shell, .app-shell) .run-mode-tab.selected .run-mode-tab-icon { color: var(--theme-accent-strong); }
+:is(#shell, .app-shell) .run-mode-tab-title { font-size: 13px; }
+:is(#shell, .app-shell) .run-mode-copy p { font-size: 13px; }
+:is(#shell, .app-shell) .run-mode-copy small { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+:is(#shell, .app-shell) :is(.library-chip, .edit-badge, .mode-guidance) { border-color: var(--theme-line); border-radius: var(--control-radius); color: var(--theme-muted); background: transparent; box-shadow: none; clip-path: none; font-size: 12px; }
+:is(#shell, .app-shell) :is(.launch-icon, .settings-icon, .report-item-icon, .empty-icon) { border-color: transparent; border-radius: var(--control-radius); color: var(--theme-accent-strong); background: var(--theme-accent-soft); }
+
+/* A framed skin puts its page heading on a panel, so nothing in the backdrop runs behind the words. */
+:is(#shell, .app-shell):is([data-palette="cinema"], [data-palette="dos"], [data-instrument]) .page-heading { padding: 9px 14px; border: var(--q-border-width) var(--q-border-style) var(--q-frame); border-radius: var(--q-radius); background: var(--q-frame-bg); }
+:is(#shell, .app-shell):is([data-palette="cinema"], [data-palette="dos"], [data-instrument]) .library-queue-manager { padding: 10px 14px; }
+:is(#shell, .app-shell):is([data-palette="cinema"], [data-palette="dos"], [data-instrument]) .library-poster-toolbar { min-height: 0; padding: 5px 12px; }
+:is(#shell, .app-shell)[data-palette="cinema"] .page-wrap { padding-top: 36px; }
+
+/* The library fills the window: the action bar rests on the status bar even when there are few posters. */
+:is(#shell, .app-shell) .page-wrap-library > .library-poster-grid { flex: 1 0 auto; display: flex; flex-direction: column; }
+:is(#shell, .app-shell) .page-wrap-library .library-poster-cards { flex: 1 0 auto; }
+:is(#shell, .app-shell) .library-queue-disclosures { align-items: center; }
+:is(#shell, .app-shell) .library-queue-disclosures summary { display: list-item; min-height: 0; padding: 0; font-size: 12.5px; font-weight: 500; width: fit-content; line-height: 20px; list-style-position: inside; }
+:is(#shell, .app-shell):is([data-palette="cinema"], [data-instrument]) .library-command-bar { padding: 6px 8px; border-radius: var(--q-radius); background: var(--q-frame-bg); }
+:is(#shell, .app-shell) .empty-state h2 { font-size: 16px; }
+
+/* Settings: a tab strip, then one flat list. Panels never sit inside panels. */
+:is(#shell, .app-shell) .settings-jump { gap: 0; padding: 0; border-bottom: 1px solid var(--theme-line); background: transparent; }
+:is(#shell, .app-shell) .settings-jump a { min-height: 34px; display: inline-flex; align-items: center; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--theme-muted); background: transparent; box-shadow: none; clip-path: none; font-size: 13px; font-weight: 600; text-decoration: none; }
+:is(#shell, .app-shell) .settings-jump a:is(:hover, :focus-visible) { border-bottom-color: var(--theme-accent); color: var(--theme-text); }
+:is(#shell, .app-shell) .metadata-source-grid { gap: 0; border: 1px solid var(--theme-line); border-radius: var(--q-radius, 8px); overflow: hidden; }
+:is(#shell, .app-shell) .metadata-provider-card { min-height: 0; gap: 4px; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--theme-line); border-radius: 0; background: transparent; box-shadow: none; clip-path: none; }
+:is(#shell, .app-shell) .metadata-provider-card.provider-selected { background: color-mix(in srgb, var(--theme-accent) 7%, transparent); }
+:is(#shell, .app-shell) .metadata-provider-card > p { min-height: 0; padding-left: 26px; }
+:is(#shell, .app-shell) .metadata-provider-card > .provider-setup-link { min-height: 28px; margin: 0 0 0 26px; justify-self: start; }
+:is(#shell, .app-shell) .metadata-provider-choice strong { font-size: 14px; letter-spacing: 0; }
+:is(#shell, .app-shell) .provider-state { border-radius: var(--control-radius); font-size: 11px; }
+
+/* YouTube: every control starts on the same line, whatever its neighbours hold. */
+:is(#shell, .app-shell) .upload-profile-controls.youtube-settings-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 20px; }
+:is(#shell, .app-shell) .upload-profile-controls > * { align-content: start; min-height: 0; gap: 6px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+:is(#shell, .app-shell) .upload-profile-controls > * > span:first-child { min-height: 24px; display: flex; align-items: center; gap: 6px; }
+:is(#shell, .app-shell) .upload-profile-controls select { min-height: 32px; border-radius: var(--control-radius); font-size: 13px; text-overflow: ellipsis; }
+
+/* Help reads as a manual: a compact measure and no decorative icon tiles. */
+:is(#shell, .app-shell) .help-page { gap: 12px; }
+:is(#shell, .app-shell) .help-card { box-shadow: none; }
+:is(#shell, .app-shell) .help-card-icon { display: none; }
+:is(#shell, .app-shell) .help-card h2 { margin: 0 0 8px; font-size: 16px; }
+
+/* Identify & organize */
+:is(#shell, .app-shell) .metadata-workbench { gap: 12px; }
+:is(#shell, .app-shell) .metadata-kind-switch { gap: 0; }
+:is(#shell, .app-shell) .metadata-kind-switch button { min-height: 32px; padding: 0 14px; border-radius: 0; font-size: 13px; }
+:is(#shell, .app-shell) .metadata-kind-switch button:first-child { border-radius: var(--control-radius) 0 0 var(--control-radius); }
+:is(#shell, .app-shell) .metadata-kind-switch button:last-child { margin-left: -1px; border-radius: 0 var(--control-radius) var(--control-radius) 0; }
+:is(#shell, .app-shell) .metadata-lookup-privacy { padding: 8px 12px; border-left: 2px solid var(--theme-line); background: var(--theme-surface); }
+:is(#shell, .app-shell) :is(.link-button, .text-button) { min-height: 28px; font-size: 13px; letter-spacing: 0; }
+@media (max-width: 800px) {
+  :is(#shell, .app-shell) .settings-jump { flex-wrap: wrap; }
+}
+/* Square-cornered skins stay square all the way down. */
+:is(#shell, .app-shell):is([data-palette="dos"], [data-instrument="phosphor"], [data-instrument="breach"]) :is(.settings-card, .settings-card > *, .toggle-row, .form-row, .table-card, .report-totals, .library-command-bar) { border-radius: 0; }
+
+/* Dialogs: content never touches the frame. */
+:is(#shell, .app-shell) .metadata-review-dialog-content { padding: 16px 20px; }
+:is(#shell, .app-shell) .metadata-review-dialog-header { padding: 14px 20px; }
+:is(#shell, .app-shell) .metadata-review-dialog-title h2 { font-size: 19px; }
+:is(#shell, .app-shell) .metadata-review-dialog-footer { padding: 10px 20px; }
+:is(#shell, .app-shell) .review-studio { padding: 0 0 12px; }
+:is(#shell, .app-shell) .library-poster-toolbar-empty { display: none; }
+:is(#shell, .app-shell) .search-box input:focus-visible { outline: 0; box-shadow: none; }
+@media (max-width: 520px) {
+  :is(#shell, .app-shell) .toolbar-options { flex-wrap: wrap; min-width: 0; gap: 6px 14px; }
+  :is(#shell, .app-shell) .toolbar-options > * { min-width: 0; white-space: normal; }
+}
+@media (max-width: 1080px) {
+  :is(#shell, .app-shell) .library-sort > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 520px) {
+  :is(#shell, .app-shell) .library-poster-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  :is(#shell, .app-shell) .library-poster-tools { flex-wrap: wrap; }
+  :is(#shell, .app-shell) .run-launch > div { flex: 1 1 100%; }
+  :is(#shell, .app-shell) .run-launch { flex-wrap: wrap; }
+  .app-shell span.status-bar-item { flex: 0 1 auto; display: block; height: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; }
+  .app-shell span.status-bar-safety, .app-shell span.status-bar-version { display: none; }
+}

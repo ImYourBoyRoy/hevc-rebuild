@@ -335,7 +335,8 @@ forcibly killed, relaunch `pnpm tauri dev` to recreate the local endpoint.
 
 The shortcut map is F8 Help, Alt+1 Library, Alt+2 Run, Alt+3 YouTube, Alt+4
 Settings, Alt+5 Reports, Alt+6 Help, Alt+M metadata, Alt+S stop-after-current,
-Alt+Shift+S stop-now confirmation, and Ctrl+Enter start. The channel is
+Alt+Shift+S stop-now confirmation, Ctrl+Enter start, Ctrl+K
+command search, and Ctrl+F find in the library. The channel is
 disabled by default and never executes shell commands. Native pickers,
 drag/drop, screen-reader announcements, close/reopen, and live stop-now still
 need a real-window acceptance pass.

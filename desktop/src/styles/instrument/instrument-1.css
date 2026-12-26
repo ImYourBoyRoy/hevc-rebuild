@@ -120,11 +120,7 @@ html[data-instrument] .app-shell .brand-mark {
 }
 html[data-instrument] .app-shell .brand-name,
 html[data-instrument] .app-shell .brand-name span { color: var(--signal); }
-html[data-instrument] .app-shell .brand-edition,
-html[data-instrument] .app-shell .workspace-label,
-html[data-instrument] .app-shell .sidebar-library-copy span,
-html[data-instrument] .app-shell .sidebar-bottom,
-html[data-instrument] .app-shell .version-tag { color: var(--theme-muted); }
+
 html[data-instrument] .app-shell .nav-item { color: var(--theme-muted); }
 html[data-instrument] .app-shell .nav-item:hover,
 html[data-instrument] .app-shell .nav-item.active {
@@ -133,11 +129,7 @@ html[data-instrument] .app-shell .nav-item.active {
   text-shadow: 0 0 10px color-mix(in srgb, var(--signal) 70%, transparent);
   box-shadow: inset 3px 0 0 var(--signal), 0 0 16px color-mix(in srgb, var(--signal) 18%, transparent);
 }
-html[data-instrument] .app-shell .sidebar-library {
-  border-color: var(--signal);
-  background: transparent;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--signal) 35%, transparent);
-}
+
 html[data-instrument] .app-shell .connection-dot.green,
 html[data-instrument] .app-shell .status-dot {
   background: var(--signal);
@@ -168,18 +160,16 @@ html[data-instrument] .app-shell .main-panel::after {
   animation: instrument-drift 7.5s linear infinite;
 }
 html[data-instrument] .app-shell .topbar,
-html[data-instrument] .app-shell .page-wrap,
-html[data-instrument] .app-shell .page-footer { position: relative; z-index: 1; }
+html[data-instrument] .app-shell .page-wrap { position: relative; z-index: 1; }
 html[data-instrument] .app-shell .topbar {
   color: var(--theme-muted);
   background: #000;
   border-bottom: 1px solid var(--signal);
   box-shadow: 0 10px 24px color-mix(in srgb, var(--signal) 16%, transparent);
 }
-html[data-instrument] .app-shell .breadcrumbs,
-html[data-instrument] .app-shell .breadcrumbs strong,
+
 html[data-instrument] .app-shell .eyebrow { letter-spacing: .08em; }
-html[data-instrument] .app-shell .breadcrumbs strong,
+
 html[data-instrument] .app-shell .page-heading h1,
 html[data-instrument] .app-shell .eyebrow { color: var(--theme-text); }
 html[data-instrument] .app-shell :is(.page-heading h1 em, .hero-copy h2 span) {

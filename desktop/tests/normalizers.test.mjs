@@ -22,7 +22,7 @@ test("normalizePage maps the saved home page to library and rejects unknown page
 test("pageLabel names every page and treats home as Library", () => {
   assert.deepEqual(
     ["home", "library", "metadata", "youtube", "run", "settings", "reports", "help"].map(pageLabel),
-    ["Library", "Library", "Organize titles", "YouTube", "Run", "Settings", "Reports & errors", "Help & commands"],
+    ["Library", "Library", "Organize titles", "YouTube", "Run", "Settings", "Reports", "Help"],
   );
   assert.equal(pageLabel("unknown"), "Library");
 });

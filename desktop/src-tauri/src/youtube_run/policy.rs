@@ -91,6 +91,33 @@ pub(super) fn source_policy(
 }
 
 /// Extract source HDR10+ JSON into the app work tree for a later MP4 inject.
+/// The scratch folder of one file's HDR10+ data. Its name is unique, and it is removed on every way
+/// out (finished, failed or stopped), so a failed export can never block the next one.
+pub(super) struct Hdr10PlusWorkDir(PathBuf);
+
+impl Hdr10PlusWorkDir {
+    pub(super) fn create(source: &Path, work_root: &str) -> Result<Self, String> {
+        let path = crate::media_work_directory(source, work_root)?.join(format!(
+            "youtube-hdr10plus-{}",
+            crate::rebuild_run::unique_token()
+        ));
+        fs::create_dir_all(&path)
+            .map_err(|error| format!("Could not create HDR10+ work folder: {error}"))?;
+        Ok(Self(path))
+    }
+
+    pub(super) fn path(&self) -> &Path {
+        &self.0
+    }
+}
+
+impl Drop for Hdr10PlusWorkDir {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+        crate::rebuild_run::remove_empty_auto_work_root(&self.0);
+    }
+}
+
 pub(super) fn extract_youtube_hdr10plus_json(
     tools: &Tools,
     source: &Path,
@@ -110,9 +137,7 @@ pub(super) fn extract_youtube_hdr10plus_json(
         .pointer("/video/codec")
         .and_then(Value::as_str)
         .unwrap_or("hevc");
-    fs::create_dir_all(work_dir)
-        .map_err(|error| format!("Could not create HDR10+ work folder: {error}"))?;
-    let metadata_json = work_dir.join(format!("youtube-hdr10plus-{}.json", std::process::id()));
+    let metadata_json = work_dir.join("hdr10plus.json");
     if metadata_json.exists() {
         return Err(format!(
             "HDR10+ extract refused to overwrite {}",
@@ -248,7 +273,7 @@ pub(super) fn human_bytes(bytes: u64) -> String {
     }
 }
 
-pub(super) fn temporary_name(destination: &Path) -> PathBuf {
+pub(crate) fn temporary_name(destination: &Path) -> PathBuf {
     static COUNTER: AtomicU64 = AtomicU64::new(0);
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)

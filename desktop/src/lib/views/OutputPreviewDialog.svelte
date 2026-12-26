@@ -3,9 +3,10 @@
      rebuild acknowledgement. Pure view; the route owns the preview, the flags
      and the start action. -->
 <script lang="ts">
-  import { AlertTriangle, CheckCircle2, Cpu, Film, HardDrive, X } from "@lucide/svelte";
+  import { AlertTriangle, CheckCircle2, Cpu, Film, HardDrive, TrendingDown, X } from "@lucide/svelte";
   import Modal from "../Modal.svelte";
   import type { SourceRunBatch } from "../run-controller.js";
+  import type { SizeForecast } from "../space-history.js";
   import type { MediaEntry, OutputPreview } from "../types.js";
   import { bytes } from "../format.js";
   import { archivedOriginalPath, fileName } from "../queue-paths.js";
@@ -22,13 +23,16 @@
     selectedMediaPathsForRun: string[];
     selectedRunDiskBudget: { working: number; floored: boolean };
     selectedRunFreeBytes: number;
+    /** From this user's own finished rebuilds; null when there are too few. */
+    sizeForecast: SizeForecast | null;
+    selectedInputBytes: number;
     onClose: () => void;
     adjustOutputFolders: () => void;
     onConfirm: () => unknown;
   }
   let {
     open, fullAck = $bindable(), outputPreview, outputPreviewBusy, canStart, runLaunchButton, runBatches, selectedRunEntries, selectedMediaPathsForRun,
-    selectedRunDiskBudget, selectedRunFreeBytes, onClose, adjustOutputFolders, onConfirm,
+    selectedRunDiskBudget, selectedRunFreeBytes, sizeForecast, selectedInputBytes, onClose, adjustOutputFolders, onConfirm,
   }: Props = $props();
 </script>
 
@@ -38,7 +42,7 @@
       <div class="eyebrow">REVIEW BEFORE START · {outputPreview.mode.toUpperCase()}</div>
       <h2 id="output-preview-title">{outputPreview.mode === "full" ? "Review destinations, then start the rebuild" : "Review where these files will go"}</h2>
       <p>{outputPreview.fileCount} file{outputPreview.fileCount === 1 ? "" : "s"} across {outputPreview.sourceCount} source{outputPreview.sourceCount === 1 ? "" : "s"}. Destinations, collisions, and disk space are checked here before anything is written.</p>
-      <div class="confirm-facts"><span><Film size={16} /> {selectedRunEntries.length} {selectedMediaPathsForRun.length ? "selected" : "queued"} file{selectedRunEntries.length === 1 ? "" : "s"}</span><span class="confirm-disk"><HardDrive size={16} /> About {bytes(selectedRunDiskBudget.working)} of temporary space for {selectedRunEntries.length === 1 ? "this file" : "the largest file"}{#if selectedRunDiskBudget.floored}. The finished size is not known yet, so the budget stays at 2 GB even for a small file{/if}. {Number.isFinite(selectedRunFreeBytes) ? `${bytes(selectedRunFreeBytes)} is already free on ${runBatches.length === 1 ? "this volume" : "the tightest volume"}` : "Free space is checked again before the file starts"}.</span><span><Cpu size={16} /> CPU libx265 · one file at a time</span></div>
+      <div class="confirm-facts"><span><Film size={16} /> {selectedRunEntries.length} {selectedMediaPathsForRun.length ? "selected" : "queued"} file{selectedRunEntries.length === 1 ? "" : "s"}</span><span class="confirm-disk"><HardDrive size={16} /> About {bytes(selectedRunDiskBudget.working)} of temporary space for {selectedRunEntries.length === 1 ? "this file" : "the largest file"}{#if selectedRunDiskBudget.floored}. The finished size is not known yet, so the budget stays at 2 GB even for a small file{/if}. {Number.isFinite(selectedRunFreeBytes) ? `${bytes(selectedRunFreeBytes)} is already free on ${runBatches.length === 1 ? "this volume" : "the tightest volume"}` : "Free space is checked again before the file starts"}.</span>{#if outputPreview.mode === "full"}<span class="confirm-disk"><TrendingDown size={16} /> {#if sizeForecast}Likely result: {bytes(selectedInputBytes)} becomes about {bytes(sizeForecast.likely)}, usually between {bytes(sizeForecast.low)} and {bytes(sizeForecast.high)}. Based on your last {sizeForecast.basis} rebuilds.{:else}{bytes(selectedInputBytes)} to rebuild. A size forecast appears once five rebuilds have finished.{/if}</span>{/if}<span><Cpu size={16} /> CPU libx265 · one file at a time</span></div>
       {#if outputPreview.eligible}
         <div class="queue-output-status clear"><CheckCircle2 size={17} /><span>No existing-output or duplicate-path collisions were found.</span></div>
       {:else}

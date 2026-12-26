@@ -9,7 +9,10 @@ pub(super) fn release_temporary_output(
     options: &RebuildRunOptions,
 ) {
     let status = state.status();
-    let late = state.phase.holds_finished_output() && !status.is_success();
+    // An aborted file is discarded, as the stop dialog says; only a failure keeps its output.
+    let late = state.phase.holds_finished_output()
+        && !status.is_success()
+        && status != RunStatus::Interrupted;
     if !late {
         if let Some(temp) = state.temp_output.take() {
             if !options.keep_work && temp.exists() {

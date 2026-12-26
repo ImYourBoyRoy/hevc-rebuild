@@ -68,13 +68,13 @@ test("a safe stop needs an active run, calls request_stop and reports success or
   assert.deepEqual(bad.calls.at(-1), ["notice", "error", "Could not request a safe stop: Error: nope"]);
 });
 
-test("stop now needs an active run that is not already stopping safely, and closes its confirmation", async () => {
+test("stop now needs an active run and closes its confirmation", async () => {
   const idle = harness();
   await idle.controller.confirmStopNow();
   assert.deepEqual(idle.invokes, []);
   const safe = harness({ workspaceSetup: (workspace) => { workspace.run.id = "run-1"; workspace.run.stopAfterCurrent = true; } });
   await safe.controller.confirmStopNow();
-  assert.deepEqual(safe.invokes, []);
+  assert.deepEqual(safe.invokes, [{ command: "request_abort", args: { runId: "run-1" } }], "a safe stop can still be turned into a stop now");
   const ok = harness({ workspaceSetup: (workspace) => { workspace.run.id = "run-1"; } });
   await ok.controller.confirmStopNow();
   assert.deepEqual(ok.invokes, [{ command: "request_abort", args: { runId: "run-1" } }]);

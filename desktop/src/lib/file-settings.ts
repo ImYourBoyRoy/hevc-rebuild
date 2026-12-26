@@ -23,7 +23,8 @@ export interface FileSettingsHost {
   runSettingsEditorPaths: string[];
   settings: Settings | null;
   queueMovieReviews: Record<string, QueueMovieReview>;
-  readonly queueSources: MediaQueueSource[];
+  /** The queued source that holds each file, keyed by normalized path. */
+  readonly queueSourceByPath: ReadonlyMap<string, MediaQueueSource>;
   readonly activeRoot: string | null;
   readonly selectedRunEntries: MediaEntry[];
   readonly workflowBusy: boolean;
@@ -81,9 +82,7 @@ export function createFileSettings(deps: FileSettingsDeps) {
   }
 
   function settingsForEntry(entry: MediaEntry): Settings | null | undefined {
-    const source = h.queueSources.find((candidate) =>
-      candidate.scanResult?.entries.some((item) => queuePathKey(item.path) === queuePathKey(entry.path)),
-    );
+    const source = h.queueSourceByPath.get(queuePathKey(entry.path));
     if (!source) return h.settings;
     return source.root === h.activeRoot
       ? h.settings ?? source.scanResult?.settings

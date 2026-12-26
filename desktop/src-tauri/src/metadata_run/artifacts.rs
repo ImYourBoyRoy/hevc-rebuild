@@ -16,7 +16,8 @@ pub(super) fn release_temporary_output(
         .unwrap_or("FAILED")
         .to_string();
     let succeeded = status == "METADATA_OK";
-    let late = FINISHED_OUTPUT_PHASES.contains(&state.phase) && !succeeded;
+    let late =
+        FINISHED_OUTPUT_PHASES.contains(&state.phase) && !succeeded && status != "INTERRUPTED";
     if !late {
         if let Some(temp) = state.temp_output.take() {
             if !options.keep_work && temp.exists() {

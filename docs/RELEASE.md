@@ -15,7 +15,10 @@ confirmed no MSI asset is present. The `v1.4.0` tag remains an unreleased,
 superseded candidate because its frontend responsive contract failed; the tag
 was preserved and no GitHub Release was created for it.
 
-Version 1.5.1 is a maintenance release: dependency and toolchain updates (Node 26,
+Version 1.6.0 lays the window out as a desktop application, reworks all eight
+themes, adds command search, library filters and space-saved totals, keeps the
+computer awake during jobs, and fixes stop-now, organizer rollback and orphaned
+encoders; see `CHANGELOG.md`. Version 1.5.1 is a maintenance release: dependency and toolchain updates (Node 26,
 pnpm 12, `sysinfo` 0.40 with a retrying resource-monitor handle, the patched
 `cookie` crate), a single-`.deb` upgrade fix for the launcher hooks, and the
 concise README; see `CHANGELOG.md`. Version 1.5.0 adds the headless `serve` mode (bearer-token login, read-only and

@@ -400,8 +400,15 @@ fn interrupted_session_keeps_the_original_and_removes_only_its_temporary_encode(
     fs::write(&source, b"original-video").expect("create original");
     fs::write(&finished, b"finished-source").expect("create finished source");
     fs::write(&output, b"validated-output").expect("create finished output");
-    let temp =
-        directory.join(".Chaos Theory.hevc-rebuild.abcdef0123456789abcdef0123456789.tmp.mkv");
+    // The names the engine really writes, so the matcher cannot drift from them.
+    let temp = directory.join(format!(
+        ".Chaos Theory.hevc-rebuild.{}.tmp.mkv",
+        crate::rebuild_run::unique_token()
+    ));
+    let upload = crate::youtube_run::temporary_name(&directory.join("Chaos Theory.mp4"));
+    fs::write(&upload, b"partial-upload").expect("create temporary upload");
+    let own = directory.join(".Chaos Theory.hevc-rebuild.notes.tmp.mkv");
+    fs::write(&own, b"not ours").expect("create an unrelated hidden file");
     fs::write(&temp, b"partial-encode").expect("create temporary encode");
     fs::create_dir(directory.join("old")).expect("create backup folder");
     fs::write(
@@ -472,8 +479,10 @@ fn interrupted_session_keeps_the_original_and_removes_only_its_temporary_encode(
     assert_eq!(recovery.cleared, 1);
     assert_eq!(recovery.completed, 1);
     assert_eq!(recovery.held, 1);
-    assert_eq!(recovery.removed_temporary_files, 1);
+    assert_eq!(recovery.removed_temporary_files, 2);
     assert!(!temp.exists());
+    assert!(!upload.exists());
+    assert_eq!(fs::read(&own).unwrap(), b"not ours");
     assert_eq!(fs::read(&source).unwrap(), b"original-video");
     assert_eq!(
         fs::read(directory.join("old").join("Chaos Theory.mkv")).unwrap(),

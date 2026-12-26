@@ -22,7 +22,7 @@
   import type { createSearchPanel } from "#lib/search-panel.js";
 
   type Props = {
-    derived: WorkbenchDerived;
+    bench: WorkbenchDerived;
     animationForPath: (path: string) => boolean;
     applyBatchLocalPoster: ReturnType<typeof createPosterSelection>["applyBatchLocalPoster"];
     artworkSaveState: WorkbenchArtworkSaveState;
@@ -60,17 +60,17 @@
     toggleMedia: ReturnType<typeof createOrganizerRename>["toggleMedia"];
     visibleCandidates: ReturnType<typeof createSearchPanel>["visibleCandidates"];
   };
-  let { derived, animationForPath, applyBatchLocalPoster, artworkSaveState, batchLocalPosterTargets, candidateListExpanded, chooseLocalPoster, chooseMovieLocalPoster, chooseMovieProviderPoster, compactItemMode, findMovieMatches, loadLocalArtworkPreviews, localAssetsState, localFileAssets, lookupState, movieAssignments = $bindable(), movieLookupLabel, movieSearchCount, onAnimationChange, organizerState, previewBatchLocalPoster, previewLocalArtwork, renameState, reviewMovieCandidate, reviewPosterOptions, saveLocalPoster, savedMovieMatchSet, searchMovieRecord, searchState, selectMovieArtwork, selectedMediaPaths = $bindable(), stopFilenameLookup, suggestionForPath, tmdbCredentialStatus, toggleCandidateList, toggleMedia, visibleCandidates }: Props = $props();
+  let { bench, animationForPath, applyBatchLocalPoster, artworkSaveState, batchLocalPosterTargets, candidateListExpanded, chooseLocalPoster, chooseMovieLocalPoster, chooseMovieProviderPoster, compactItemMode, findMovieMatches, loadLocalArtworkPreviews, localAssetsState, localFileAssets, lookupState, movieAssignments = $bindable(), movieLookupLabel, movieSearchCount, onAnimationChange, organizerState, previewBatchLocalPoster, previewLocalArtwork, renameState, reviewMovieCandidate, reviewPosterOptions, saveLocalPoster, savedMovieMatchSet, searchMovieRecord, searchState, selectMovieArtwork, selectedMediaPaths = $bindable(), stopFilenameLookup, suggestionForPath, tmdbCredentialStatus, toggleCandidateList, toggleMedia, visibleCandidates }: Props = $props();
 </script>
 
   {#if searchState.mediaKind === "movie" && organizerState.organizerSource === "analysis" && organizerState.organizerScan && compactItemMode}
-    {#each derived.visibleOrganizerFiles as file (file.path)}
-      {@const localFile = localFileAssets(file.path)}
-      {@const draft = movieAssignments[file.path]}
-      {@const matchSet = lookupState.movieSuggestions[file.path] ?? savedMovieMatchSet(file)}
-      {@const posterChoices = reviewPosterOptions(file.path, draft, matchSet?.results ?? [])}
-      {@const stagePoster = posterChoices.find((image) => image.id === draft?.posterId) ?? posterChoices[0]}
-      {@const stageImage = (draft?.localPosterPath ? localAssetsState.localArtworkPreviews[draft.localPosterPath] : "") || stagePoster?.imageUrl || stagePoster?.thumbnailUrl || ""}
+    {#each bench.visibleOrganizerFiles as file (file.path)}
+      {const localFile = $derived(localFileAssets(file.path))}
+      {const draft = $derived(movieAssignments[file.path])}
+      {const matchSet = $derived(lookupState.movieSuggestions[file.path] ?? savedMovieMatchSet(file))}
+      {const posterChoices = $derived(reviewPosterOptions(file.path, draft, matchSet?.results ?? []))}
+      {const stagePoster = $derived(posterChoices.find((image) => image.id === draft?.posterId) ?? posterChoices[0])}
+      {const stageImage = $derived((draft?.localPosterPath ? localAssetsState.localArtworkPreviews[draft.localPosterPath] : "") || stagePoster?.imageUrl || stagePoster?.thumbnailUrl || "")}
       <section class="review-studio" aria-label="Review this film">
         <div class="review-poster-column">
           <figure class="review-poster-stage">
@@ -79,12 +79,12 @@
           {#if posterChoices.length > 0 || (localFile?.artwork.length ?? 0) > 0}
             <div class="review-poster-rail" role="listbox" aria-label="Poster choices" {@attach previewLocalArtwork(localFile?.artwork ?? [])}>
               {#each localFile?.artwork ?? [] as image (image.path)}
-                <button type="button" role="option" aria-selected={draft?.localPosterPath === image.path} class:is-selected={draft?.localPosterPath === image.path} onclick={() => chooseMovieLocalPoster(file.path, image.path)}>
+                <button type="button" role="option" aria-selected={draft?.localPosterPath === image.path} class={{ "is-selected": draft?.localPosterPath === image.path }} onclick={() => chooseMovieLocalPoster(file.path, image.path)}>
                   {#if localAssetsState.localArtworkPreviews[image.path]}<img src={localAssetsState.localArtworkPreviews[image.path]} alt="" />{:else}<span>Local</span>{/if}
                 </button>
               {/each}
               {#each posterChoices as image (image.id)}
-                <button type="button" role="option" aria-selected={draft?.posterId === image.id && !draft?.localPosterPath} class:is-selected={(draft?.posterId === image.id || (!draft?.posterId && image.id === stagePoster?.id)) && !draft?.localPosterPath} onclick={() => selectMovieArtwork(file.path, image.id, image)}>
+                <button type="button" role="option" aria-selected={draft?.posterId === image.id && !draft?.localPosterPath} class={{ "is-selected": (draft?.posterId === image.id || (!draft?.posterId && image.id === stagePoster?.id)) && !draft?.localPosterPath }} onclick={() => selectMovieArtwork(file.path, image.id, image)}>
                   {#if image.thumbnailUrl || image.imageUrl}<img src={image.thumbnailUrl || image.imageUrl} alt="" referrerpolicy="no-referrer" />{:else}<span>{image.provider}</span>{/if}
                 </button>
               {/each}
@@ -123,7 +123,7 @@
                 <summary>Other title matches · {matchSet.results.length}</summary>
                 <div class="review-match-rail">
                   {#each matchSet.results.slice(0, 8) as row (`${row.provider}:${row.id}`)}
-                    {@const preview = candidatePreview(row)}
+                    {const preview = $derived(candidatePreview(row))}
                     <button type="button" onclick={() => reviewMovieCandidate(file.path, row, true)}>
                       {#if preview?.thumbnailUrl || preview?.imageUrl}<img src={preview.thumbnailUrl || preview.imageUrl} alt="" />{:else}<Film size={16} />{/if}
                       <span>{row.title}{row.year ? ` · ${row.year}` : ""}</span>
@@ -137,36 +137,36 @@
           <p class="review-status">Preparing this film…</p>
         {/if}
         <div class="review-poster-actions">
-          <button class="button secondary" type="button" disabled={!derived.desktop || lookupState.lookupBusy} onclick={() => findMovieMatches([file])}>{matchSet?.status === "searching" ? "Searching…" : "Find posters"}</button>
-          <button class="button secondary" type="button" disabled={!derived.desktop} onclick={() => searchMovieRecord(file, draft?.title)}><Search size={15} /> Search another title</button>
-          <button class="button secondary" type="button" disabled={!derived.desktop} onclick={() => chooseLocalPoster(file)}><ImagePlus size={15} /> Use your own image</button>
+          <button class="button secondary" type="button" disabled={!bench.desktop || lookupState.lookupBusy} onclick={() => findMovieMatches([file])}>{matchSet?.status === "searching" ? "Searching…" : "Find posters"}</button>
+          <button class="button secondary" type="button" disabled={!bench.desktop} onclick={() => searchMovieRecord(file, draft?.title)}><Search size={15} /> Search another title</button>
+          <button class="button secondary" type="button" disabled={!bench.desktop} onclick={() => chooseLocalPoster(file)}><ImagePlus size={15} /> Use your own image</button>
         </div>
       </section>
     {/each}
   {/if}
 
   {#if searchState.mediaKind === "movie" && organizerState.organizerSource === "analysis" && organizerState.organizerScan && !compactItemMode}
-    {@const movieScan = organizerState.organizerScan}
+    {const movieScan = $derived(organizerState.organizerScan)}
     <section class="metadata-analysis-movies card-surface" aria-label="Scanned movie selection">
-      <div class="metadata-analysis-movies-heading"><div><div class="eyebrow">ANALYZED MOVIES</div><strong>{derived.visibleOrganizerFiles.length} film file{derived.visibleOrganizerFiles.length === 1 ? "" : "s"}</strong></div><div class="metadata-movie-lookup-actions"><small>{derived.visibleOrganizerFiles.filter((file) => selectedMediaPaths.includes(file.path)).length} selected · title clues stay on this device</small><button class="button primary" disabled={!derived.desktop || lookupState.lookupBusy || movieSearchCount(derived.visibleOrganizerFiles) === 0} onclick={() => findMovieMatches(derived.visibleOrganizerFiles)}>{lookupState.lookupBusy && lookupState.lookupProgress?.label === "analyzed films" ? "Searching sources…" : movieSearchCount(derived.visibleOrganizerFiles) ? `Search ${movieSearchCount(derived.visibleOrganizerFiles)} needing a match` : "All films have saved matches"}</button>{#if lookupState.lookupBusy}<button class="link-button" onclick={stopFilenameLookup}>Stop after current lookup</button>{/if}</div></div>
+      <div class="metadata-analysis-movies-heading"><div><strong>{bench.visibleOrganizerFiles.length} film file{bench.visibleOrganizerFiles.length === 1 ? "" : "s"}</strong></div><div class="metadata-movie-lookup-actions"><small>{bench.visibleOrganizerFiles.filter((file) => selectedMediaPaths.includes(file.path)).length} selected · title clues stay on this device</small><button class="button primary" disabled={!bench.desktop || lookupState.lookupBusy || movieSearchCount(bench.visibleOrganizerFiles) === 0} onclick={() => findMovieMatches(bench.visibleOrganizerFiles)}>{lookupState.lookupBusy && lookupState.lookupProgress?.label === "analyzed films" ? "Searching sources…" : movieSearchCount(bench.visibleOrganizerFiles) ? `Search ${movieSearchCount(bench.visibleOrganizerFiles)} needing a match` : "All films have saved matches"}</button>{#if lookupState.lookupBusy}<button class="link-button" onclick={stopFilenameLookup}>Stop after current lookup</button>{/if}</div></div>
       {#if lookupState.lookupProgress?.label === "analyzed films"}<div class="metadata-lookup-progress" role="status">Searching {lookupState.lookupProgress.done} of {lookupState.lookupProgress.total} analyzed films. Duplicate title queries are reused.</div>{/if}
       {#if lookupState.lookupMessage && lookupState.lookupMessageScope === "analyzed films"}<div class="metadata-lookup-progress" role="status">{lookupState.lookupMessage}</div>{/if}
-      {#if derived.visibleOrganizerFiles.length}
+      {#if bench.visibleOrganizerFiles.length}
         <div class="metadata-analysis-movies-list">
-          {#each derived.visibleOrganizerFiles as file (file.path)}
-            {@const localFile = localFileAssets(file.path)}
-            {@const batchPosterTargets = batchLocalPosterTargets()}
-            {@const savedSuggestion = suggestionForPath(file.path)}
-            {@const matchSet = lookupState.movieSuggestions[file.path] ?? savedMovieMatchSet(file)}
-            {@const savedResult = suggestionResult(savedSuggestion, "movie")}
-            {@const reviewedPoster = movieAssignments[file.path] ? assignedMoviePoster(movieAssignments[file.path]) : undefined}
-            {@const selectedLocalPosterPreview = movieAssignments[file.path]?.localPosterPath ? localAssetsState.localArtworkPreviews[movieAssignments[file.path].localPosterPath] : ""}
-            {@const discoveredLocalPosterPath = preferredLocalPoster(localFile?.artwork ?? [], null)}
-            {@const discoveredLocalPosterPreview = discoveredLocalPosterPath ? localAssetsState.localArtworkPreviews[discoveredLocalPosterPath] : ""}
-            {@const matchImage = selectedLocalPosterPreview || reviewedPoster?.thumbnailUrl || reviewedPoster?.imageUrl || savedSuggestion?.artwork?.thumbnailUrl || savedSuggestion?.artwork?.imageUrl || discoveredLocalPosterPreview || ""}
+          {#each bench.visibleOrganizerFiles as file (file.path)}
+            {const localFile = $derived(localFileAssets(file.path))}
+            {const batchPosterTargets = $derived(batchLocalPosterTargets())}
+            {const savedSuggestion = $derived(suggestionForPath(file.path))}
+            {const matchSet = $derived(lookupState.movieSuggestions[file.path] ?? savedMovieMatchSet(file))}
+            {const savedResult = $derived(suggestionResult(savedSuggestion, "movie"))}
+            {const reviewedPoster = $derived(movieAssignments[file.path] ? assignedMoviePoster(movieAssignments[file.path]) : undefined)}
+            {const selectedLocalPosterPreview = $derived(movieAssignments[file.path]?.localPosterPath ? localAssetsState.localArtworkPreviews[movieAssignments[file.path].localPosterPath] : "")}
+            {const discoveredLocalPosterPath = $derived(preferredLocalPoster(localFile?.artwork ?? [], null))}
+            {const discoveredLocalPosterPreview = $derived(discoveredLocalPosterPath ? localAssetsState.localArtworkPreviews[discoveredLocalPosterPath] : "")}
+            {const matchImage = $derived(selectedLocalPosterPreview || reviewedPoster?.thumbnailUrl || reviewedPoster?.imageUrl || savedSuggestion?.artwork?.thumbnailUrl || savedSuggestion?.artwork?.imageUrl || discoveredLocalPosterPreview || "")}
             <article class="metadata-analysis-movie-row" data-media-path={file.path}>
-              <div class="metadata-analysis-movie-main"><label><input type="checkbox" checked={selectedMediaPaths.includes(file.path)} onchange={(event) => toggleMedia(file.path, event.currentTarget.checked)} /><span><strong>{file.name}</strong><small>{file.parentPath}</small></span></label><div class="metadata-record-actions"><button class="button secondary" disabled={!derived.desktop || lookupState.lookupBusy} onclick={() => savedResult && savedSuggestion?.status === "ready" ? reviewMovieCandidate(file.path, savedResult, true) : findMovieMatches([file])}>{movieLookupLabel(file, matchSet)}</button><button class="link-button" disabled={!derived.desktop} onclick={() => searchMovieRecord(file)}><Search size={14} /> Search another title</button></div></div>
-              <div class="metadata-movie-match-card" class:metadata-movie-match-reviewed={Boolean(movieAssignments[file.path])} class:metadata-movie-match-suggested={Boolean(!movieAssignments[file.path] && savedSuggestion?.status === "ready")} class:metadata-movie-match-empty={!movieAssignments[file.path] && savedSuggestion?.status !== "ready"}>
+              <div class="metadata-analysis-movie-main"><label><input type="checkbox" checked={selectedMediaPaths.includes(file.path)} onchange={(event) => toggleMedia(file.path, event.currentTarget.checked)} /><span><strong>{file.name}</strong><small>{file.parentPath}</small></span></label><div class="metadata-record-actions"><button class="button secondary" disabled={!bench.desktop || lookupState.lookupBusy} onclick={() => savedResult && savedSuggestion?.status === "ready" ? reviewMovieCandidate(file.path, savedResult, true) : findMovieMatches([file])}>{movieLookupLabel(file, matchSet)}</button><button class="link-button" disabled={!bench.desktop} onclick={() => searchMovieRecord(file)}><Search size={14} /> Search another title</button></div></div>
+              <div class={["metadata-movie-match-card", { "metadata-movie-match-reviewed": Boolean(movieAssignments[file.path]), "metadata-movie-match-suggested": Boolean(!movieAssignments[file.path] && savedSuggestion?.status === "ready"), "metadata-movie-match-empty": !movieAssignments[file.path] && savedSuggestion?.status !== "ready" }]}>
                 <div class="metadata-movie-match-poster">{#if matchImage}<img src={matchImage} alt="" loading="lazy" referrerpolicy="no-referrer" />{:else}<span><Film size={20} /></span>{/if}</div>
                 <div class="metadata-movie-match-copy"><small>{movieAssignments[file.path] ? "REVIEWED MATCH" : savedSuggestion?.status === "ready" ? "SAVED SUGGESTION" : localFile?.artwork.length ? "LOCAL ARTWORK FOUND" : matchSet?.status === "searching" ? "SEARCHING" : "NO MATCH YET"}</small><strong>{movieAssignments[file.path]?.title || savedSuggestion?.title || "Needs a title match"}{movieAssignments[file.path]?.year ? ` (${movieAssignments[file.path].year})` : savedSuggestion?.year ? ` (${savedSuggestion.year})` : ""}</strong><span>{movieAssignments[file.path] ? (selectedLocalPosterPreview ? "Local poster selected" : reviewedPoster ? `${reviewedPoster.provider} artwork selected` : discoveredLocalPosterPreview ? "Local artwork found below · choose it to use it" : "Review details and choose a poster below") : savedSuggestion?.status === "ready" ? `${savedSuggestion.provider?.toUpperCase() ?? "Public source"} · review before assigning` : localFile?.artwork.length ? "Artwork was found beside this file · open it below to preview" : matchSet?.status === "searching" ? "Checking public film records…" : "Search this film or use Search another title"}</span></div>
                 <div class="metadata-movie-match-actions">{#if movieAssignments[file.path]}<button class="link-button" type="button" onclick={() => lookupState.movieEditorOpen = { ...lookupState.movieEditorOpen, [file.path]: true }}><Pencil size={14} /> Edit</button>{:else if savedResult}<button class="button secondary" type="button" disabled={searchState.loadingDetail} onclick={() => reviewMovieCandidate(file.path, savedResult, true)}>Review & assign</button>{/if}</div>
@@ -179,7 +179,7 @@
                       <figure>
                         {#if localAssetsState.localArtworkPreviews[image.path]}<img src={localAssetsState.localArtworkPreviews[image.path]} alt={`${image.role}: ${image.name}`} />{:else if localAssetsState.localArtworkPreviewBusy[image.path]}<span>Loading preview…</span>{:else}<button class="link-button" onclick={() => loadLocalArtworkPreviews([image])}>Load preview</button>{/if}
                         {#if movieAssignments[file.path]}
-                          <button type="button" class="metadata-artwork-choice" class:selected={movieAssignments[file.path].localPosterPath === image.path} onclick={() => chooseMovieLocalPoster(file.path, image.path)}>{movieAssignments[file.path].localPosterPath === image.path ? "Clear local poster" : "Use as film poster"}</button>
+                          <button type="button" class={["metadata-artwork-choice", { selected: movieAssignments[file.path].localPosterPath === image.path }]} onclick={() => chooseMovieLocalPoster(file.path, image.path)}>{movieAssignments[file.path].localPosterPath === image.path ? "Clear local poster" : "Use as film poster"}</button>
                           {#if batchPosterTargets.length > 1}<button type="button" class="metadata-artwork-choice metadata-artwork-batch-choice" onclick={() => previewBatchLocalPoster(file.path, image.path)}>Use for {batchPosterTargets.length} selected films</button>{/if}
                           {#if artworkSaveState.pendingBatchLocalPoster?.sourcePath === file.path && artworkSaveState.pendingBatchLocalPoster.artworkPath === image.path}
                             <div class="metadata-local-batch-review">
@@ -207,11 +207,11 @@
                     {:else if !matchSet.results.length}<small>No likely matches. Search this film by another title or spelling.</small>
                     {:else}<div class="metadata-inline-candidates">
                       {#each visibleCandidates(matchSet.results, `movie:${file.path}`) as row (`${row.provider}:${row.id}`)}
-                        {@const preview = candidatePreview(row)}
-                        {@const evidence = candidateEvidence(row, matchSet.clue)}
+                        {const preview = $derived(candidatePreview(row))}
+                        {const evidence = $derived(candidateEvidence(row, matchSet.clue))}
                         <article class="metadata-inline-candidate">
                           {#if preview}<img class="metadata-inline-poster" src={preview.thumbnailUrl || preview.imageUrl} alt={`Artwork preview for ${row.title} from ${providerLabel(row.provider)}`} loading="lazy" referrerpolicy="no-referrer" />{/if}
-                          <div><strong>{row.title}</strong><small>{providerLabel(row.provider)} · {row.year ?? "Year unknown"} · <span class:metadata-year-conflict={evidence.conflict}>{evidence.text}</span></small></div>
+                          <div><strong>{row.title}</strong><small>{providerLabel(row.provider)} · {row.year ?? "Year unknown"} · <span class={{ "metadata-year-conflict": evidence.conflict }}>{evidence.text}</span></small></div>
                           <button class="button secondary" disabled={searchState.loadingDetail} onclick={() => reviewMovieCandidate(file.path, row, !evidence.conflict)}>{evidence.conflict ? "Review year conflict" : "Review & assign to this film"}</button>
                         </article>
                       {/each}
@@ -222,7 +222,7 @@
                 </details>
               {/if}
               {#if movieAssignments[file.path]}
-                {@const draft = movieAssignments[file.path]}
+                {const draft = $derived(movieAssignments[file.path])}
                 <details class="metadata-inline-draft" bind:open={lookupState.movieEditorOpen[file.path]}>
                   <summary>Edit this film’s metadata</summary>
                   <label>Title<input bind:value={movieAssignments[file.path].title} oninput={() => { renameState.renamePreview = null; }} /></label>

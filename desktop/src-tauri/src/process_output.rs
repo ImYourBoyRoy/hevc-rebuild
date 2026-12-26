@@ -12,6 +12,32 @@ pub(crate) fn spawn_owned(command: &mut Command) -> std::io::Result<Child> {
     command.spawn()
 }
 
+/// Like `spawn_owned`, for media tools that are worthless without this process: on Linux the
+/// system also ends the child when the thread that started it ends, so a closed or crashed app
+/// cannot leave an encoder running for hours. Start and wait on the same thread. Never use it
+/// for package updates, which must be allowed to finish.
+pub(crate) fn spawn_tied(command: &mut Command) -> std::io::Result<Child> {
+    #[cfg(target_os = "linux")]
+    {
+        use std::os::unix::process::CommandExt;
+        let parent = std::process::id() as libc::pid_t;
+        // SAFETY: only async-signal-safe calls run between fork and exec.
+        unsafe {
+            command.pre_exec(move || {
+                if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGKILL) != 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
+                // The parent may have ended before the request above was in place.
+                if libc::getppid() != parent {
+                    return Err(std::io::Error::from_raw_os_error(libc::ESRCH));
+                }
+                Ok(())
+            });
+        }
+    }
+    spawn_owned(command)
+}
+
 /// Re-send SIGKILL to a group a few times after the first kill.
 ///
 /// macOS can miss a child that was forked an instant before the first
@@ -109,6 +135,23 @@ mod tests {
     use super::*;
     use std::io::{self, Cursor};
     use std::sync::atomic::{AtomicUsize, Ordering};
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_tied_child_ends_with_the_thread_that_started_it() {
+        use std::os::unix::process::ExitStatusExt;
+        let start = |spawn: fn(&mut Command) -> std::io::Result<Child>| {
+            std::thread::spawn(move || spawn(Command::new("sleep").arg("30")).unwrap())
+                .join()
+                .unwrap()
+        };
+        let mut tied = start(spawn_tied);
+        assert_eq!(tied.wait().unwrap().signal(), Some(libc::SIGKILL));
+        let mut owned = start(spawn_owned);
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        assert!(owned.try_wait().unwrap().is_none());
+        kill_owned_group(owned.id()).unwrap();
+        owned.wait().unwrap();
+    }
     #[test]
     #[cfg(unix)]
     fn kill_owned_group_stops_spawned_child() {

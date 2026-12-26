@@ -39,8 +39,8 @@ export function pageLabel(id: Page): string {
   if (id === "youtube") return "YouTube";
   if (id === "run") return "Run";
   if (id === "settings") return "Settings";
-  if (id === "reports") return "Reports & errors";
-  if (id === "help") return "Help & commands";
+  if (id === "reports") return "Reports";
+  if (id === "help") return "Help";
   return "Library";
 }
 

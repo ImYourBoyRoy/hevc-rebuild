@@ -9,6 +9,7 @@ import type { AppPreferences } from './ui-contracts.js';
 import type {
   LibraryCrumb, LibraryPosterCard, MediaEntry, MediaQueueRunState, MetadataLookupStatus, QueueMetadataSuggestion, QueueMovieReview, QueueSeriesReview, Settings,
 } from './types.js';
+import type { LibraryItem } from './library-organize.ts';
 import { episodeIdentity, type LibrarySeriesGroup } from './library-browse.ts';
 import { bytes } from './format.ts';
 import { proposedFilenameForEntry } from './filename-template.ts';
@@ -26,15 +27,15 @@ export interface LibraryCardsDeps {
   getLibraryLocalPosters(): Record<string, string>;
   getAppPreferences(): AppPreferences;
   getMetadataLookupStatus(): MetadataLookupStatus | null;
-  getQueuedEntries(): MediaEntry[];
+  queuedEntry(path: string): MediaEntry | undefined;
   getFileTuneOverrides(): Record<string, string>;
-  getSelectedPaths(): string[];
-  getRunProgress(): RunProgressLike | null;
+  isSelected(path: string): boolean;
   getLibraryBrowse(): LibraryBrowseState | null;
   setLibraryBrowse(value: LibraryBrowseState | null): void;
   getLibrarySeriesGroups(): LibrarySeriesGroup[];
   getVisibleEntries(): MediaEntry[];
-  getCurrentPageEntries(): MediaEntry[];
+  /** The cards of the current page at the Library root, already filtered, sorted and paged. */
+  getPageItems(): LibraryItem[];
   reviewedSeriesForPath(path: string): QueueSeriesReview | undefined;
   seriesReviewStorageKey(root: string): string;
   settingsForEntry(entry: MediaEntry): Settings | null | undefined;
@@ -53,6 +54,20 @@ export interface LibraryCardsDeps {
   displayPosterUrl(path: string): string | null;
 }
 
+/**
+ * Puts live progress on the one card that holds the running file. Kept out of the card builder: progress
+ * arrives several times a second, and every other card must stay the same object so it is not redrawn.
+ */
+export function withRunProgress(cards: LibraryPosterCard[], progress: RunProgressLike | null | undefined): LibraryPosterCard[] {
+  if (!progress?.filePath) return cards;
+  const key = queuePathKey(progress.filePath);
+  const index = cards.findIndex((card) => card.mediaPaths.some((path) => queuePathKey(path) === key));
+  if (index < 0) return cards;
+  const next = [...cards];
+  next[index] = { ...cards[index], progressLabel: progress.phase ?? "", progressPercent: progress.filePercent ?? null };
+  return next;
+}
+
 export function createLibraryCards(d: LibraryCardsDeps) {
   const {
     reviewedSeriesForPath, seriesReviewStorageKey, settingsForEntry, resourceForecastFor, queueRunStateForPath, effectiveContentTuneForEntry, statusLabel, profileSummary,
@@ -65,7 +80,6 @@ export function createLibraryCards(d: LibraryCardsDeps) {
     const reviewed = reviewedMovie ?? reviewedSeries;
     const suggestion = d.getQueueMatchSuggestions()[entry.path];
     const appPreferences = d.getAppPreferences();
-    const selectedPaths = d.getSelectedPaths();
     const proposal = proposedFilenameForEntry(entry, reviewedMovie, reviewedSeries, suggestion, appPreferences.organizerTemplates);
     const reviewedPoster = reviewed?.artworkCandidates.find((candidate) => candidate.id === reviewed.posterId);
     const localArtworkPath = reviewed?.localPosterPath ?? "";
@@ -101,14 +115,12 @@ export function createLibraryCards(d: LibraryCardsDeps) {
     const tune = effectiveContentTuneForEntry(entry, reviewed, settingsForEntry(entry));
     const forecast = resourceForecastFor(entry);
     const queueRun = queueRunStateForPath(entry.path);
-    const runProgress = d.getRunProgress();
-    const rowProgress = runProgress?.filePath && queuePathKey(runProgress.filePath) === queuePathKey(entry.path) ? runProgress : null;
     const profile = entry.profile;
     return {
       path: entry.path,
       filename: entry.name,
       relativePath: entry.relative_path,
-      selected: selectedPaths.includes(entry.path),
+      selected: d.isSelected(entry.path),
       title,
       year,
       proposedName: proposal?.name && proposal.name !== entry.name ? proposal.name : null,
@@ -138,12 +150,12 @@ export function createLibraryCards(d: LibraryCardsDeps) {
       warning: entry.warning ?? "",
       stale: entry.queue_stale ?? "",
       runLabel: queueRun ? `${queueRunStatusLabel(queueRun.status)}${queueRun.mode ? ` · ${queueRun.mode === "organize" ? "Rename" : queueRun.mode}` : ""}` : "",
-      progressLabel: rowProgress?.phase ?? "",
-      progressPercent: rowProgress?.filePercent ?? null,
+      progressLabel: "",
+      progressPercent: null,
       kind: "media",
       seasonNumber: null,
       mediaPaths: [entry.path],
-      selection: selectedPaths.includes(entry.path) ? "all" : "none",
+      selection: d.isSelected(entry.path) ? "all" : "none",
       animation: animationSelection([entry.path]),
       summary: "",
       reviewLabel: "",
@@ -153,7 +165,7 @@ export function createLibraryCards(d: LibraryCardsDeps) {
   function animationSelection(paths: string[]): LibraryPosterCard["animation"] {
     if (!paths.length) return "none";
     const marked = paths.filter((path) => {
-      const entry = d.getQueuedEntries().find((item) => item.path === path);
+      const entry = d.queuedEntry(path);
       if (!entry) return d.getFileTuneOverrides()[path] === "animation";
       return effectiveContentTuneForEntry(entry, d.getQueueMovieReviews()[path] ?? reviewedSeriesForPath(path), settingsForEntry(entry)) === "animation";
     }).length;
@@ -162,7 +174,7 @@ export function createLibraryCards(d: LibraryCardsDeps) {
   }
 
   function cardSelection(paths: string[]): LibraryPosterCard["selection"] {
-    const selected = paths.filter((path) => d.getSelectedPaths().includes(path)).length;
+    const selected = paths.filter((path) => d.isSelected(path)).length;
     if (!selected) return "none";
     return selected === paths.length ? "all" : "some";
   }
@@ -257,12 +269,7 @@ export function createLibraryCards(d: LibraryCardsDeps) {
   function buildLibraryPosterCards(): LibraryPosterCard[] {
     const librarySeriesGroups = d.getLibrarySeriesGroups();
     const libraryBrowse = d.getLibraryBrowse();
-    const groupedPaths = new Set(librarySeriesGroups.flatMap((group) => group.episodePaths));
-    if (!libraryBrowse) {
-      const seriesCards = librarySeriesGroups.map((group) => groupPosterCard(group));
-      const movies = d.getCurrentPageEntries().filter((entry) => !groupedPaths.has(entry.path)).map((entry) => libraryPosterCard(entry));
-      return [...seriesCards, ...movies];
-    }
+    if (!libraryBrowse) return d.getPageItems().map((item) => (item.kind === "series" ? groupPosterCard(item.group) : libraryPosterCard(item.entry)));
     const group = librarySeriesGroups.find((item) => queuePathKey(item.root) === queuePathKey(libraryBrowse?.seriesRoot ?? ""));
     if (!group) return [];
     if (libraryBrowse.season === null) return group.seasons.map((season) => seasonPosterCard(group, season));
@@ -270,8 +277,9 @@ export function createLibraryCards(d: LibraryCardsDeps) {
     if (!season) return [];
     const seasonReview = reviewedSeriesForPath(season.episodePaths[0] ?? group.root);
     const seasonPoster = seasonArtworkPath(seasonReview, season.season, season.directory);
+    const episodes = new Set(season.episodePaths);
     return d.getVisibleEntries()
-      .filter((entry) => season.episodePaths.includes(entry.path))
+      .filter((entry) => episodes.has(entry.path))
       .map((entry) => episodePosterCard(entry, seasonPoster));
   }
 

@@ -4,6 +4,7 @@
      route-owned and every action is a callback. -->
 <script lang="ts">
   import type { Action } from "svelte/action";
+  import { fromAction } from "svelte/attachments";
   import { ArrowRight, Database, Film, Layers, LoaderCircle, Search, Video } from "@lucide/svelte";
   import type { createWorkspaceState } from "../workspace.svelte.js";
   import type { AppPreferences } from "../ui-contracts.js";
@@ -87,26 +88,26 @@
 {#if entries.length}
   <div class="table-scroll"><table><thead><tr><th class="selection-header">{#if page === "library" || page === "youtube"}<input bind:this={visibleSelectAllCheckbox} type="checkbox" aria-label={`Select all ${currentPageEntries.length} media files on this page`} checked={currentPageEntries.length > 0 && selectedVisibleCount === currentPageEntries.length} disabled={workflowBusy || !currentPageEntries.length} onchange={(event) => setVisibleSelection(event.currentTarget.checked)} />{:else}<span class="sr-only">Select file</span>{/if}</th><th>MEDIA FILE</th><th>VIDEO PROFILE</th><th>STREAMS</th><th>{page === "youtube" ? "YOUTUBE MEMORY PLAN" : "REBUILD MEMORY PLAN"}</th><th>STATUS</th></tr></thead><tbody>
     {#each entries as entry (entry.path)}
-      {@const youtubeEstimate = youtubeEstimateFor(entry)}
-      {@const memoryForecast = resourceForecastFor(entry)}
-      {@const queueRun = page === "library" ? queueRunStateForPath(entry.path) : undefined}
-      {@const queueRunLog = queueRun ? queueRunLogs[queuePathKey(entry.path)] : undefined}
-      {@const rowProgress = workspace.run.progress?.filePath && queuePathKey(workspace.run.progress.filePath) === queuePathKey(entry.path) ? workspace.run.progress : null}
-      {@const entrySettings = page === "library" ? settingsForEntry(entry) : settings}
-      {@const reviewedMovie = queueMovieReviews[entry.path]}
-      {@const reviewedSeries = page === "library" ? reviewedSeriesForPath(entry.path) : undefined}
-      {@const reviewedMetadata = reviewedMovie ?? reviewedSeries}
-      {@const matchSuggestion = page === "library" ? queueMatchSuggestions[entry.path] : undefined}
-      {@const filenameProposal = page === "library" ? proposedFilenameForEntry(entry, reviewedMovie, reviewedSeries, matchSuggestion, appPreferences.organizerTemplates) : null}
-      {@const reviewedPoster = reviewedMetadata?.artworkCandidates.find((candidate) => candidate.id === reviewedMetadata.posterId)}
-      {@const localPosterPath = reviewedMetadata?.localPosterPath ?? ""}
-      {@const localPosterKey = localPosterPath ? queuePathKey(localPosterPath) : ""}
+      {const youtubeEstimate = $derived(youtubeEstimateFor(entry))}
+      {const memoryForecast = $derived(resourceForecastFor(entry))}
+      {const queueRun = $derived(page === "library" ? queueRunStateForPath(entry.path) : undefined)}
+      {const queueRunLog = $derived(queueRun ? queueRunLogs[queuePathKey(entry.path)] : undefined)}
+      {const rowProgress = $derived(workspace.run.progress?.filePath && queuePathKey(workspace.run.progress.filePath) === queuePathKey(entry.path) ? workspace.run.progress : null)}
+      {const entrySettings = $derived(page === "library" ? settingsForEntry(entry) : settings)}
+      {const reviewedMovie = $derived(queueMovieReviews[entry.path])}
+      {const reviewedSeries = $derived(page === "library" ? reviewedSeriesForPath(entry.path) : undefined)}
+      {const reviewedMetadata = $derived(reviewedMovie ?? reviewedSeries)}
+      {const matchSuggestion = $derived(page === "library" ? queueMatchSuggestions[entry.path] : undefined)}
+      {const filenameProposal = $derived(page === "library" ? proposedFilenameForEntry(entry, reviewedMovie, reviewedSeries, matchSuggestion, appPreferences.organizerTemplates) : null)}
+      {const reviewedPoster = $derived(reviewedMetadata?.artworkCandidates.find((candidate) => candidate.id === reviewedMetadata.posterId))}
+      {const localPosterPath = $derived(reviewedMetadata?.localPosterPath ?? "")}
+      {const localPosterKey = $derived(localPosterPath ? queuePathKey(localPosterPath) : "")}
       <tr data-media-path={entry.path}>
         <td><input type="checkbox" aria-label={`Select ${entry.name}`} checked={workspace.queue.selectedPaths.includes(entry.path)} disabled={workflowBusy || (entry.queue_stale === "missing" && !workspace.queue.selectedPaths.includes(entry.path))} onchange={(event) => toggleEntrySelection(entry.path, event.currentTarget.checked)} /></td>
         <td>
           <div class="file-cell">
             {#if page === "library" && reviewedMetadata}
-              <button class="queue-poster-button" use:observeQueueArtwork={{ mediaPath: entry.path, artworkPath: localPosterPath }} type="button" aria-label={`Edit title and poster for ${entry.name}`} title={localPosterPath ? `${reviewedMetadata.title} · local poster` : reviewedPoster ? `${reviewedMetadata.title} poster · ${reviewedPoster.provider}` : `Edit ${reviewedMetadata.title || "reviewed title"}`} onclick={() => openMetadataForEntry(entry)}>
+              <button class="queue-poster-button" {@attach fromAction(observeQueueArtwork, () => ({ mediaPath: entry.path, artworkPath: localPosterPath }))} type="button" aria-label={`Edit title and poster for ${entry.name}`} title={localPosterPath ? `${reviewedMetadata.title} · local poster` : reviewedPoster ? `${reviewedMetadata.title} poster · ${reviewedPoster.provider}` : `Edit ${reviewedMetadata.title || "reviewed title"}`} onclick={() => openMetadataForEntry(entry)}>
                 {#if localPosterPath && queueArtworkPreviews[localPosterKey]}<img src={queueArtworkPreviews[localPosterKey]} alt="" loading="lazy" />{:else if reviewedPoster && (!localPosterPath || queueArtworkPreviewErrors[localPosterKey])}<img src={reviewedPoster.thumbnailUrl || reviewedPoster.imageUrl} alt="" loading="lazy" referrerpolicy="no-referrer" />{:else}<span class="queue-poster-placeholder"><Film size={17} /></span>{/if}
                 <span class="queue-poster-edit"><Database size={12} /></span>
               </button>
@@ -127,7 +128,7 @@
                 {:else}<small class="queue-match-suggestion"><strong>No likely title match found</strong><span>Review the filename and search other sources.</span></small>{/if}
               {:else if page === "library" && matchSuggestion?.status === "searching"}<small class="queue-match-suggestion">Checking the title and poster…</small>
               {:else if page === "library" && matchSuggestion?.status === "error"}<small class="row-error" title={matchSuggestion.error}>Title lookup failed: {matchSuggestion.error.slice(0, 150)}</small>{/if}
-              {#if filenameProposal}<small class="queue-filename-proposal" class:needs-review={filenameProposal.needsTitleReview} title={`Proposed filename: ${filenameProposal.name}`}><span>{filenameProposal.needsTitleReview ? "Candidate filename · review title first" : "Proposed filename"}</span><code>{filenameProposal.name}</code></small>{/if}
+              {#if filenameProposal}<small class={["queue-filename-proposal", { "needs-review": filenameProposal.needsTitleReview }]} title={`Proposed filename: ${filenameProposal.name}`}><span>{filenameProposal.needsTitleReview ? "Candidate filename · review title first" : "Proposed filename"}</span><code>{filenameProposal.name}</code></small>{/if}
               {#if page === "library"}
                 <label class="per-file-tune"><span>Content tune</span><select aria-label={`Content tune for ${entry.name}`} value={fileTuneOverrides[entry.path] ?? ""} disabled={workflowBusy} onchange={(event) => setFileTuneOverride(entry.path, event.currentTarget.value)}><option value="">Automatic · {effectiveContentTuneForEntry(entry, reviewedMetadata, entrySettings) === "animation" ? "Animated" : effectiveContentTuneForEntry(entry, reviewedMetadata, entrySettings) === "grain" ? "Film grain" : "Normal"}</option><option value="animation">Animated</option><option value="none">Normal</option></select></label>
                 {#if metadataSuggestsAnimation(reviewedMetadata)}<small class="file-cell-sub tune-suggestion">Animation is in the genres, so this file uses the animation tune unless you choose Normal.</small>{:else if entry.profile?.content?.animation_detected}<small class="file-cell-sub tune-suggestion">Animation was detected in source metadata and is reflected in the Automatic setting above.</small>{/if}
@@ -192,8 +193,8 @@
                 </details>
               {/if}
               {#if page === "library" && entry.profile}
-                {@const globalTune = entrySettings?.content.tune ?? "auto"}
-                {@const resolvedTune = effectiveContentTuneForEntry(entry, reviewedMetadata, entrySettings)}
+                {const globalTune = $derived(entrySettings?.content.tune ?? "auto")}
+                {const resolvedTune = $derived(effectiveContentTuneForEntry(entry, reviewedMetadata, entrySettings))}
                 <small class="file-cell-sub">Applied tune: {resolvedTune === "animation" ? "Animated" : resolvedTune === "grain" ? "Film grain" : "Normal"}{fileTuneOverrides[entry.path] ? " · file choice" : ` · ${globalTune === "auto" ? "Automatic" : "global setting"}`}</small>
                 {#if entry.profile.content?.animation_detected}<small class="file-cell-sub">Animation genre found in {entry.profile.content.sources.join(" + ") || "source metadata"}. {#if globalTune === "auto" && settings?.content.detect_animation}Automatic mode selects Animated.{:else}Choose Animated above to apply it to this file.{/if}</small>{/if}
                 <div class="file-output-control"><small>{appPreferences.fileOutputDirs[entry.path] ? `Output: ${appPreferences.fileOutputDirs[entry.path]}` : appPreferences.rebuildOutputDir ? `Default: ${appPreferences.rebuildOutputDir}` : "Output: source folder"}</small><div><button class="text-button" disabled={!desktopShell || workflowBusy} onclick={() => chooseFileOutput(entry.path)}>Set output folder</button>{#if appPreferences.fileOutputDirs[entry.path]}<button class="text-button" disabled={workflowBusy} onclick={() => clearFileOutput(entry.path)}>Use default</button>{/if}</div></div>
@@ -205,7 +206,7 @@
         <td><span class="stream-count"><Layers size={14} /> {entry.profile?.video.secondary_count !== undefined ? entry.profile.video.secondary_count + 1 : "—"} video <i>·</i> {entry.profile?.audio_count ?? "—"} audio <i>·</i> {entry.profile?.subtitle_count ?? "—"} subs <i>·</i> {entry.profile?.attachment_count ?? "—"} attachments</span>{#if entry.profile?.hdr.dolby_vision}<small class="file-cell-sub">Profile {entry.profile.hdr.dolby_vision_profile ?? "?"} · Dolby Vision</small>{/if}</td>
         <td>
           {#if memoryForecast}
-            <div class="resource-plan-summary"><span class="status-tag" class:status-ready={memoryForecast.level === "guarded"} class:status-warning={memoryForecast.level === "constrained" || memoryForecast.level === "unknown"} class:status-error={memoryForecast.level === "high" || memoryForecast.level === "blocked"}>{memoryForecast.level.toUpperCase()}</span><small>{memoryForecast.planned_workers ?? "—"} workers · {memoryForecast.planned_frame_threads ?? "—"} frame threads</small></div>
+            <div class="resource-plan-summary"><span class={["status-tag", { "status-ready": memoryForecast.level === "guarded", "status-warning": memoryForecast.level === "constrained" || memoryForecast.level === "unknown", "status-error": memoryForecast.level === "high" || memoryForecast.level === "blocked" }]}>{memoryForecast.level.toUpperCase()}</span><small>{memoryForecast.planned_workers ?? "—"} workers · {memoryForecast.planned_frame_threads ?? "—"} frame threads</small></div>
             <details class="resource-plan-details">
               <summary>Memory and retry details</summary>
               <small>{memoryForecast.planning_budget_gib !== null && memoryForecast.planning_budget_gib !== undefined ? `${memoryForecast.planning_budget_gib.toFixed(1)} GiB planning budget` : "Memory budget unavailable"}{memoryForecast.swap_used_percent !== null && memoryForecast.swap_used_percent !== undefined ? ` · swap ${memoryForecast.swap_used_percent.toFixed(0)}% used` : ""}</small>
@@ -218,11 +219,11 @@
           {:else}<small class="file-cell-sub">No forecast</small>{/if}
         </td>
         <td>
-          <span class="status-tag" class:status-ready={entry.status === "Ready"} class:status-warning={entry.status === "Backed up"} class:status-error={entry.status === "Analysis failed" || entry.status === "Tools required"}>{statusLabel(entry.status)}</span>
+          <span class={["status-tag", { "status-ready": entry.status === "Ready", "status-warning": entry.status === "Backed up", "status-error": entry.status === "Analysis failed" || entry.status === "Tools required" }]}>{statusLabel(entry.status)}</span>
           <small class="file-cell-sub">Source {bytes(entry.size_bytes)}</small>
-          {#if rowProgress}<div class="queue-live-progress" aria-label={`${rowProgress.phase} for ${entry.name}`}><div><span>{rowProgress.phase}</span>{#if rowProgress.filePercent != null && rowProgress.filePercent > 0}<strong>{rowProgress.filePercent.toFixed(0)}%</strong>{/if}</div><div class="queue-live-progress-track" role="progressbar" aria-label={`${rowProgress.phase} progress`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={rowProgress.filePercent != null && rowProgress.filePercent > 0 ? rowProgress.filePercent : undefined} aria-busy={rowProgress.filePercent == null || rowProgress.filePercent <= 0}><span class:indeterminate={rowProgress.filePercent == null || rowProgress.filePercent <= 0} style={rowProgress.filePercent != null && rowProgress.filePercent > 0 ? `width:${rowProgress.filePercent}%` : ""}></span></div>{#if rowProgress.outputBytes != null || rowProgress.estimatedOutputBytes != null}<small>{rowProgress.outputBytes != null ? `Output ${bytes(rowProgress.outputBytes)}` : "Output is being created"}{rowProgress.estimatedOutputBytes != null ? ` · estimated ${bytes(rowProgress.estimatedOutputBytes)}` : ""}</small>{/if}</div>{/if}
+          {#if rowProgress}<div class="queue-live-progress" aria-label={`${rowProgress.phase} for ${entry.name}`}><div><span>{rowProgress.phase}</span>{#if rowProgress.filePercent != null && rowProgress.filePercent > 0}<strong>{rowProgress.filePercent.toFixed(0)}%</strong>{/if}</div><div class="queue-live-progress-track" role="progressbar" aria-label={`${rowProgress.phase} progress`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={rowProgress.filePercent != null && rowProgress.filePercent > 0 ? rowProgress.filePercent : undefined} aria-busy={rowProgress.filePercent == null || rowProgress.filePercent <= 0}><span class={{ indeterminate: rowProgress.filePercent == null || rowProgress.filePercent <= 0 }} style={rowProgress.filePercent != null && rowProgress.filePercent > 0 ? `width:${rowProgress.filePercent}%` : ""}></span></div>{#if rowProgress.outputBytes != null || rowProgress.estimatedOutputBytes != null}<small>{rowProgress.outputBytes != null ? `Output ${bytes(rowProgress.outputBytes)}` : "Output is being created"}{rowProgress.estimatedOutputBytes != null ? ` · estimated ${bytes(rowProgress.estimatedOutputBytes)}` : ""}</small>{/if}</div>{/if}
           {#if queueRun}
-            <small class="queue-run-state" class:queue-run-completed={queueRun.status === "completed" || queueRun.status === "renamed"} class:queue-run-warning={["queued", "running", "scanning", "renaming", "remuxing", "rebuilding", "validating", "skipped"].includes(queueRun.status)} class:queue-run-error={queueRun.status === "failed" || queueRun.status === "interrupted" || queueRun.status === "needs_review"}>{queueRunStatusLabel(queueRun.status)}{queueRun.mode ? ` · ${queueRun.mode === "organize" ? "RENAME" : queueRun.mode.toUpperCase()}` : ""}</small>
+            <small class={["queue-run-state", { "queue-run-completed": queueRun.status === "completed" || queueRun.status === "renamed", "queue-run-warning": ["queued", "running", "scanning", "renaming", "remuxing", "rebuilding", "validating", "skipped"].includes(queueRun.status), "queue-run-error": queueRun.status === "failed" || queueRun.status === "interrupted" || queueRun.status === "needs_review" }]}>{queueRunStatusLabel(queueRun.status)}{queueRun.mode ? ` · ${queueRun.mode === "organize" ? "RENAME" : queueRun.mode.toUpperCase()}` : ""}</small>
             {#if queueRun.message || queueRun.outputPath || queueRun.reportPath}
               <details class="queue-run-details">
                 <summary>Run details</summary>

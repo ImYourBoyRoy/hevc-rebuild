@@ -125,6 +125,8 @@ reports.rs reads and appends fixed-schema rows in the private log directory.
 Late failures retain .error.mkv and .error.log; early temporary files are
 removed. process_output.rs and the native supervisors own child groups and
 must terminate descendants on explicit stop or read failure.
+Media tools start through `spawn_tied`, so on Linux an encoder ends with the
+app that started it; package updates use `spawn_owned` and are never cut off.
 
 ## Maintainer walkthrough control
 
@@ -146,7 +148,8 @@ an older process from deleting a newer process's endpoint during a restart.
 
 Keyboard acceptance uses F8 Help; Alt+1 Library; Alt+2 Run; Alt+3 YouTube;
 Alt+4 Settings; Alt+5 Reports; Alt+6 Help; Alt+M metadata; Alt+S
-stop-after-current; Alt+Shift+S stop-now confirmation; and Ctrl+Enter start.
+stop-after-current; Alt+Shift+S stop-now confirmation; Ctrl+Enter start;
+Ctrl+K command search; and Ctrl+F find in the library.
 Native pickers, OS drag/drop, screen-reader announcements, close/reopen, and
 live stop-now still need direct native-window evidence.
 

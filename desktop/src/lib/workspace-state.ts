@@ -11,11 +11,15 @@ export interface QueueState {
   persistenceWarning: string;
   persistenceError: string;
   selectedPaths: string[];
+  /** The last selected file left the queue by itself; see run-selection.ts. */
+  selectionLost: boolean;
   runStates: Record<string, MediaQueueRunState>;
 }
 export interface RunState {
   id: string;
   starting: boolean;
+  /** One source finished and the next has not started yet: no run id, but the run is not over. */
+  advancing: boolean;
   mode: RunMode;
   stopAfterCurrent: boolean;
   aborting: boolean;
@@ -33,8 +37,8 @@ export interface NotificationState {
 export interface WorkspaceState { queue: QueueState; run: RunState; notice: NotificationState }
 export function initialWorkspaceState(): WorkspaceState {
   return {
-    queue: { sources: [], activeRoot: null, loaded: false, file: '', persistenceWarning: '', persistenceError: '', selectedPaths: [], runStates: {} },
-    run: { id: '', starting: false, mode: 'check', stopAfterCurrent: false, aborting: false, lines: [], progress: null, startedAt: null, progressSeenAt: null, resources: null, message: '' },
+    queue: { sources: [], activeRoot: null, loaded: false, file: '', persistenceWarning: '', persistenceError: '', selectedPaths: [], selectionLost: false, runStates: {} },
+    run: { id: '', starting: false, advancing: false, mode: 'check', stopAfterCurrent: false, aborting: false, lines: [], progress: null, startedAt: null, progressSeenAt: null, resources: null, message: '' },
     notice: { message: '', kind: 'info' },
   };
 }

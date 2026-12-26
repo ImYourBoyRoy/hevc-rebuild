@@ -110,34 +110,42 @@ fn group_by_parent(items: &[PlannedItem]) -> Vec<MoveGroup> {
     groups
 }
 
+/// Put every item of a group that has moved back under its original name. Items that never moved
+/// are left alone, and one item that cannot be restored never stops the others: whatever is left
+/// over is named in the error, so no file silently stays behind a hidden temporary name.
 fn rollback_group(
     group: &MoveGroup,
     current_names: &[PathBuf],
     transaction: u128,
 ) -> Result<(), String> {
-    let mut staged: Vec<(PathBuf, PathBuf)> = Vec::with_capacity(group.items.len());
-    for (index, current) in current_names.iter().enumerate() {
-        let temp = unique_temp_path(&group.parent, transaction, index + MAX_PLAN_ITEMS);
-        if let Err(error) = rename_without_replacing(current, &temp) {
-            for (already_temp, original_current) in staged.iter().rev() {
-                let _ = rename_without_replacing(already_temp, original_current);
-            }
-            return Err(format!(
-                "Could not stage a rename rollback at {}: {error}",
-                current.display()
-            ));
+    let mut leftovers = Vec::new();
+    let mut staged: Vec<(PathBuf, &Path)> = Vec::with_capacity(group.items.len());
+    for (index, (item, current)) in group.items.iter().zip(current_names).enumerate() {
+        if *current == item.source {
+            continue;
         }
-        staged.push((temp, current.clone()));
+        // Two steps, because one item's current name can be another item's original name.
+        let temp = unique_temp_path(&group.parent, transaction, index + MAX_PLAN_ITEMS);
+        match rename_without_replacing(current, &temp) {
+            Ok(()) => staged.push((temp, item.source.as_path())),
+            Err(error) => leftovers.push(format!(
+                "{} is still at {} ({error})",
+                item.source.display(),
+                current.display()
+            )),
+        }
     }
-    for (index, (temp, _)) in staged.iter().enumerate() {
-        let original = &group.items[index].source;
-        if let Err(error) = rename_without_replacing(temp, original) {
-            return Err(format!(
-                "Could not restore {} from {}: {error}",
+    for (temp, original) in staged {
+        if let Err(error) = rename_without_replacing(&temp, original) {
+            leftovers.push(format!(
+                "{} is still at {} ({error})",
                 original.display(),
                 temp.display()
             ));
         }
+    }
+    if !leftovers.is_empty() {
+        return Err(format!("could not restore: {}", leftovers.join("; ")));
     }
     crate::transactions::sync_directory(&group.parent).map_err(|error| {
         format!("Rename rollback restored paths but directory durability is unconfirmed: {error}")
@@ -151,6 +159,15 @@ fn apply_plan(plan: InternalPlan) -> Result<RenameApplyResult, String> {
 pub(super) fn apply_plan_with_sync(
     plan: InternalPlan,
     sync: impl Fn(&Path) -> io::Result<()>,
+) -> Result<RenameApplyResult, String> {
+    apply_plan_with(plan, sync, rename_without_replacing)
+}
+
+/// `rename` is only ever replaced by tests, to make one item of a group fail.
+pub(super) fn apply_plan_with(
+    plan: InternalPlan,
+    sync: impl Fn(&Path) -> io::Result<()>,
+    rename: impl Fn(&Path, &Path) -> io::Result<()>,
 ) -> Result<RenameApplyResult, String> {
     if !plan.preview.can_apply {
         return Err(
@@ -189,7 +206,7 @@ pub(super) fn apply_plan_with_sync(
         let mut stage_error = None;
         for (index, _item) in group.items.iter().enumerate() {
             let temp = unique_temp_path(&group.parent, transaction, index);
-            if let Err(error) = rename_without_replacing(&current[index], &temp) {
+            if let Err(error) = rename(&current[index], &temp) {
                 stage_error = Some(format!(
                     "Could not stage {}: {error}",
                     current[index].display()
@@ -220,7 +237,7 @@ pub(super) fn apply_plan_with_sync(
         let mut commit_error = None;
         for (index, item) in group.items.iter().enumerate() {
             let target = group.parent.join(&item.target_name);
-            if let Err(error) = rename_without_replacing(&current[index], &target) {
+            if let Err(error) = rename(&current[index], &target) {
                 commit_error = Some(format!(
                     "Could not place {} at {}: {error}",
                     item.source.display(),

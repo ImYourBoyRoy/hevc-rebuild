@@ -111,15 +111,15 @@ pub(super) fn execute_optimize(
             == Some(true);
     let inject_hdr10plus = action == Action::Encode && hdr10plus_expected;
     let optimize_work_dir = if inject_hdr10plus {
-        Some(
-            crate::media_work_directory(source, &context.options.work_root)?
-                .join(format!("youtube-opt-hdr10plus-{}", std::process::id())),
-        )
+        Some(Hdr10PlusWorkDir::create(
+            source,
+            &context.options.work_root,
+        )?)
     } else {
         None
     };
     let hdr10plus_json = if inject_hdr10plus {
-        let dir = optimize_work_dir.as_ref().expect("inject work dir");
+        let dir = optimize_work_dir.as_ref().expect("inject work dir").path();
         (context.line)(format!("{name}: extracting HDR10+ for post-encode inject"));
         Some(extract_youtube_hdr10plus_json(tools, source, profile, dir)?)
     } else {
@@ -167,14 +167,13 @@ pub(super) fn execute_optimize(
                 live,
             );
             (context.line)(format!("{name}: injecting HDR10+ into the YouTube MP4"));
-            inject_youtube_hdr10plus(tools, &temp_path, json, dir)?;
+            inject_youtube_hdr10plus(tools, &temp_path, json, dir.path())?;
             row.insert(
                 "hdr10plus_note".into(),
                 json!("HDR10+ dynamic metadata was preserved after encode with hdr10plus_tool inject."),
             );
-            let _ = fs::remove_file(json);
-            let _ = fs::remove_dir(dir);
         }
+        check_abort(options)?;
         emit(context, frame, "Validating output", 0.92, Some(100.0), live);
         youtube::validate_request(&json!({
             "profile": profile,
@@ -240,9 +239,6 @@ pub(super) fn execute_optimize(
             if let Some(json) = &hdr10plus_json {
                 let _ = fs::remove_file(json);
             }
-            if let Some(dir) = &optimize_work_dir {
-                let _ = fs::remove_dir_all(dir);
-            }
             if plan.copy_fallback {
                 let text =
                     format!("Kept the original video stream instead of the re-encode: {why}.");
@@ -283,6 +279,7 @@ pub(super) fn execute_optimize(
                 &plan,
             )
         })?;
+        check_abort(options)?;
         emit(context, frame, "Validating output", 0.92, Some(100.0), live);
         youtube::validate_request(&json!({
             "profile": profile,
@@ -326,6 +323,7 @@ pub(super) fn execute_optimize(
     }
 
     emit(context, frame, "Installing output", 0.98, Some(100.0), live);
+    check_abort(options)?;
     let installed = transactions::install_export_output(&temp_path, destination)?;
     *temporary = None;
     let output_bytes = fs::metadata(destination)

@@ -486,7 +486,9 @@ pub(crate) fn build_plan(request: &Value) -> Result<Value, String> {
         "pipe:1".into(),
     ];
     if test_seconds.is_none() {
-        args.push("-copyts".into());
+        // Keep the tracks' relative timing, but drop a common start offset: broadcast and
+        // Blu-ray transport streams can start hours in, which would lengthen the output.
+        args.extend(["-copyts".into(), "-start_at_zero".into()]);
     }
     args.extend(["-i".into(), path]);
     if let Some(seconds) = test_seconds.filter(|seconds| *seconds != 0) {

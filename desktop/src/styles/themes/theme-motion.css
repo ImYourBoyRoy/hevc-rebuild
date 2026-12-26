@@ -23,20 +23,15 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
     fill var(--dur-theme) var(--ease-standard), stroke var(--dur-theme) var(--ease-standard), box-shadow var(--dur-theme) var(--ease-standard), outline-color var(--dur-theme) var(--ease-standard) !important;
 }
 
-@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.975); } to { opacity: 1; transform: none; } }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes ready-breathe { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 34%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Pages: the heading, then each block, rise in one after another. */
-  .app-shell .page-wrap > * { animation: rise-in var(--dur-slow) var(--ease-out) backwards; }
-  .app-shell .page-wrap > :nth-child(2) { animation-delay: 70ms; }
-  .app-shell .page-wrap > :nth-child(3) { animation-delay: 140ms; }
-  .app-shell .page-wrap > :nth-child(4) { animation-delay: 210ms; }
-  .app-shell .page-wrap > :nth-child(n+5) { animation-delay: 280ms; }
+  /* Pages: content settles together and at once, the way a native view switches. */
+  .app-shell .page-wrap > * { animation: rise-in var(--dur-base) var(--ease-out) backwards; }
   /* Cards: a quick staggered pop, capped so a large library never feels slow. */
   .app-shell .home-actions > .home-action { animation: pop-in var(--dur-slow) var(--ease-out) backwards; }
   .app-shell .home-actions > .home-action:nth-child(2) { animation-delay: 90ms; }
@@ -52,7 +47,6 @@ html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
   dialog[open] { animation: dialog-in var(--dur-base) var(--ease-out); }
   dialog[open]::backdrop { animation: backdrop-in var(--dur-base) var(--ease-standard); }
   /* A ready status breathes very slowly; it should be felt, not seen. The instrument skins keep their own indicator. */
-  html:not([data-instrument]) .app-shell .status-pill.good .status-dot, html:not([data-instrument]) .app-shell .connection-dot.green { animation: ready-breathe 3.6s var(--ease-in-out) infinite; }
   /* Controls: the focus ring grows in rather than snapping on. */
   .app-shell :is(button, input, select, a, [tabindex]) { transition-property: outline-offset, outline-color; transition-duration: var(--dur-fast); transition-timing-function: var(--ease-out); }
 }

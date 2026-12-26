@@ -15,7 +15,7 @@
 
 use crate::matroska_tags::{node_at_mut, parse_xml, scrub_tag_tree, serialize_xml, XmlNode};
 use crate::metadata_text::clean_batch;
-use crate::process_output::spawn_owned;
+use crate::process_output::spawn_tied;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::ffi::OsString;
@@ -132,7 +132,7 @@ pub(crate) fn run_tool(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let mut child = spawn_owned(&mut command)
+    let mut child = spawn_tied(&mut command)
         .map_err(|error| format!("Could not start external command {program}: {error}"))?;
     let stdout = child
         .stdout

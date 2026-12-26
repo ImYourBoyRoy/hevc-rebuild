@@ -19,6 +19,8 @@ import type { LibraryPosterCard, MediaEntry, QueueMovieReview, QueueSeriesReview
 /** Everything the review controller reads or writes on the route. Property names match the route's variables. */
 export interface LibraryReviewHost {
   queueSeriesReviews: Record<string, QueueSeriesReview>;
+  /** The same reviews keyed by normalized root, built once per change instead of once per lookup. */
+  readonly seriesReviewsByRoot: ReadonlyMap<string, QueueSeriesReview>;
   queueMovieReviews: Record<string, QueueMovieReview>;
   fileTuneOverrides: Record<string, "animation" | "none">;
   readonly libraryLocalPosters: Record<string, string>;
@@ -50,7 +52,7 @@ export function createLibraryReviewController(deps: LibraryReviewDeps) {
   const posterPathsForReview = (group: LibrarySeriesGroup, season: number | null) => posterPathsFor(group, season, h.libraryLocalRecords);
   const reviewPosterChoices = (group: LibrarySeriesGroup, season: number | null, review: QueueSeriesReview | undefined) => reviewPosterChoicesFor(group, season, review, h.libraryLocalRecords, displayPosterUrl);
   const sharedCommentFor = (target: LibraryTvReviewTarget, review: QueueSeriesReview) => sharedCommentForReview(target, review, h.settings?.metadata.comment);
-  const reviewedSeriesForPath = (path: string): QueueSeriesReview | undefined => reviewedSeriesFor(path, new Map(Object.entries(h.queueSeriesReviews).map(([root, review]) => [queuePathKey(root), review])));
+  const reviewedSeriesForPath = (path: string): QueueSeriesReview | undefined => reviewedSeriesFor(path, h.seriesReviewsByRoot);
 
   function ensureSeriesReview(group: LibrarySeriesGroup): string {
     const key = seriesReviewStorageKey(group.root);

@@ -8,13 +8,14 @@ import {
   buildQueueDocument,
   normalizeQueueSource,
   pruneAfterSourceRemoval,
-  removeEntryFromSources,
+  queuedPathsAmong,
+  removeEntriesFromSources,
   reorderSourceEntries,
   reorderSources,
   restoreExcludedFiles,
   scanResultWithQueueStatus,
   uniquePosterChoices,
-  withoutQueuePath,
+  withoutQueuePaths,
 } from "../src/lib/queue-document.ts";
 
 const entry = (path) => ({ path, name: path.split("/").at(-1), size_bytes: 1 });
@@ -85,19 +86,18 @@ test("reorderSourceEntries reorders one source, records entryOrder and candidate
   assert.deepEqual(reorderSourceEntries([source("/c")], "/c", "/c/1", "/c/2")[0].scanResult, null);
 });
 
-test("removeEntryFromSources hides the file by normalized key and records it as excluded", () => {
-  const sources = [source("C:\\Media", ["C:\\Media\\A.mkv", "C:\\Media\\B.mkv"]), source("/other", ["/other/x"])];
-  const { sources: next, removed } = removeEntryFromSources(sources, "c:/media/a.mkv");
-  assert.equal(removed, true);
+test("removeEntriesFromSources hides files by normalized key and records them as excluded", () => {
+  const sources = [source("C:\\Media", ["C:\\Media\\A.mkv", "C:\\Media\\B.mkv", "C:\\Media\\C.mkv"]), source("/other", ["/other/x"])];
+  assert.deepEqual(queuedPathsAmong(sources, ["c:/media/a.mkv", "/nope", "c:/media/a.mkv"]), ["c:/media/a.mkv"]);
+  const next = removeEntriesFromSources(sources, ["c:/media/a.mkv", "C:\\Media\\C.mkv"]);
   assert.deepEqual(next[0].scanResult.entries.map((item) => item.path), ["C:\\Media\\B.mkv"]);
-  assert.deepEqual(next[0].excludedPaths, ["c:/media/a.mkv"]);
+  assert.deepEqual(next[0].excludedPaths, ["c:/media/a.mkv", "C:\\Media\\C.mkv"]);
   assert.deepEqual(next[0].entryOrder, ["C:\\Media\\B.mkv"]);
   assert.equal(next[0].scanResult.candidate_count, 1);
   assert.equal(next[1], sources[1]);
-  const again = removeEntryFromSources(next, "c:/media/a.mkv");
-  assert.equal(again.removed, false);
-  assert.equal(removeEntryFromSources([source("/s", ["/s/a"], { excludedPaths: ["/s/old"] })], "/s/a").sources[0].excludedPaths.join(), "/s/old,/s/a");
-  assert.equal(removeEntryFromSources([source("/s")], "/s/a").removed, false);
+  assert.deepEqual(queuedPathsAmong(next, ["c:/media/a.mkv"]), []);
+  assert.equal(removeEntriesFromSources([source("/s", ["/s/a"], { excludedPaths: ["/s/old"] })], ["/s/a"])[0].excludedPaths.join(), "/s/old,/s/a");
+  assert.deepEqual(queuedPathsAmong([source("/s")], ["/s/a"]), []);
 });
 
 test("restoreExcludedFiles clears exclusions on the named source only", () => {
@@ -112,8 +112,8 @@ const parts = () => ({
   runStates: { "/r/a": { status: "failed" }, "/r/b": { status: "completed" } }, matchSuggestions: { "/r/a": {}, "/r/b": {} }, movieReviews: { "/r/a": {}, "/r/b": {} },
 });
 
-test("withoutQueuePath matches Windows paths by normalized key", () => {
-  const next = withoutQueuePath("c:/media/a.mkv", {
+test("withoutQueuePaths matches Windows paths by normalized key", () => {
+  const next = withoutQueuePaths(["c:/media/a.mkv"], {
     selectedPaths: ["C:\\Media\\A.mkv", "C:\\Media\\B.mkv"], fileTuneOverrides: { "C:\\Media\\A.mkv": "none" }, fileStreamOverrides: {},
     runStates: {}, matchSuggestions: {}, movieReviews: { "C:\\Media\\A.mkv": {}, "C:\\Media\\B.mkv": {} },
   });
@@ -122,8 +122,8 @@ test("withoutQueuePath matches Windows paths by normalized key", () => {
   assert.deepEqual(Object.keys(next.movieReviews), ["C:\\Media\\B.mkv"]);
 });
 
-test("withoutQueuePath is case-sensitive on POSIX paths and drops exact matches everywhere", () => {
-  const next = withoutQueuePath("/r/a", parts());
+test("withoutQueuePaths is case-sensitive on POSIX paths and drops exact matches everywhere", () => {
+  const next = withoutQueuePaths(["/r/a"], parts());
   assert.deepEqual(next.selectedPaths, ["/r/b"]);
   for (const key of ["fileTuneOverrides", "fileStreamOverrides", "runStates", "matchSuggestions", "movieReviews"]) assert.deepEqual(Object.keys(next[key]), ["/r/b"], key);
   assert.deepEqual(Object.keys(next).sort(), ["fileStreamOverrides", "fileTuneOverrides", "matchSuggestions", "movieReviews", "runStates", "selectedPaths"]);

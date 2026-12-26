@@ -46,11 +46,33 @@ impl Drop for StopToken {
     fn drop(&mut self) {
         // Never recursively remove a path; unexpected contents remain for inspection.
         let _ = fs::remove_file(&self.path);
+        let _ = fs::remove_file(abort_marker(&self.path));
         if let Some(parent) = self.path.parent() {
             let _ = fs::remove_dir(parent);
         }
     }
 }
+/// The "stop now" marker lives beside the safe-stop marker in the same private directory.
+fn abort_marker(stop_path: &Path) -> PathBuf {
+    stop_path.with_file_name("abort")
+}
+
+/// "Stop now": the current file must not be finished or installed. This also asks for a
+/// safe stop, so every loop that only knows the safe-stop marker halts as well.
+pub(crate) fn request_abort(stop_path: &Path) -> Result<(), String> {
+    write_marker(
+        &abort_marker(stop_path),
+        b"stop now and keep the original\n",
+    )?;
+    request(stop_path)
+}
+
+/// True once "stop now" was requested for the job that owns `stop_path`. A safe stop alone
+/// never sets this, because the current file is then allowed to finish.
+pub(crate) fn aborted(stop_path: &Path) -> bool {
+    requested(&abort_marker(stop_path))
+}
+
 fn validate_parent(path: &Path) -> io::Result<()> {
     let parent = path
         .parent()
@@ -100,15 +122,16 @@ pub(crate) fn requested(path: &Path) -> bool {
     !current.file_type().is_symlink()
 }
 pub(crate) fn request(path: &Path) -> Result<(), String> {
+    write_marker(path, b"finish current file, then stop\n")
+}
+fn write_marker(path: &Path, text: &[u8]) -> Result<(), String> {
     validate_parent(path).map_err(|error| error.to_string())?;
     let mut options = OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]
     options.mode(0o600).custom_flags(libc::O_NOFOLLOW);
     match options.open(path) {
-        Ok(mut file) => file
-            .write_all(b"finish current file, then stop\n")
-            .map_err(|error| error.to_string()),
+        Ok(mut file) => file.write_all(text).map_err(|error| error.to_string()),
         Err(error) if error.kind() == io::ErrorKind::AlreadyExists && requested(path) => Ok(()),
         Err(error) => Err(format!("Could not request a safe stop: {error}")),
     }
@@ -130,6 +153,26 @@ mod tests {
         assert!(!requested(second.path()));
         drop(first);
         assert!(!parent.exists());
+    }
+    #[test]
+    fn stop_now_is_distinct_from_a_safe_stop_and_implies_one() {
+        let token = StopToken::new().unwrap();
+        request(token.path()).unwrap();
+        assert!(requested(token.path()));
+        assert!(
+            !aborted(token.path()),
+            "a safe stop lets the current file finish"
+        );
+        request_abort(token.path()).unwrap();
+        request_abort(token.path()).unwrap();
+        assert!(aborted(token.path()));
+
+        let fresh = StopToken::new().unwrap();
+        request_abort(fresh.path()).unwrap();
+        assert!(requested(fresh.path()) && aborted(fresh.path()));
+        let parent = fresh.path().parent().unwrap().to_path_buf();
+        drop(fresh);
+        assert!(!parent.exists(), "both markers are cleaned up");
     }
     #[cfg(unix)]
     #[test]

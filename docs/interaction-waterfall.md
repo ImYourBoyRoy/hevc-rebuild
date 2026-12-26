@@ -40,19 +40,19 @@ Active source templates: **5** · estimated runtime controls: **8** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
 
 ### Visible but disabled during this state
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); browseFolder() returns until desktopShell is ready. |
-| Add folder | app-click | [desktop/src/lib/views/LibraryView.svelte:178:462](../desktop/src/lib/views/LibraryView.svelte#L178) | callback:browseFolder (boundary) | else(scanResult); !scanning |
-| Add files | app-click | [desktop/src/lib/views/LibraryView.svelte:178:578](../desktop/src/lib/views/LibraryView.svelte#L178) | callback:browseFile (boundary) | else(scanResult); !scanning |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); browseFolder() returns until desktopShell is ready. |
+| Add folder | app-click | [desktop/src/lib/views/LibraryView.svelte:201:422](../desktop/src/lib/views/LibraryView.svelte#L201) | callback:browseFolder (boundary) | else(scanResult); !scanning |
+| Add files | app-click | [desktop/src/lib/views/LibraryView.svelte:201:538](../desktop/src/lib/views/LibraryView.svelte#L201) | callback:browseFile (boundary) | else(scanResult); !scanning |
 
 ### Automatic transitions
 
@@ -75,15 +75,15 @@ Active source templates: **9** · estimated runtime controls: **12** · disabled
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Scan options | app-click | [desktop/src/lib/views/LibraryView.svelte:119:3](../desktop/src/lib/views/LibraryView.svelte#L119) | — | Opening the disclosure exposes Add path and scan filters; it is not part of the folder-picker happy path. |
-| Add folder | app-click | [desktop/src/lib/views/LibraryView.svelte:178:462](../desktop/src/lib/views/LibraryView.svelte#L178) | callback:browseFolder (boundary) | else(scanResult); !scanning |
-| Add files | app-click | [desktop/src/lib/views/LibraryView.svelte:178:578](../desktop/src/lib/views/LibraryView.svelte#L178) | callback:browseFile (boundary) | else(scanResult); !scanning |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Scan options | app-click | [desktop/src/lib/views/LibraryView.svelte:124:3](../desktop/src/lib/views/LibraryView.svelte#L124) | — | Opening the disclosure exposes Add path and scan filters; it is not part of the folder-picker happy path. |
+| Add folder | app-click | [desktop/src/lib/views/LibraryView.svelte:201:422](../desktop/src/lib/views/LibraryView.svelte#L201) | callback:browseFolder (boundary) | else(scanResult); !scanning |
+| Add files | app-click | [desktop/src/lib/views/LibraryView.svelte:201:538](../desktop/src/lib/views/LibraryView.svelte#L201) | callback:browseFile (boundary) | else(scanResult); !scanning |
 
 Notes:
 - This is the first task state after the loading wait. Add folder and Add files are enabled here.
@@ -161,16 +161,16 @@ Active source templates: **15** · estimated runtime controls: **18** · disable
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Add folder | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:123:26](../desktop/src/lib/LibraryQueueStatus.svelte#L123) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder |
-| Add files | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:123:26](../desktop/src/lib/LibraryQueueStatus.svelte#L123) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder |
-| Refresh source | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:123:26](../desktop/src/lib/LibraryQueueStatus.svelte#L123) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder; One runtime button per queued source. |
-| Manage queue | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:159:9](../desktop/src/lib/LibraryQueueStatus.svelte#L159) | — | queue.sources.length \|\| scanning; activeSource?.scanResult && onRemoveFile |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Add folder | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:126:26](../desktop/src/lib/LibraryQueueStatus.svelte#L126) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder |
+| Add files | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:126:26](../desktop/src/lib/LibraryQueueStatus.svelte#L126) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder |
+| Refresh source | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:126:26](../desktop/src/lib/LibraryQueueStatus.svelte#L126) | callback:onAddFolder (boundary)<br>callback:browseFolder (boundary) | queue.sources.length \|\| scanning; onAddFolder; One runtime button per queued source. |
+| Manage queue | app-click | [desktop/src/lib/LibraryQueueStatus.svelte:163:9](../desktop/src/lib/LibraryQueueStatus.svelte#L163) | — | queue.sources.length \|\| scanning; activeSource?.scanResult && onRemoveFile |
 | Rename files | app-click | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) | — | crumbs.length; Each(crumbs); crumb.onSelect |
 | Organize titles | app-click | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) | — | crumbs.length; Each(crumbs); crumb.onSelect |
 | Check integrity | app-click | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) | — | crumbs.length; Each(crumbs); crumb.onSelect |
@@ -184,17 +184,17 @@ Active source templates: **15** · estimated runtime controls: **18** · disable
 | Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:124:7](../desktop/src/lib/LibraryPosterGrid.svelte#L124) | callback:onReviewCurrent (boundary) | onReviewCurrent |
 | Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:178:9](../desktop/src/lib/LibraryPosterGrid.svelte#L178) | callback:onOpenReview (boundary)<br>callback:openLibraryPoster (boundary) | Each(cards) |
 | Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:204:9](../desktop/src/lib/LibraryPosterGrid.svelte#L204) | callback:onOpenReview (boundary)<br>callback:openLibraryPoster (boundary) | Each(cards) |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:215:9](../desktop/src/lib/LibraryPosterGrid.svelte#L215) | callback:onOpenLocation (boundary)<br>callback:openFileLocation (boundary) | Each(cards) |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:235:11](../desktop/src/lib/LibraryPosterGrid.svelte#L235) | callback:onReview (boundary)<br>callback:openLibraryReview (boundary) | Each(cards); card.reviewLabel |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:238:11](../desktop/src/lib/LibraryPosterGrid.svelte#L238) | callback:onAdjustRun (boundary)<br>callback:openRunSettingsEditor (boundary) | Each(cards); canAdjustRun && card.kind === "media" && card.selected |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:241:11](../desktop/src/lib/LibraryPosterGrid.svelte#L241) | callback:onRemoveFromQueue (boundary)<br>callback:removeQueueEntry (boundary) | Each(cards); onRemoveFromQueue && card.mediaPaths.length |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:253:13](../desktop/src/lib/LibraryPosterGrid.svelte#L253) | callback:onSetOutput (boundary)<br>callback:chooseFileOutput (boundary) | Each(cards); card.kind === "media" |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:254:38](../desktop/src/lib/LibraryPosterGrid.svelte#L254) | callback:onClearOutput (boundary)<br>callback:clearFileOutput (boundary) | Each(cards); card.kind === "media"; card.outputIsCustom |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:270:5](../desktop/src/lib/LibraryPosterGrid.svelte#L270) | callback:onRename (boundary)<br>callback:chooseLibraryTask (boundary) | always |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:271:21](../desktop/src/lib/LibraryPosterGrid.svelte#L271) | callback:onOrganize (boundary)<br>page:metadata | onOrganize |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:272:5](../desktop/src/lib/LibraryPosterGrid.svelte#L272) | callback:onIntegrity (boundary)<br>callback:chooseLibraryTask (boundary) | always |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:273:5](../desktop/src/lib/LibraryPosterGrid.svelte#L273) | callback:onMetadata (boundary)<br>callback:chooseLibraryTask (boundary) | always |
-| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:274:5](../desktop/src/lib/LibraryPosterGrid.svelte#L274) | callback:onRebuild (boundary)<br>callback:chooseLibraryTask (boundary) | always |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:234:33](../desktop/src/lib/LibraryPosterGrid.svelte#L234) | callback:onReview (boundary)<br>callback:openLibraryReview (boundary) | Each(cards); card.reviewLabel |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:235:71](../desktop/src/lib/LibraryPosterGrid.svelte#L235) | callback:onAdjustRun (boundary)<br>callback:openRunSettingsEditor (boundary) | Each(cards); canAdjustRun && card.kind === "media" && card.selected |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:236:11](../desktop/src/lib/LibraryPosterGrid.svelte#L236) | callback:onOpenLocation (boundary)<br>callback:openFileLocation (boundary) | Each(cards) |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:237:60](../desktop/src/lib/LibraryPosterGrid.svelte#L237) | callback:onRemoveFromQueue (boundary)<br>callback:removeQueueEntries (boundary) | Each(cards); onRemoveFromQueue && card.mediaPaths.length |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:249:13](../desktop/src/lib/LibraryPosterGrid.svelte#L249) | callback:onSetOutput (boundary)<br>callback:chooseFileOutput (boundary) | Each(cards); card.kind === "media" |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:250:38](../desktop/src/lib/LibraryPosterGrid.svelte#L250) | callback:onClearOutput (boundary)<br>callback:clearFileOutput (boundary) | Each(cards); card.kind === "media"; card.outputIsCustom |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:266:5](../desktop/src/lib/LibraryPosterGrid.svelte#L266) | callback:onRename (boundary)<br>callback:chooseLibraryTask (boundary) | always |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:267:21](../desktop/src/lib/LibraryPosterGrid.svelte#L267) | callback:onOrganize (boundary)<br>page:metadata | onOrganize |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:268:5](../desktop/src/lib/LibraryPosterGrid.svelte#L268) | callback:onIntegrity (boundary)<br>callback:chooseLibraryTask (boundary) | always |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:269:5](../desktop/src/lib/LibraryPosterGrid.svelte#L269) | callback:onMetadata (boundary)<br>callback:chooseLibraryTask (boundary) | always |
+| Per-card review, selection, output and recovery controls | button | [desktop/src/lib/LibraryPosterGrid.svelte:270:5](../desktop/src/lib/LibraryPosterGrid.svelte#L270) | callback:onRebuild (boundary)<br>callback:chooseLibraryTask (boundary) | always |
 
 Notes:
 - The five task buttons are visible together in the library action row when a runnable selection exists.
@@ -211,23 +211,23 @@ Active source templates: **10** · estimated runtime controls: **17** · disable
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Check / Integrity / Metadata / Short test / Rebuild | app-click | [desktop/src/lib/RunModePicker.svelte:61:7](../desktop/src/lib/RunModePicker.svelte#L61) | callback:onSelect (boundary)<br>callback:onTabKeydown (boundary) | Each(options); One Svelte template control renders five runtime radio buttons. |
-| Review selected run files | app-click | [desktop/src/lib/views/RunView.svelte:125:3](../desktop/src/lib/views/RunView.svelte#L125) | — | settings && (mode === "full" \|\| mode === "test") |
-| Stop queue on first error | form-control | [desktop/src/lib/views/RunView.svelte:129:349](../desktop/src/lib/views/RunView.svelte#L129) | — | settings && (mode === "full" \|\| mode === "test") |
-| Review and start selected task | app-click | [desktop/src/lib/views/RunView.svelte:82:230](../desktop/src/lib/views/RunView.svelte#L82) | page:library | !scanResult |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Check / Integrity / Metadata / Short test / Rebuild | app-click | [desktop/src/lib/RunModePicker.svelte:60:7](../desktop/src/lib/RunModePicker.svelte#L60) | callback:onSelect (boundary)<br>callback:onTabKeydown (boundary) | Each(options); One Svelte template control renders five runtime radio buttons. |
+| Review selected run files | app-click | [desktop/src/lib/views/RunView.svelte:129:3](../desktop/src/lib/views/RunView.svelte#L129) | — | settings && (mode === "full" \|\| mode === "test") |
+| Stop queue on first error | form-control | [desktop/src/lib/views/RunView.svelte:133:349](../desktop/src/lib/views/RunView.svelte#L133) | — | settings && (mode === "full" \|\| mode === "test") |
+| Review and start selected task | app-click | [desktop/src/lib/views/RunView.svelte:87:230](../desktop/src/lib/views/RunView.svelte#L87) | page:library | !scanResult |
 
 ### Conditional / data-dependent controls
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Choose folder | app-click | [desktop/src/lib/views/RunView.svelte:95:411](../desktop/src/lib/views/RunView.svelte#L95) | callback:chooseRebuildOutput (boundary) | mode !== "check" && mode !== "integrity" |
-| Use default location | app-click | [desktop/src/lib/views/RunView.svelte:95:532](../desktop/src/lib/views/RunView.svelte#L95) | — | mode !== "check" && mode !== "integrity" |
+| Choose folder | app-click | [desktop/src/lib/views/RunView.svelte:100:411](../desktop/src/lib/views/RunView.svelte#L100) | callback:chooseRebuildOutput (boundary) | mode !== "check" && mode !== "integrity" |
+| Use default location | app-click | [desktop/src/lib/views/RunView.svelte:100:532](../desktop/src/lib/views/RunView.svelte#L100) | — | mode !== "check" && mode !== "integrity" |
 
 Notes:
 - Selecting a mode is one app click when the user starts from the generic Run page.
@@ -244,10 +244,10 @@ Active source templates: **4** · estimated runtime controls: **4** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
-| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
+| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
+| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
 
 Notes:
 - The happy-path confirm button is enabled only when the output preview is eligible.
@@ -264,11 +264,11 @@ Active source templates: **5** · estimated runtime controls: **5** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
-| I reviewed the destinations and understand this starts real encodes. | form-control | [desktop/src/lib/views/OutputPreviewDialog.svelte:85:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L85) | — | open && outputPreview; outputPreview.mode === "full"; conditional branch; Rendered only for full mode; the checkbox tap is counted. |
-| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
+| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
+| I reviewed the destinations and understand this starts real encodes. | form-control | [desktop/src/lib/views/OutputPreviewDialog.svelte:89:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L89) | — | open && outputPreview; outputPreview.mode === "full"; conditional branch; Rendered only for full mode; the checkbox tap is counted. |
+| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
 
 Notes:
 - The primary button is rendered but disabled until the acknowledgment checkbox is tapped.
@@ -284,10 +284,10 @@ Active source templates: **4** · estimated runtime controls: **4** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
-| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
-| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) | callback:onClose (boundary) | open && outputPreview |
+| Close output review | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Back | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
+| Adjust output folders | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview; conditional branch; Only rendered when the preview finds collisions. |
+| Confirm destinations and start / Start full rebuild | app-click | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) | callback:onClose (boundary) | open && outputPreview |
 
 ### Active run / progress
 
@@ -300,9 +300,9 @@ Active source templates: **3** · estimated runtime controls: **3** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Open progress details | app-click | [desktop/src/lib/RunProgress.svelte:46:15](../desktop/src/lib/RunProgress.svelte#L46) | callback:openProgressDetails (boundary) | run.id \|\| run.starting |
-| Stop after this file | app-click | [desktop/src/lib/RunProgress.svelte:46:15](../desktop/src/lib/RunProgress.svelte#L46) | callback:openProgressDetails (boundary) | run.id \|\| run.starting |
-| Stop now | app-click | [desktop/src/lib/RunProgress.svelte:46:15](../desktop/src/lib/RunProgress.svelte#L46) | callback:openProgressDetails (boundary) | run.id \|\| run.starting |
+| Open progress details | app-click | [desktop/src/lib/RunProgress.svelte:47:15](../desktop/src/lib/RunProgress.svelte#L47) | callback:openProgressDetails (boundary) | running |
+| Stop after this file | app-click | [desktop/src/lib/RunProgress.svelte:47:15](../desktop/src/lib/RunProgress.svelte#L47) | callback:openProgressDetails (boundary) | running |
+| Stop now | app-click | [desktop/src/lib/RunProgress.svelte:47:15](../desktop/src/lib/RunProgress.svelte#L47) | callback:openProgressDetails (boundary) | running |
 
 Notes:
 - The encode, validation, report write, and transition to completion are automatic; progress observation costs zero clicks.
@@ -352,34 +352,34 @@ Active source templates: **12** · estimated runtime controls: **15** · disable
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Add folder | app-click | [desktop/src/lib/YouTubePreparation.svelte:34:40](../desktop/src/lib/YouTubePreparation.svelte#L34) | callback:browseFolder (boundary) | always |
-| Add files | app-click | [desktop/src/lib/YouTubePreparation.svelte:34:181](../desktop/src/lib/YouTubePreparation.svelte#L34) | callback:browseFile (boundary) | always |
-| Upscale | app-click | [desktop/src/lib/YouTubePreparation.svelte:49:100](../desktop/src/lib/YouTubePreparation.svelte#L49) | callback:persistPreferences (boundary) | always |
-| Optimize | app-click | [desktop/src/lib/YouTubePreparation.svelte:49:410](../desktop/src/lib/YouTubePreparation.svelte#L49) | callback:persistPreferences (boundary) | always |
-| Choose folder | app-click | [desktop/src/lib/YouTubePreparation.svelte:34:40](../desktop/src/lib/YouTubePreparation.svelte#L34) | callback:browseFolder (boundary) | always |
-| Create upload copies | app-click | [desktop/src/lib/YouTubePreparation.svelte:86:322](../desktop/src/lib/YouTubePreparation.svelte#L86) | callback:beginRun (boundary) | else(run.id) |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Add folder | app-click | [desktop/src/lib/YouTubePreparation.svelte:37:40](../desktop/src/lib/YouTubePreparation.svelte#L37) | callback:browseFolder (boundary) | always |
+| Add files | app-click | [desktop/src/lib/YouTubePreparation.svelte:37:181](../desktop/src/lib/YouTubePreparation.svelte#L37) | callback:browseFile (boundary) | always |
+| Upscale | app-click | [desktop/src/lib/YouTubePreparation.svelte:52:100](../desktop/src/lib/YouTubePreparation.svelte#L52) | callback:persistPreferences (boundary) | always |
+| Optimize | app-click | [desktop/src/lib/YouTubePreparation.svelte:52:410](../desktop/src/lib/YouTubePreparation.svelte#L52) | callback:persistPreferences (boundary) | always |
+| Choose folder | app-click | [desktop/src/lib/YouTubePreparation.svelte:37:40](../desktop/src/lib/YouTubePreparation.svelte#L37) | callback:browseFolder (boundary) | always |
+| Create upload copies | app-click | [desktop/src/lib/YouTubePreparation.svelte:90:323](../desktop/src/lib/YouTubePreparation.svelte#L90) | callback:beginRun (boundary) | else(running) |
 
 ### Conditional / data-dependent controls
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:34:314](../desktop/src/lib/YouTubePreparation.svelte#L34) | callback:analyzeFolder (boundary) | always |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:38:260](../desktop/src/lib/YouTubePreparation.svelte#L38) | callback:browseFolder (boundary) | always |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:61:230](../desktop/src/lib/YouTubePreparation.svelte#L61) | callback:chooseYoutubeOutput (boundary) | always |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:61:351](../desktop/src/lib/YouTubePreparation.svelte#L61) | callback:persistPreferences (boundary) | always |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:68:412](../desktop/src/lib/YouTubePreparation.svelte#L68) | page:settings | !modeToolsReady |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:81:434](../desktop/src/lib/YouTubePreparation.svelte#L81) | callback:setFilteredSelection (boundary) | scanResult; visibleEntries.length > mediaPageSize |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:81:738](../desktop/src/lib/YouTubePreparation.svelte#L81) | — | scanResult |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:81:886](../desktop/src/lib/YouTubePreparation.svelte#L81) | page:library | scanResult |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:83:333](../desktop/src/lib/YouTubePreparation.svelte#L83) | callback:analyzeFolder (boundary) | else(scanResult); !scanning |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:86:50](../desktop/src/lib/YouTubePreparation.svelte#L86) | callback:stopAfterCurrent (boundary) | run.id |
-| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:86:178](../desktop/src/lib/YouTubePreparation.svelte#L86) | callback:stopNow (boundary) | run.id; stopNow |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:37:314](../desktop/src/lib/YouTubePreparation.svelte#L37) | callback:analyzeFolder (boundary) | always |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:41:260](../desktop/src/lib/YouTubePreparation.svelte#L41) | callback:browseFolder (boundary) | always |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:64:230](../desktop/src/lib/YouTubePreparation.svelte#L64) | callback:chooseYoutubeOutput (boundary) | always |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:64:351](../desktop/src/lib/YouTubePreparation.svelte#L64) | callback:persistPreferences (boundary) | always |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:71:412](../desktop/src/lib/YouTubePreparation.svelte#L71) | page:settings | !modeToolsReady |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:84:433](../desktop/src/lib/YouTubePreparation.svelte#L84) | callback:setFilteredSelection (boundary) | scanResult; visibleEntries.length > mediaPageSize |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:84:737](../desktop/src/lib/YouTubePreparation.svelte#L84) | callback:useWholeQueue (boundary) | scanResult |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:84:868](../desktop/src/lib/YouTubePreparation.svelte#L84) | page:library | scanResult |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:86:281](../desktop/src/lib/YouTubePreparation.svelte#L86) | callback:analyzeFolder (boundary) | else(scanResult); !scanning |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:90:51](../desktop/src/lib/YouTubePreparation.svelte#L90) | callback:stopAfterCurrent (boundary) | running |
+| Conditional source, selection, pagination and run controls | button | [desktop/src/lib/YouTubePreparation.svelte:90:179](../desktop/src/lib/YouTubePreparation.svelte#L90) | callback:stopNow (boundary) | running; stopNow |
 
 ### Metadata organizer rename review
 
@@ -392,10 +392,10 @@ Active source templates: **4** · estimated runtime controls: **4** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Review MKV output plan | app-click | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
-| Preview before/after | app-click | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
-| Apply reviewed rename | app-click | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
-| Confirm rename | app-click | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
+| Review MKV output plan | app-click | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
+| Preview before/after | app-click | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
+| Apply reviewed rename | app-click | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
+| Confirm rename | app-click | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) | callback:onOpenSettings (boundary)<br>callback:openMetadataProviderSettings (boundary) | !compactItemMode |
 
 Notes:
 - Text-entry and provider lookup are represented as non-click work; the rename click budget counts only preview, apply, and confirm controls.
@@ -411,25 +411,25 @@ Active source templates: **19** · estimated runtime controls: **22** · disable
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:167:52](../desktop/src/lib/HelpCenter.svelte#L167) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:170:114](../desktop/src/lib/HelpCenter.svelte#L170) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:171:76](../desktop/src/lib/HelpCenter.svelte#L171) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:193:92](../desktop/src/lib/HelpCenter.svelte#L193) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:208:36](../desktop/src/lib/HelpCenter.svelte#L208) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:223:84](../desktop/src/lib/HelpCenter.svelte#L223) | — | always |
-| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:225:40](../desktop/src/lib/HelpCenter.svelte#L225) | — | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:174:9](../desktop/src/lib/HelpCenter.svelte#L174) | external:https://www.ffmpeg.org/download.html | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:175:9](../desktop/src/lib/HelpCenter.svelte#L175) | external:https://mediaarea.net/en/MediaInfo/Download | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:176:9](../desktop/src/lib/HelpCenter.svelte#L176) | external:https://mediaarea.net/en/Repos | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:177:9](../desktop/src/lib/HelpCenter.svelte#L177) | external:https://mkvtoolnix.download/downloads.html | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:178:9](../desktop/src/lib/HelpCenter.svelte#L178) | external:https://github.com/quietvoid/hdr10plus_tool/releases/latest | always |
-| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:210:7](../desktop/src/lib/HelpCenter.svelte#L210) | external:https://modelcontextprotocol.io/docs/develop/build-server | always |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:158:52](../desktop/src/lib/HelpCenter.svelte#L158) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:161:114](../desktop/src/lib/HelpCenter.svelte#L161) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:162:76](../desktop/src/lib/HelpCenter.svelte#L162) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:183:92](../desktop/src/lib/HelpCenter.svelte#L183) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:197:36](../desktop/src/lib/HelpCenter.svelte#L197) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:211:84](../desktop/src/lib/HelpCenter.svelte#L211) | — | always |
+| Copy command/configuration actions | button | [desktop/src/lib/HelpCenter.svelte:213:40](../desktop/src/lib/HelpCenter.svelte#L213) | — | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:165:9](../desktop/src/lib/HelpCenter.svelte#L165) | external:https://www.ffmpeg.org/download.html | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:166:9](../desktop/src/lib/HelpCenter.svelte#L166) | external:https://mediaarea.net/en/MediaInfo/Download | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:167:9](../desktop/src/lib/HelpCenter.svelte#L167) | external:https://mediaarea.net/en/Repos | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:168:9](../desktop/src/lib/HelpCenter.svelte#L168) | external:https://mkvtoolnix.download/downloads.html | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:169:9](../desktop/src/lib/HelpCenter.svelte#L169) | external:https://github.com/quietvoid/hdr10plus_tool/releases/latest | always |
+| External installation and protocol links | external-link | [desktop/src/lib/HelpCenter.svelte:199:7](../desktop/src/lib/HelpCenter.svelte#L199) | external:https://modelcontextprotocol.io/docs/develop/build-server | always |
 
 ### Settings page control surface
 
@@ -442,12 +442,12 @@ Active source templates: **6** · estimated runtime controls: **9** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
 
 ### Conditional / data-dependent controls
 
@@ -496,25 +496,25 @@ Active source templates: **6** · estimated runtime controls: **9** · disabled 
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
-| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
-| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
-| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:41:7](../desktop/src/lib/views/ShellHeader.svelte#L41) | — | A select action is available but is not a click in the task budgets. |
-| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
-| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:50:7](../desktop/src/lib/views/ShellHeader.svelte#L50) | callback:openToolchainSettings (boundary) | else(environment?.ready); else(environmentLoading \|\| booting) |
+| Library / Run / YouTube navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders three runtime buttons from primaryNavigation. |
+| Settings / Reports navigation | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation); One Svelte template control renders two runtime buttons from utilityNavigation. |
+| Choose media folder | app-click | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) | page:dynamic:item.id (dynamic) | Each(primaryNavigation) |
+| Appearance | form-control | [desktop/src/lib/views/ShellHeader.svelte:45:7](../desktop/src/lib/views/ShellHeader.svelte#L45) | — | A select action is available but is not a click in the task budgets. |
+| Refresh environment | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
+| Help and commands | app-click | [desktop/src/lib/views/ShellHeader.svelte:40:3](../desktop/src/lib/views/ShellHeader.svelte#L40) | callback:browseFolder (boundary) | always |
 
 ### Conditional / data-dependent controls
 
 | Control | Kind | Source | Destination | Guards / notes |
 |---|---|---|---|---|
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:33:13](../desktop/src/lib/ReportBrowser.svelte#L33) | callback:loadReports (boundary) | always |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:35:15](../desktop/src/lib/ReportBrowser.svelte#L35) | callback:deleteReportHistory (boundary) | reportDeleteConfirm |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:36:15](../desktop/src/lib/ReportBrowser.svelte#L36) | — | reportDeleteConfirm |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:38:15](../desktop/src/lib/ReportBrowser.svelte#L38) | — | else(reportDeleteConfirm) |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:62:17](../desktop/src/lib/ReportBrowser.svelte#L62) | callback:chooseReport (boundary) | reports.length; Each(reports) |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:67:234](../desktop/src/lib/ReportBrowser.svelte#L67) | callback:openLog (boundary) | reports.length; activeReport |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:94:156](../desktop/src/lib/ReportBrowser.svelte#L94) | callback:copyLog (boundary) | reports.length; activeReport |
-| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:99:310](../desktop/src/lib/ReportBrowser.svelte#L99) | page:dynamic:hasScan ? "run" : "library" (dynamic) | else(reports.length) |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:35:13](../desktop/src/lib/ReportBrowser.svelte#L35) | callback:loadReports (boundary) | always |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:37:15](../desktop/src/lib/ReportBrowser.svelte#L37) | callback:deleteReportHistory (boundary) | reportDeleteConfirm |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:38:15](../desktop/src/lib/ReportBrowser.svelte#L38) | — | reportDeleteConfirm |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:40:15](../desktop/src/lib/ReportBrowser.svelte#L40) | — | else(reportDeleteConfirm) |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:73:17](../desktop/src/lib/ReportBrowser.svelte#L73) | callback:chooseReport (boundary) | reports.length; Each(reports) |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:78:197](../desktop/src/lib/ReportBrowser.svelte#L78) | callback:openLog (boundary) | reports.length; activeReport |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:105:115](../desktop/src/lib/ReportBrowser.svelte#L105) | callback:copyLog (boundary) | reports.length; activeReport |
+| Report controls (source-conditional) | button | [desktop/src/lib/ReportBrowser.svelte:110:265](../desktop/src/lib/ReportBrowser.svelte#L110) | page:dynamic:hasScan ? "run" : "library" (dynamic) | else(reports.length) |
 
 ## Waterfall flows
 
@@ -533,7 +533,7 @@ Assumptions:
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
 | 1 | `startup-loading` → `library-empty-ready` | Wait for the app to finish loading | automatic | `0` | `—` |
-| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:178:462](../desktop/src/lib/views/LibraryView.svelte#L178) |
+| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:201:422](../desktop/src/lib/views/LibraryView.svelte#L201) |
 | 3 | `native-folder-picker` → `native-folder-picker` | Navigate and select source | native-navigation | `x` | `—` |
 | 4 | `native-folder-picker` → `library-ready` | Confirm native picker selection | native-confirm | `1` | `—` |
 | 5 | `library-ready` → `library-ready` | Scan source and populate queue | automatic | `0` | `—` |
@@ -558,12 +558,12 @@ Assumptions:
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
 | 1 | `startup-loading` → `library-empty-ready` | Wait for the app to finish loading | automatic | `0` | `—` |
-| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:178:462](../desktop/src/lib/views/LibraryView.svelte#L178) |
+| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:201:422](../desktop/src/lib/views/LibraryView.svelte#L201) |
 | 3 | `native-folder-picker` → `native-folder-picker` | Navigate and select source | native-navigation | `x` | `—` |
 | 4 | `native-folder-picker` → `library-ready` | Confirm native picker selection | native-confirm | `1` | `—` |
 | 5 | `library-ready` → `library-ready` | Scan source and populate queue | automatic | `0` | `—` |
 | 6 | `library-ready` → `output-preview-metadata` | Metadata-only MKV<br>`chooseLibraryTask("metadata") → openPage("run") → beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) |
-| 7 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) |
+| 7 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) |
 | 8 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `x + 4` total clicks = 3 app + 1 native-picker/system + variable picker clicks.
@@ -585,13 +585,13 @@ Assumptions:
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
 | 1 | `startup-loading` → `library-empty-ready` | Wait for the app to finish loading | automatic | `0` | `—` |
-| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:178:462](../desktop/src/lib/views/LibraryView.svelte#L178) |
+| 2 | `library-empty-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:201:422](../desktop/src/lib/views/LibraryView.svelte#L201) |
 | 3 | `native-folder-picker` → `native-folder-picker` | Navigate and select source | native-navigation | `x` | `—` |
 | 4 | `native-folder-picker` → `library-ready` | Confirm native picker selection | native-confirm | `1` | `—` |
 | 5 | `library-ready` → `library-ready` | Scan source and populate queue | automatic | `0` | `—` |
 | 6 | `library-ready` → `output-preview-full-unacknowledged` | Rebuild video<br>`chooseLibraryTask("rebuild") → openPage("run") → beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) |
-| 7 | `output-preview-full-unacknowledged` → `output-preview-full-ready` | Acknowledge real encodes | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:85:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L85) |
-| 8 | `output-preview-full-ready` → `run-active` | Start full rebuild<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) |
+| 7 | `output-preview-full-unacknowledged` → `output-preview-full-ready` | Acknowledge real encodes | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:89:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L89) |
+| 8 | `output-preview-full-ready` → `run-active` | Start full rebuild<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) |
 | 9 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `x + 5` total clicks = 4 app + 1 native-picker/system + variable picker clicks.
@@ -612,12 +612,12 @@ Assumptions:
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
 | 1 | `startup-loading` → `library-empty-ready` | Wait for the app to finish loading | automatic | `0` | `—` |
-| 2 | `library-empty-ready` → `native-file-picker` | Add files | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:178:578](../desktop/src/lib/views/LibraryView.svelte#L178) |
+| 2 | `library-empty-ready` → `native-file-picker` | Add files | app-click | `1` | [desktop/src/lib/views/LibraryView.svelte:201:538](../desktop/src/lib/views/LibraryView.svelte#L201) |
 | 3 | `native-file-picker` → `native-file-picker` | Navigate and select file(s) | native-navigation | `x` | `—` |
 | 4 | `native-file-picker` → `library-ready` | Confirm native file-picker selection | native-confirm | `1` | `—` |
 | 5 | `library-ready` → `library-ready` | Scan file selection and populate queue | automatic | `0` | `—` |
 | 6 | `library-ready` → `output-preview-metadata` | Metadata-only MKV<br>`chooseLibraryTask("metadata") → openPage("run") → beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) |
-| 7 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) |
+| 7 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) |
 | 8 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `x + 4` total clicks = 3 app + 1 native-picker/system + variable picker clicks.
@@ -635,7 +635,7 @@ Assumptions:
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `youtube-ready` → `run-active` | Create upload copies<br>`beginRun() → beginQueuedRun() for youtube mode` | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:86:322](../desktop/src/lib/YouTubePreparation.svelte#L86) |
+| 1 | `youtube-ready` → `run-active` | Create upload copies<br>`beginRun() → beginQueuedRun() for youtube mode` | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:90:323](../desktop/src/lib/YouTubePreparation.svelte#L90) |
 | 2 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `1` total clicks = 1 app + 0 native-picker/system + variable picker clicks.
@@ -654,12 +654,12 @@ Assumptions:
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `library-empty-ready` → `youtube-ready` | YouTube navigation item | app-click | `1` | [desktop/src/lib/views/ShellSidebar.svelte:43:7](../desktop/src/lib/views/ShellSidebar.svelte#L43) |
-| 2 | `youtube-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:34:40](../desktop/src/lib/YouTubePreparation.svelte#L34) |
+| 1 | `library-empty-ready` → `youtube-ready` | YouTube navigation item | app-click | `1` | [desktop/src/lib/views/ShellSidebar.svelte:37:7](../desktop/src/lib/views/ShellSidebar.svelte#L37) |
+| 2 | `youtube-ready` → `native-folder-picker` | Add folder | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:37:40](../desktop/src/lib/YouTubePreparation.svelte#L37) |
 | 3 | `native-folder-picker` → `native-folder-picker` | Navigate and select source | native-navigation | `x` | `—` |
 | 4 | `native-folder-picker` → `library-ready` | Confirm native picker selection | native-confirm | `1` | `—` |
 | 5 | `library-ready` → `youtube-ready` | Scan source and populate YouTube queue | automatic | `0` | `—` |
-| 6 | `youtube-ready` → `run-active` | Create upload copies<br>`beginRun() → beginQueuedRun() for youtube mode` | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:86:322](../desktop/src/lib/YouTubePreparation.svelte#L86) |
+| 6 | `youtube-ready` → `run-active` | Create upload copies<br>`beginRun() → beginQueuedRun() for youtube mode` | app-click | `1` | [desktop/src/lib/YouTubePreparation.svelte:90:323](../desktop/src/lib/YouTubePreparation.svelte#L90) |
 | 7 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `x + 4` total clicks = 3 app + 1 native-picker/system + variable picker clicks.
@@ -677,9 +677,9 @@ Assumptions:
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `run-page-ready` → `run-page-ready` | Metadata mode tab | app-click | `1` | [desktop/src/lib/RunModePicker.svelte:61:7](../desktop/src/lib/RunModePicker.svelte#L61) |
-| 2 | `run-page-ready` → `output-preview-metadata` | Review and create metadata MKVs<br>`beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/views/RunView.svelte:82:230](../desktop/src/lib/views/RunView.svelte#L82) |
-| 3 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) |
+| 1 | `run-page-ready` → `run-page-ready` | Metadata mode tab | app-click | `1` | [desktop/src/lib/RunModePicker.svelte:60:7](../desktop/src/lib/RunModePicker.svelte#L60) |
+| 2 | `run-page-ready` → `output-preview-metadata` | Review and create metadata MKVs<br>`beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/views/RunView.svelte:87:230](../desktop/src/lib/views/RunView.svelte#L87) |
+| 3 | `output-preview-metadata` → `run-active` | Confirm destinations and start<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) |
 | 4 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `3` total clicks = 3 app + 0 native-picker/system + variable picker clicks.
@@ -697,10 +697,10 @@ Assumptions:
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `run-page-ready` → `run-page-ready` | Rebuild mode tab | app-click | `1` | [desktop/src/lib/RunModePicker.svelte:61:7](../desktop/src/lib/RunModePicker.svelte#L61) |
-| 2 | `run-page-ready` → `output-preview-full-unacknowledged` | Review and start full rebuild<br>`beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/views/RunView.svelte:82:230](../desktop/src/lib/views/RunView.svelte#L82) |
-| 3 | `output-preview-full-unacknowledged` → `output-preview-full-ready` | Acknowledge real encodes | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:85:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L85) |
-| 4 | `output-preview-full-ready` → `run-active` | Start full rebuild<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:37:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L37) |
+| 1 | `run-page-ready` → `run-page-ready` | Rebuild mode tab | app-click | `1` | [desktop/src/lib/RunModePicker.svelte:60:7](../desktop/src/lib/RunModePicker.svelte#L60) |
+| 2 | `run-page-ready` → `output-preview-full-unacknowledged` | Review and start full rebuild<br>`beginRun() → preview_queue_output_targets` | app-click | `1` | [desktop/src/lib/views/RunView.svelte:87:230](../desktop/src/lib/views/RunView.svelte#L87) |
+| 3 | `output-preview-full-unacknowledged` → `output-preview-full-ready` | Acknowledge real encodes | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:89:38](../desktop/src/lib/views/OutputPreviewDialog.svelte#L89) |
+| 4 | `output-preview-full-ready` → `run-active` | Start full rebuild<br>`confirmOutputPreview() → beginQueuedRun()` | app-click | `1` | [desktop/src/lib/views/OutputPreviewDialog.svelte:41:7](../desktop/src/lib/views/OutputPreviewDialog.svelte#L41) |
 | 5 | `run-active` → `finished` | Encode/check, validate, write report and finish | automatic | `0` | `—` |
 
 **Minimum formula:** `4` total clicks = 4 app + 0 native-picker/system + variable picker clicks.
@@ -720,9 +720,9 @@ Assumptions:
 |---:|---|---|---|---:|---|
 | 1 | `library-ready` → `metadata-organizer` | Organize titles<br>`openPage("metadata")` | app-click | `1` | [desktop/src/lib/LibraryPosterGrid.svelte:116:13](../desktop/src/lib/LibraryPosterGrid.svelte#L116) |
 | 2 | `metadata-organizer` → `metadata-organizer` | Review or edit title fields | text-entry | `0` | `—` |
-| 3 | `metadata-organizer` → `metadata-organizer` | Preview before/after<br>`preview_library_rename` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) |
-| 4 | `metadata-organizer` → `metadata-organizer` | Apply reviewed rename<br>`show rename confirmation` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) |
-| 5 | `metadata-organizer` → `finished` | Confirm rename<br>`apply_library_rename and rescan queue` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:231:170](../desktop/src/lib/MetadataWorkbench.svelte#L231) |
+| 3 | `metadata-organizer` → `metadata-organizer` | Preview before/after<br>`preview_library_rename` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) |
+| 4 | `metadata-organizer` → `metadata-organizer` | Apply reviewed rename<br>`show rename confirmation` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) |
+| 5 | `metadata-organizer` → `finished` | Confirm rename<br>`apply_library_rename and rescan queue` | app-click | `1` | [desktop/src/lib/MetadataWorkbench.svelte:232:170](../desktop/src/lib/MetadataWorkbench.svelte#L232) |
 
 **Minimum formula:** `4` total clicks = 4 app + 0 native-picker/system + variable picker clicks.
 
@@ -734,7 +734,7 @@ Automatic/text-only steps: 1. App clicks: 4. Native/system clicks: 0.
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `run-active` → `finished` | Stop after this file<br>`request_stop; current file finishes safely` | app-click | `1` | [desktop/src/lib/RunProgress.svelte:46:15](../desktop/src/lib/RunProgress.svelte#L46) |
+| 1 | `run-active` → `finished` | Stop after this file<br>`request_stop; current file finishes safely` | app-click | `1` | [desktop/src/lib/RunProgress.svelte:47:15](../desktop/src/lib/RunProgress.svelte#L47) |
 
 **Minimum formula:** `1` total clicks = 1 app + 0 native-picker/system + variable picker clicks.
 
@@ -746,7 +746,7 @@ Automatic/text-only steps: 0. App clicks: 1. Native/system clicks: 0.
 
 | # | State transition | User/system action | Type | Click cost | Evidence |
 |---:|---|---|---|---:|---|
-| 1 | `run-active` → `stop-confirmation` | Stop now | app-click | `1` | [desktop/src/lib/RunProgress.svelte:46:15](../desktop/src/lib/RunProgress.svelte#L46) |
+| 1 | `run-active` → `stop-confirmation` | Stop now | app-click | `1` | [desktop/src/lib/RunProgress.svelte:47:15](../desktop/src/lib/RunProgress.svelte#L47) |
 | 2 | `stop-confirmation` → `finished` | Stop now<br>`request_abort; mark current file interrupted` | app-click | `1` | [desktop/src/lib/views/StopNowDialog.svelte:19:3](../desktop/src/lib/views/StopNowDialog.svelte#L19) |
 
 **Minimum formula:** `2` total clicks = 2 app + 0 native-picker/system + variable picker clicks.

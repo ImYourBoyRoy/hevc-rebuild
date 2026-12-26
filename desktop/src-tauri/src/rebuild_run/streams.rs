@@ -158,6 +158,9 @@ pub(super) fn select_file_streams(
             } else {
                 stream.index
             },
+            // The encode planner orders equal pictures default-first; this list must agree with
+            // it, because output track positions are read from here.
+            stream.codec_type == "video" && !stream.default,
             stream.index,
         )
     });

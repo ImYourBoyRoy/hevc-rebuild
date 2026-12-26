@@ -50,14 +50,13 @@
 <section class="mode-section run-mode-picker">
   <div class="section-title-row">
     <div>
-      <div class="eyebrow">PROCESSING TASK</div>
       <h2>Choose what to do</h2>
     </div>
     <span class="mode-guidance">{toolsReady ? "Required tools ready" : "Some required tools are missing"}</span>
   </div>
   <div class="run-mode-tabs" role="radiogroup" aria-label="Processing task">
     {#each options as option, index (option.id)}
-      {@const Icon = option.icon}
+      {const Icon = $derived(option.icon)}
       <button
         type="button"
         role="radio"

@@ -21,7 +21,7 @@ function harness({ invokeImpl, desktop = true, hostOverrides = {}, runStates = {
     canStart: true, mode: "full", settings: { id: "s" }, unresolvedSelectedPaths: 0, runBatches: [batch("/r", ["/r/a.mkv"])], reports: [], queuedEntries: [entry("/r/a.mkv")],
     appPreferences: { rebuildOutputDir: "/out", fileOutputDirs: { "/r/a.mkv": "/special", "/other": "/x" } },
     fullAck: true, pendingRunFullConfirmed: false, recoveryReviewedPaths: new Set(), recoveryReviewItems: [], recoveryReviewIndex: 0, recoveryProbeEntry: null,
-    recoveryProbeError: "", recoveryProbeBusy: false, recoveryProbeAttempted: false, recoveryAcknowledged: false, pendingRecoveryFullConfirmed: false,
+    recoveryProbeError: "", recoveryProbeBusy: false, recoveryProbeAttempted: false, recoveryAcknowledged: false, pendingRecoveryFullConfirmed: false, recoveryStartsRun: true,
     recoveryReviewOpen: false, outputPreview: null, outputPreviewOpen: false, outputPreviewBusy: false,
     get recoveryCurrentItem() { return this.recoveryReviewItems[this.recoveryReviewIndex] ?? null; },
     setNotice: (message, kind = "info") => calls.push(["notice", kind, message]),
@@ -270,4 +270,15 @@ test("opening the interrupted review lists unfinished queued files, or selects t
   await none.controller.openInterruptedRecovery();
   assert.deepEqual(none.calls, [["loadReports"], ["selectFilesToReview"]]);
   assert.equal(none.host.recoveryReviewOpen, false);
+});
+
+test("a recovery review opened from the Library never starts a run, and a completed file leaves the selection", async () => {
+  const reviewed = harness({ hostOverrides: { ...ready({ item: { report: { status: "OK" } } }), mode: "check", recoveryStartsRun: false } });
+  reviewed.workspace.queue.selectedPaths = ["/r/a.mkv"];
+  await reviewed.controller.finishRecoveryReview(true);
+  assert.equal(reviewed.calls.some((call) => call[0] === "beginQueuedRun"), false);
+  assert.deepEqual([reviewed.workspace.queue.selectedPaths, reviewed.workspace.queue.selectionLost], [[], true]);
+  const blocked = harness({ hostOverrides: { ...ready(), mode: "check", canStart: false } });
+  await blocked.controller.finishRecoveryReview(false);
+  assert.equal(blocked.calls.some((call) => call[0] === "beginQueuedRun"), false);
 });

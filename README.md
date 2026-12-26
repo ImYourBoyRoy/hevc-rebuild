@@ -23,6 +23,8 @@ original is only replaced after the output passes validation.
 - Separate YouTube upload copy; the source is never changed.
 - One engine, four interfaces: desktop GUI, CLI/JSON, stdio MCP server, and a headless server (`serve`).
 - One-pass tool setup and updates for FFmpeg, MediaInfo and MKVToolNix.
+- Filter and sort the library, search every command with **Ctrl+K**, and see how much space your rebuilds saved.
+- Keeps the computer awake during a job, shows progress on the taskbar or dock, and asks before closing on a running job.
 - Plain-language help for every setting, including CRF, presets and film grain.
 
 ## Install
@@ -111,6 +113,19 @@ default. Details: [docs/USAGE.md](docs/USAGE.md#modes) and [docs/TOOLS.md](docs/
 | Contributor and agent rules | [AGENTS.md](AGENTS.md) |
 
 ## Development
+
+Maintainer compile, test, and release gates are intended for the sibling
+Remote_Build server. The required gate list is in AGENTS.md. The live MCP
+project list checked 2026-12-08 contains no HEVC project or verified
+HEVC-specific Remote_Build adapter, so do not upload the checkout through a
+guessed task or run repeated native builds on the workstation. A local Tauri
+dev session is reserved for interactive native
+QA; close it when the walkthrough ends. Reuse the remote project cache, and
+request a cold build only after toolchain/lockfile changes, a cache fault, a
+configured cache threshold, or for release acceptance.
+
+The commands below are the gate checklist, not a routine local build recipe.
+Run them through a reviewed Remote_Build adapter once one is available.
 
 ```bash
 cd desktop

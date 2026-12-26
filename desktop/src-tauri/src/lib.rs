@@ -46,6 +46,7 @@ mod hdr_metadata;
 mod help_content;
 mod integrity;
 mod job_state;
+mod keep_awake;
 mod library_artwork;
 mod library_assets;
 mod library_metadata;
@@ -86,6 +87,8 @@ mod tool_diagnostics;
 mod transactions;
 mod validation;
 mod web_server;
+#[cfg(feature = "desktop")]
+mod window_guard;
 mod work_directory;
 mod youtube;
 mod youtube_arguments;
@@ -215,6 +218,11 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(agent_control_state.clone())
         .manage(RunState::default())
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                window_guard::on_close_requested(window, api);
+            }
+        })
         .setup(move |app| {
             agent_control::start_server(app.handle().clone(), agent_control_state.clone())
                 .map_err(std::io::Error::other)?;

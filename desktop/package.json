@@ -1,9 +1,9 @@
 {
   "name": "hevc-rebuild-studio",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Cross-platform desktop studio for safe HEVC library rebuilds",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.30.1",
   "engines": {
     "node": "^22.17.0 || ^24.0.0 || ^26.0.0"
   },
@@ -17,6 +17,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:tsgo": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --tsgo",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "test": "node --experimental-strip-types --test \"tests/*.test.mjs\"",
     "test:metadata-matching": "node --experimental-strip-types --test tests/metadata-match.test.mjs",
     "tauri": "tauri",
     "mcp:svelte": "svelte-mcp",
@@ -24,6 +25,10 @@
     "test:browser:fixtures": "node tests/browser-server.mjs",
     "test:queue-paths": "node --experimental-strip-types --test tests/queue-paths.test.mjs",
     "test:poster-urls": "node --experimental-strip-types --test tests/poster-urls.test.mjs",
+    "test:run-selection": "node --experimental-strip-types --test tests/run-selection.test.mjs",
+    "test:library-organize": "node --experimental-strip-types --test tests/library-organize.test.mjs",
+    "test:space-history": "node --experimental-strip-types --test tests/space-history.test.mjs",
+    "test:command-palette": "node --experimental-strip-types --test tests/command-palette.test.mjs",
     "test:library-cards": "node --experimental-strip-types --test tests/library-cards.test.mjs",
     "test:artwork-controller": "node --experimental-strip-types --test tests/artwork-controller.test.mjs",
     "test:credentials-controller": "node --experimental-strip-types --test tests/credentials-controller.test.mjs",
@@ -92,24 +97,25 @@
     "test:route-golden": "node tests/route-golden-contract.mjs"
   },
   "dependencies": {
-    "@lucide/svelte": "^1.80.0",
-    "@tauri-apps/api": "^2.12.5",
-    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@lucide/svelte": "^1.96.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-process": "^2.4.0",
     "@tauri-apps/plugin-updater": "^2.14.1"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.0",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/mcp": ">=0.1.30",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
-    "@tauri-apps/cli": "^2.12.6",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "svelte": "^5.59.2",
-    "svelte-check": "^4.7.8",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": ">=6.0.3 <7",
-    "vite": "^8.3.8"
+    "vite": "^8.4.6"
   },
   "imports": {
     "#lib": "./src/lib/index.js",

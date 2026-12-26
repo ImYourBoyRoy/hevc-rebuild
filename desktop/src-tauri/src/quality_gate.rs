@@ -236,7 +236,7 @@ pub(crate) fn measure_windows(
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::piped());
-        let mut child = crate::process_output::spawn_owned(&mut command).map_err(|error| {
+        let mut child = crate::process_output::spawn_tied(&mut command).map_err(|error| {
             GateError::Failed(format!("Could not start the SSIM check: {error}"))
         })?;
         on_child(Some(child.id()));

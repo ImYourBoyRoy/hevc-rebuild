@@ -3,11 +3,14 @@
 // A plain rune class: its instance is the typed host the controller works on, so the route needs no
 // per-field accessors. Members marked `declare` are supplied by the route (see withGetters).
 import type { OrganizerTemplates } from "../types.js";
+import type { LibraryFilter, LibrarySort } from "../library-organize.ts";
 import type { LocalLibraryRecord } from "../review-notes.ts";
 import { defaultOrganizerTemplates } from "./defaults.ts";
 
 export class LibraryUiState {
   search = $state("");
+  filter = $state<LibraryFilter>("all");
+  sort = $state<LibrarySort>("queue");
   mediaPage = $state(1);
   mediaPageSize = $state(50);
   visibleSelectAllCheckbox = $state<HTMLInputElement | null>(null);

@@ -128,13 +128,12 @@ impl<T> Lazy<T> {
                     self.reported = false;
                 }
                 Err(error) => {
-                    let message = error.to_string();
+                    let message = self.last_error.insert(error.to_string());
                     if !std::mem::replace(&mut self.reported, true) {
                         eprintln!(
                             "Could not open the {what}: {message}. Its readings stay unknown until it recovers."
                         );
                     }
-                    self.last_error = Some(message);
                 }
             }
         }
@@ -142,6 +141,7 @@ impl<T> Lazy<T> {
     }
 
     /// Why the handle is unavailable right now, if it is.
+    #[cfg(test)]
     pub(crate) fn last_error(&self) -> Option<&str> {
         self.last_error.as_deref()
     }

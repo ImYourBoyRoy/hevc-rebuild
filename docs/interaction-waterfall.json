@@ -26,11 +26,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -52,11 +52,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -89,11 +89,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -115,11 +115,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -152,11 +152,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -170,11 +170,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -197,26 +197,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -224,26 +221,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -260,26 +254,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -287,26 +278,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -325,11 +313,11 @@
           "kind": "app-click",
           "note": "browseFolder() returns until desktopShell is ready.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -351,11 +339,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -386,11 +374,11 @@
           "label": "Add folder",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 462,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+            "line": 201,
+            "column": 422,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
             "kind": "app-click",
             "label": "Add folder",
             "guards": [
@@ -413,11 +401,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+              "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
               "file": "desktop/src/lib/views/LibraryView.svelte",
-              "line": 178,
-              "column": 462,
-              "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+              "line": 201,
+              "column": 422,
+              "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
               "kind": "app-click",
               "label": "Add folder",
               "guards": [
@@ -449,11 +437,11 @@
           "label": "Add files",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:578",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:538",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 578,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+            "line": 201,
+            "column": 538,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
             "kind": "app-click",
             "label": "Add files",
             "guards": [
@@ -476,11 +464,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/LibraryView.svelte:button:178:578",
+              "id": "desktop/src/lib/views/LibraryView.svelte:button:201:538",
               "file": "desktop/src/lib/views/LibraryView.svelte",
-              "line": 178,
-              "column": 578,
-              "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+              "line": 201,
+              "column": 538,
+              "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
               "kind": "app-click",
               "label": "Add files",
               "guards": [
@@ -542,11 +530,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -568,11 +556,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -605,11 +593,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -631,11 +619,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -666,11 +654,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -692,11 +680,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -729,11 +717,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -747,11 +735,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -774,26 +762,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -801,26 +786,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -837,26 +819,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -864,26 +843,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -901,11 +877,11 @@
           "kind": "app-click",
           "note": "Opening the disclosure exposes Add path and scan filters; it is not part of the folder-picker happy path.",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:disclosure:119:3",
+            "id": "desktop/src/lib/views/LibraryView.svelte:disclosure:124:3",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 119,
+            "line": 124,
             "column": 3,
-            "source": "desktop/src/lib/views/LibraryView.svelte:119:3",
+            "source": "desktop/src/lib/views/LibraryView.svelte:124:3",
             "kind": "app-click",
             "label": "Scan options",
             "guards": [],
@@ -917,11 +893,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/LibraryView.svelte:disclosure:119:3",
+              "id": "desktop/src/lib/views/LibraryView.svelte:disclosure:124:3",
               "file": "desktop/src/lib/views/LibraryView.svelte",
-              "line": 119,
+              "line": 124,
               "column": 3,
-              "source": "desktop/src/lib/views/LibraryView.svelte:119:3",
+              "source": "desktop/src/lib/views/LibraryView.svelte:124:3",
               "kind": "app-click",
               "label": "Scan options",
               "guards": [],
@@ -943,11 +919,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 462,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+            "line": 201,
+            "column": 422,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
             "kind": "app-click",
             "label": "Add folder",
             "guards": [
@@ -970,11 +946,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+              "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
               "file": "desktop/src/lib/views/LibraryView.svelte",
-              "line": 178,
-              "column": 462,
-              "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+              "line": 201,
+              "column": 422,
+              "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
               "kind": "app-click",
               "label": "Add folder",
               "guards": [
@@ -1007,11 +983,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:578",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:538",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 578,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+            "line": 201,
+            "column": 538,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
             "kind": "app-click",
             "label": "Add files",
             "guards": [
@@ -1034,11 +1010,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/LibraryView.svelte:button:178:578",
+              "id": "desktop/src/lib/views/LibraryView.svelte:button:201:538",
               "file": "desktop/src/lib/views/LibraryView.svelte",
-              "line": 178,
-              "column": 578,
-              "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+              "line": 201,
+              "column": 538,
+              "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
               "kind": "app-click",
               "label": "Add files",
               "guards": [
@@ -1215,11 +1191,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -1241,11 +1217,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -1278,11 +1254,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -1304,11 +1280,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -1339,11 +1315,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -1365,11 +1341,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -1402,11 +1378,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -1420,11 +1396,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -1447,26 +1423,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -1474,26 +1447,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -1510,26 +1480,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -1537,26 +1504,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -1573,11 +1537,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
             "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-            "line": 123,
+            "line": 126,
             "column": 26,
-            "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+            "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
             "kind": "app-click",
             "label": "Add folder",
             "guards": [
@@ -1606,11 +1570,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
               "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-              "line": 123,
+              "line": 126,
               "column": 26,
-              "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+              "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
               "kind": "app-click",
               "label": "Add folder",
               "guards": [
@@ -1648,11 +1612,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
             "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-            "line": 123,
+            "line": 126,
             "column": 26,
-            "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+            "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
             "kind": "app-click",
             "label": "Add files",
             "guards": [
@@ -1681,11 +1645,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
               "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-              "line": 123,
+              "line": 126,
               "column": 26,
-              "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+              "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
               "kind": "app-click",
               "label": "Add files",
               "guards": [
@@ -1725,11 +1689,11 @@
           "instances": 1,
           "note": "One runtime button per queued source.",
           "control": {
-            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+            "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
             "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-            "line": 123,
+            "line": 126,
             "column": 26,
-            "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+            "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
             "kind": "app-click",
             "label": "Refresh source",
             "guards": [
@@ -1758,11 +1722,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:123:26",
+              "id": "desktop/src/lib/LibraryQueueStatus.svelte:button:126:26",
               "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-              "line": 123,
+              "line": 126,
               "column": 26,
-              "source": "desktop/src/lib/LibraryQueueStatus.svelte:123:26",
+              "source": "desktop/src/lib/LibraryQueueStatus.svelte:126:26",
               "kind": "app-click",
               "label": "Refresh source",
               "guards": [
@@ -1800,11 +1764,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/LibraryQueueStatus.svelte:disclosure:159:9",
+            "id": "desktop/src/lib/LibraryQueueStatus.svelte:disclosure:163:9",
             "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-            "line": 159,
+            "line": 163,
             "column": 9,
-            "source": "desktop/src/lib/LibraryQueueStatus.svelte:159:9",
+            "source": "desktop/src/lib/LibraryQueueStatus.svelte:163:9",
             "kind": "app-click",
             "label": "Manage queue",
             "guards": [
@@ -1819,11 +1783,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/LibraryQueueStatus.svelte:disclosure:159:9",
+              "id": "desktop/src/lib/LibraryQueueStatus.svelte:disclosure:163:9",
               "file": "desktop/src/lib/LibraryQueueStatus.svelte",
-              "line": 159,
+              "line": 163,
               "column": 9,
-              "source": "desktop/src/lib/LibraryQueueStatus.svelte:159:9",
+              "source": "desktop/src/lib/LibraryQueueStatus.svelte:163:9",
               "kind": "app-click",
               "label": "Manage queue",
               "guards": [
@@ -2200,42 +2164,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:215:9",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:234:33",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 215,
-              "column": 9,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:215:9",
-              "kind": "button",
-              "label": "Per-card review, selection, output and recovery controls",
-              "guards": [
-                "Each(cards)"
-              ],
-              "targets": [
-                {
-                  "kind": "callback",
-                  "value": "onOpenLocation",
-                  "confidence": "boundary"
-                },
-                {
-                  "kind": "callback",
-                  "value": "openFileLocation",
-                  "confidence": "boundary"
-                }
-              ],
-              "trace": [
-                "onOpenLocation(card.path)",
-                "openFileLocation(path)"
-              ],
-              "instances": "runtime-variable",
-              "conditional": false,
-              "note": null
-            },
-            {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:235:11",
-              "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 235,
-              "column": 11,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:235:11",
+              "line": 234,
+              "column": 33,
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:234:33",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2263,11 +2196,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:238:11",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:235:71",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 238,
-              "column": 11,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:238:11",
+              "line": 235,
+              "column": 71,
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:235:71",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2295,11 +2228,42 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:241:11",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:236:11",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 241,
+              "line": 236,
               "column": 11,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:241:11",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:236:11",
+              "kind": "button",
+              "label": "Per-card review, selection, output and recovery controls",
+              "guards": [
+                "Each(cards)"
+              ],
+              "targets": [
+                {
+                  "kind": "callback",
+                  "value": "onOpenLocation",
+                  "confidence": "boundary"
+                },
+                {
+                  "kind": "callback",
+                  "value": "openFileLocation",
+                  "confidence": "boundary"
+                }
+              ],
+              "trace": [
+                "onOpenLocation(card.path)",
+                "openFileLocation(path)"
+              ],
+              "instances": "runtime-variable",
+              "conditional": false,
+              "note": null
+            },
+            {
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:237:60",
+              "file": "desktop/src/lib/LibraryPosterGrid.svelte",
+              "line": 237,
+              "column": 60,
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:237:60",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2314,24 +2278,24 @@
                 },
                 {
                   "kind": "callback",
-                  "value": "removeQueueEntry",
+                  "value": "removeQueueEntries",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
                 "onRemoveFromQueue(card.mediaPaths)",
-                "removeQueueEntry(path)"
+                "removeQueueEntries(card.mediaPaths)"
               ],
               "instances": "runtime-variable",
               "conditional": false,
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:253:13",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:249:13",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 253,
+              "line": 249,
               "column": 13,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:253:13",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:249:13",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2359,11 +2323,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:254:38",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:250:38",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 254,
+              "line": 250,
               "column": 38,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:254:38",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:250:38",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2392,11 +2356,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:270:5",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:266:5",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 270,
+              "line": 266,
               "column": 5,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:270:5",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:266:5",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [],
@@ -2421,11 +2385,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:271:21",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:267:21",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 271,
+              "line": 267,
               "column": 21,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:271:21",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:267:21",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [
@@ -2452,11 +2416,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:272:5",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:268:5",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 272,
+              "line": 268,
               "column": 5,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:272:5",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:268:5",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [],
@@ -2481,11 +2445,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:273:5",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:269:5",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 273,
+              "line": 269,
               "column": 5,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:273:5",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:269:5",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [],
@@ -2510,11 +2474,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:274:5",
+              "id": "desktop/src/lib/LibraryPosterGrid.svelte:button:270:5",
               "file": "desktop/src/lib/LibraryPosterGrid.svelte",
-              "line": 274,
+              "line": 270,
               "column": 5,
-              "source": "desktop/src/lib/LibraryPosterGrid.svelte:274:5",
+              "source": "desktop/src/lib/LibraryPosterGrid.svelte:270:5",
               "kind": "button",
               "label": "Per-card review, selection, output and recovery controls",
               "guards": [],
@@ -2570,11 +2534,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -2596,11 +2560,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -2633,11 +2597,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -2659,11 +2623,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -2694,11 +2658,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -2720,11 +2684,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -2757,11 +2721,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -2775,11 +2739,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -2802,26 +2766,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -2829,26 +2790,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -2865,26 +2823,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -2892,26 +2847,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -2930,11 +2882,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders five runtime radio buttons.",
           "control": {
-            "id": "desktop/src/lib/RunModePicker.svelte:button:61:7",
+            "id": "desktop/src/lib/RunModePicker.svelte:button:60:7",
             "file": "desktop/src/lib/RunModePicker.svelte",
-            "line": 61,
+            "line": 60,
             "column": 7,
-            "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+            "source": "desktop/src/lib/RunModePicker.svelte:60:7",
             "kind": "app-click",
             "label": "Check / Integrity / Metadata / Short test / Rebuild",
             "guards": [
@@ -2963,11 +2915,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/RunModePicker.svelte:button:61:7",
+              "id": "desktop/src/lib/RunModePicker.svelte:button:60:7",
               "file": "desktop/src/lib/RunModePicker.svelte",
-              "line": 61,
+              "line": 60,
               "column": 7,
-              "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+              "source": "desktop/src/lib/RunModePicker.svelte:60:7",
               "kind": "app-click",
               "label": "Check / Integrity / Metadata / Short test / Rebuild",
               "guards": [
@@ -3006,11 +2958,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:disclosure:125:3",
+            "id": "desktop/src/lib/views/RunView.svelte:disclosure:129:3",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 125,
+            "line": 129,
             "column": 3,
-            "source": "desktop/src/lib/views/RunView.svelte:125:3",
+            "source": "desktop/src/lib/views/RunView.svelte:129:3",
             "kind": "app-click",
             "label": "Review selected run files",
             "guards": [
@@ -3024,11 +2976,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/RunView.svelte:disclosure:125:3",
+              "id": "desktop/src/lib/views/RunView.svelte:disclosure:129:3",
               "file": "desktop/src/lib/views/RunView.svelte",
-              "line": 125,
+              "line": 129,
               "column": 3,
-              "source": "desktop/src/lib/views/RunView.svelte:125:3",
+              "source": "desktop/src/lib/views/RunView.svelte:129:3",
               "kind": "app-click",
               "label": "Review selected run files",
               "guards": [
@@ -3052,11 +3004,11 @@
           "kind": "form-control",
           "clicks": 0,
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:form-control:129:349",
+            "id": "desktop/src/lib/views/RunView.svelte:form-control:133:349",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 129,
+            "line": 133,
             "column": 349,
-            "source": "desktop/src/lib/views/RunView.svelte:129:349",
+            "source": "desktop/src/lib/views/RunView.svelte:133:349",
             "kind": "form-control",
             "label": "Stop queue on first error",
             "guards": [
@@ -3070,11 +3022,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/RunView.svelte:form-control:129:349",
+              "id": "desktop/src/lib/views/RunView.svelte:form-control:133:349",
               "file": "desktop/src/lib/views/RunView.svelte",
-              "line": 129,
+              "line": 133,
               "column": 349,
-              "source": "desktop/src/lib/views/RunView.svelte:129:349",
+              "source": "desktop/src/lib/views/RunView.svelte:133:349",
               "kind": "form-control",
               "label": "Stop queue on first error",
               "guards": [
@@ -3097,11 +3049,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:button:82:230",
+            "id": "desktop/src/lib/views/RunView.svelte:button:87:230",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 82,
+            "line": 87,
             "column": 230,
-            "source": "desktop/src/lib/views/RunView.svelte:82:230",
+            "source": "desktop/src/lib/views/RunView.svelte:87:230",
             "kind": "app-click",
             "label": "Review and start selected task",
             "guards": [
@@ -3123,11 +3075,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/RunView.svelte:button:82:230",
+              "id": "desktop/src/lib/views/RunView.svelte:button:87:230",
               "file": "desktop/src/lib/views/RunView.svelte",
-              "line": 82,
+              "line": 87,
               "column": 230,
-              "source": "desktop/src/lib/views/RunView.svelte:82:230",
+              "source": "desktop/src/lib/views/RunView.svelte:87:230",
               "kind": "app-click",
               "label": "Review and start selected task",
               "guards": [
@@ -3161,11 +3113,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:button:95:411",
+            "id": "desktop/src/lib/views/RunView.svelte:button:100:411",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 95,
+            "line": 100,
             "column": 411,
-            "source": "desktop/src/lib/views/RunView.svelte:95:411",
+            "source": "desktop/src/lib/views/RunView.svelte:100:411",
             "kind": "app-click",
             "label": "Choose folder",
             "guards": [
@@ -3187,11 +3139,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/RunView.svelte:button:95:411",
+              "id": "desktop/src/lib/views/RunView.svelte:button:100:411",
               "file": "desktop/src/lib/views/RunView.svelte",
-              "line": 95,
+              "line": 100,
               "column": 411,
-              "source": "desktop/src/lib/views/RunView.svelte:95:411",
+              "source": "desktop/src/lib/views/RunView.svelte:100:411",
               "kind": "app-click",
               "label": "Choose folder",
               "guards": [
@@ -3223,11 +3175,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:button:95:532",
+            "id": "desktop/src/lib/views/RunView.svelte:button:100:532",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 95,
+            "line": 100,
             "column": 532,
-            "source": "desktop/src/lib/views/RunView.svelte:95:532",
+            "source": "desktop/src/lib/views/RunView.svelte:100:532",
             "kind": "app-click",
             "label": "Use default location",
             "guards": [
@@ -3243,11 +3195,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/RunView.svelte:button:95:532",
+              "id": "desktop/src/lib/views/RunView.svelte:button:100:532",
               "file": "desktop/src/lib/views/RunView.svelte",
-              "line": 95,
+              "line": 100,
               "column": 532,
-              "source": "desktop/src/lib/views/RunView.svelte:95:532",
+              "source": "desktop/src/lib/views/RunView.svelte:100:532",
               "kind": "app-click",
               "label": "Use default location",
               "guards": [
@@ -3291,11 +3243,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Close output review",
             "guards": [
@@ -3317,11 +3269,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Close output review",
               "guards": [
@@ -3352,11 +3304,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Back",
             "guards": [
@@ -3378,11 +3330,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Back",
               "guards": [
@@ -3415,11 +3367,11 @@
           "conditional": true,
           "note": "Only rendered when the preview finds collisions.",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Adjust output folders",
             "guards": [
@@ -3441,11 +3393,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Adjust output folders",
               "guards": [
@@ -3476,11 +3428,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Confirm destinations and start / Start full rebuild",
             "guards": [
@@ -3502,11 +3454,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Confirm destinations and start / Start full rebuild",
               "guards": [
@@ -3557,11 +3509,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Close output review",
             "guards": [
@@ -3583,11 +3535,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Close output review",
               "guards": [
@@ -3618,11 +3570,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Back",
             "guards": [
@@ -3644,11 +3596,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Back",
               "guards": [
@@ -3681,11 +3633,11 @@
           "conditional": true,
           "note": "Only rendered when the preview finds collisions.",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Adjust output folders",
             "guards": [
@@ -3707,11 +3659,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Adjust output folders",
               "guards": [
@@ -3745,11 +3697,11 @@
           "conditional": true,
           "note": "Rendered only for full mode; the checkbox tap is counted.",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:85:38",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:89:38",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 85,
+            "line": 89,
             "column": 38,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
             "kind": "form-control",
             "label": "I reviewed the destinations and understand this starts real encodes.",
             "guards": [
@@ -3764,11 +3716,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:85:38",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:89:38",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 85,
+              "line": 89,
               "column": 38,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
               "kind": "form-control",
               "label": "I reviewed the destinations and understand this starts real encodes.",
               "guards": [
@@ -3792,11 +3744,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Confirm destinations and start / Start full rebuild",
             "guards": [
@@ -3818,11 +3770,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Confirm destinations and start / Start full rebuild",
               "guards": [
@@ -3872,11 +3824,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Close output review",
             "guards": [
@@ -3898,11 +3850,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Close output review",
               "guards": [
@@ -3933,11 +3885,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Back",
             "guards": [
@@ -3959,11 +3911,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Back",
               "guards": [
@@ -3996,11 +3948,11 @@
           "conditional": true,
           "note": "Only rendered when the preview finds collisions.",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Adjust output folders",
             "guards": [
@@ -4022,11 +3974,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Adjust output folders",
               "guards": [
@@ -4057,11 +4009,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "app-click",
             "label": "Confirm destinations and start / Start full rebuild",
             "guards": [
@@ -4083,11 +4035,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+              "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
               "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-              "line": 37,
+              "line": 41,
               "column": 7,
-              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+              "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
               "kind": "app-click",
               "label": "Confirm destinations and start / Start full rebuild",
               "guards": [
@@ -4134,15 +4086,15 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+            "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
             "file": "desktop/src/lib/RunProgress.svelte",
-            "line": 46,
+            "line": 47,
             "column": 15,
-            "source": "desktop/src/lib/RunProgress.svelte:46:15",
+            "source": "desktop/src/lib/RunProgress.svelte:47:15",
             "kind": "app-click",
             "label": "Open progress details",
             "guards": [
-              "run.id || run.starting"
+              "running"
             ],
             "targets": [
               {
@@ -4161,15 +4113,15 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+              "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
               "file": "desktop/src/lib/RunProgress.svelte",
-              "line": 46,
+              "line": 47,
               "column": 15,
-              "source": "desktop/src/lib/RunProgress.svelte:46:15",
+              "source": "desktop/src/lib/RunProgress.svelte:47:15",
               "kind": "app-click",
               "label": "Open progress details",
               "guards": [
-                "run.id || run.starting"
+                "running"
               ],
               "targets": [
                 {
@@ -4197,15 +4149,15 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+            "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
             "file": "desktop/src/lib/RunProgress.svelte",
-            "line": 46,
+            "line": 47,
             "column": 15,
-            "source": "desktop/src/lib/RunProgress.svelte:46:15",
+            "source": "desktop/src/lib/RunProgress.svelte:47:15",
             "kind": "app-click",
             "label": "Stop after this file",
             "guards": [
-              "run.id || run.starting"
+              "running"
             ],
             "targets": [
               {
@@ -4224,15 +4176,15 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+              "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
               "file": "desktop/src/lib/RunProgress.svelte",
-              "line": 46,
+              "line": 47,
               "column": 15,
-              "source": "desktop/src/lib/RunProgress.svelte:46:15",
+              "source": "desktop/src/lib/RunProgress.svelte:47:15",
               "kind": "app-click",
               "label": "Stop after this file",
               "guards": [
-                "run.id || run.starting"
+                "running"
               ],
               "targets": [
                 {
@@ -4260,15 +4212,15 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+            "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
             "file": "desktop/src/lib/RunProgress.svelte",
-            "line": 46,
+            "line": 47,
             "column": 15,
-            "source": "desktop/src/lib/RunProgress.svelte:46:15",
+            "source": "desktop/src/lib/RunProgress.svelte:47:15",
             "kind": "app-click",
             "label": "Stop now",
             "guards": [
-              "run.id || run.starting"
+              "running"
             ],
             "targets": [
               {
@@ -4287,15 +4239,15 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+              "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
               "file": "desktop/src/lib/RunProgress.svelte",
-              "line": 46,
+              "line": 47,
               "column": 15,
-              "source": "desktop/src/lib/RunProgress.svelte:46:15",
+              "source": "desktop/src/lib/RunProgress.svelte:47:15",
               "kind": "app-click",
               "label": "Stop now",
               "guards": [
-                "run.id || run.starting"
+                "running"
               ],
               "targets": [
                 {
@@ -4553,11 +4505,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -4579,11 +4531,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -4616,11 +4568,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -4642,11 +4594,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -4677,11 +4629,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -4703,11 +4655,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -4740,11 +4692,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -4758,11 +4710,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -4785,26 +4737,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -4812,26 +4761,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -4848,26 +4794,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -4875,26 +4818,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -4911,11 +4851,11 @@
           "label": "Add folder",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 34,
+            "line": 37,
             "column": 40,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
             "kind": "app-click",
             "label": "Add folder",
             "guards": [],
@@ -4936,11 +4876,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 34,
+              "line": 37,
               "column": 40,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
               "kind": "app-click",
               "label": "Add folder",
               "guards": [],
@@ -4970,11 +4910,11 @@
           "label": "Add files",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:181",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:181",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 34,
+            "line": 37,
             "column": 181,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:34:181",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:37:181",
             "kind": "app-click",
             "label": "Add files",
             "guards": [],
@@ -4995,11 +4935,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:181",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:181",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 34,
+              "line": 37,
               "column": 181,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:34:181",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:37:181",
               "kind": "app-click",
               "label": "Add files",
               "guards": [],
@@ -5029,11 +4969,11 @@
           "label": "Upscale",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:49:100",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:52:100",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 49,
+            "line": 52,
             "column": 100,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:49:100",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:52:100",
             "kind": "app-click",
             "label": "Upscale",
             "guards": [],
@@ -5054,11 +4994,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:49:100",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:52:100",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 49,
+              "line": 52,
               "column": 100,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:49:100",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:52:100",
               "kind": "app-click",
               "label": "Upscale",
               "guards": [],
@@ -5088,11 +5028,11 @@
           "label": "Optimize",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:49:410",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:52:410",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 49,
+            "line": 52,
             "column": 410,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:49:410",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:52:410",
             "kind": "app-click",
             "label": "Optimize",
             "guards": [],
@@ -5113,11 +5053,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:49:410",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:52:410",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 49,
+              "line": 52,
               "column": 410,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:49:410",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:52:410",
               "kind": "app-click",
               "label": "Optimize",
               "guards": [],
@@ -5147,11 +5087,11 @@
           "label": "Choose folder",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 34,
+            "line": 37,
             "column": 40,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
             "kind": "app-click",
             "label": "Choose folder",
             "guards": [],
@@ -5172,11 +5112,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 34,
+              "line": 37,
               "column": 40,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
               "kind": "app-click",
               "label": "Choose folder",
               "guards": [],
@@ -5206,15 +5146,15 @@
           "label": "Create upload copies",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:322",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:323",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 86,
-            "column": 322,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+            "line": 90,
+            "column": 323,
+            "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
             "kind": "app-click",
             "label": "Create upload copies",
             "guards": [
-              "else(run.id)"
+              "else(running)"
             ],
             "targets": [
               {
@@ -5233,15 +5173,15 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:322",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:323",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 86,
-              "column": 322,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+              "line": 90,
+              "column": 323,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
               "kind": "app-click",
               "label": "Create upload copies",
               "guards": [
-                "else(run.id)"
+                "else(running)"
               ],
               "targets": [
                 {
@@ -5270,11 +5210,11 @@
           "all": true,
           "label": "Conditional source, selection, pagination and run controls",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 34,
+            "line": 37,
             "column": 40,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
             "kind": "button",
             "label": "Conditional source, selection, pagination and run controls",
             "guards": [],
@@ -5295,11 +5235,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:314",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:314",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 34,
+              "line": 37,
               "column": 314,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:34:314",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:37:314",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [],
@@ -5319,11 +5259,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:38:260",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:41:260",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 38,
+              "line": 41,
               "column": 260,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:38:260",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:41:260",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [],
@@ -5343,11 +5283,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:61:230",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:64:230",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 61,
+              "line": 64,
               "column": 230,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:61:230",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:64:230",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [],
@@ -5367,11 +5307,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:61:351",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:64:351",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 61,
+              "line": 64,
               "column": 351,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:61:351",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:64:351",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [],
@@ -5391,11 +5331,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:68:412",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:71:412",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 68,
+              "line": 71,
               "column": 412,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:68:412",
+              "source": "desktop/src/lib/YouTubePreparation.svelte:71:412",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
@@ -5417,11 +5357,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:81:434",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:84:433",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 81,
-              "column": 434,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:81:434",
+              "line": 84,
+              "column": 433,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:84:433",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
@@ -5444,28 +5384,38 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:81:738",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:84:737",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 81,
-              "column": 738,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:81:738",
+              "line": 84,
+              "column": 737,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:84:737",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
                 "scanResult"
               ],
-              "targets": [],
-              "trace": [],
+              "targets": [
+                {
+                  "kind": "callback",
+                  "value": "useWholeQueue",
+                  "confidence": "boundary"
+                }
+              ],
+              "trace": [
+                "useWholeQueue",
+                "useWholeQueue",
+                "chooseSelection(workspace.queue, [])"
+              ],
               "instances": 1,
               "conditional": false,
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:81:886",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:84:868",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 81,
-              "column": 886,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:81:886",
+              "line": 84,
+              "column": 868,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:84:868",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
@@ -5487,11 +5437,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:83:333",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:281",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 83,
-              "column": 333,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:83:333",
+              "line": 86,
+              "column": 281,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:86:281",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
@@ -5514,15 +5464,15 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:50",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:51",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 86,
-              "column": 50,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:86:50",
+              "line": 90,
+              "column": 51,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:90:51",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
-                "run.id"
+                "running"
               ],
               "targets": [
                 {
@@ -5540,15 +5490,15 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:178",
+              "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:179",
               "file": "desktop/src/lib/YouTubePreparation.svelte",
-              "line": 86,
-              "column": 178,
-              "source": "desktop/src/lib/YouTubePreparation.svelte:86:178",
+              "line": 90,
+              "column": 179,
+              "source": "desktop/src/lib/YouTubePreparation.svelte:90:179",
               "kind": "button",
               "label": "Conditional source, selection, pagination and run controls",
               "guards": [
-                "run.id",
+                "running",
                 "stopNow"
               ],
               "targets": [
@@ -5590,11 +5540,11 @@
           "label": "Review MKV output plan",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "app-click",
             "label": "Review MKV output plan",
             "guards": [
@@ -5622,11 +5572,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
               "file": "desktop/src/lib/MetadataWorkbench.svelte",
-              "line": 231,
+              "line": 232,
               "column": 170,
-              "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+              "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
               "kind": "app-click",
               "label": "Review MKV output plan",
               "guards": [
@@ -5662,11 +5612,11 @@
           "label": "Preview before/after",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "app-click",
             "label": "Preview before/after",
             "guards": [
@@ -5694,11 +5644,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
               "file": "desktop/src/lib/MetadataWorkbench.svelte",
-              "line": 231,
+              "line": 232,
               "column": 170,
-              "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+              "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
               "kind": "app-click",
               "label": "Preview before/after",
               "guards": [
@@ -5734,11 +5684,11 @@
           "label": "Apply reviewed rename",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "app-click",
             "label": "Apply reviewed rename",
             "guards": [
@@ -5766,11 +5716,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
               "file": "desktop/src/lib/MetadataWorkbench.svelte",
-              "line": 231,
+              "line": 232,
               "column": 170,
-              "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+              "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
               "kind": "app-click",
               "label": "Apply reviewed rename",
               "guards": [
@@ -5806,11 +5756,11 @@
           "label": "Confirm rename",
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "app-click",
             "label": "Confirm rename",
             "guards": [
@@ -5838,11 +5788,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+              "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
               "file": "desktop/src/lib/MetadataWorkbench.svelte",
-              "line": 231,
+              "line": 232,
               "column": 170,
-              "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+              "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
               "kind": "app-click",
               "label": "Confirm rename",
               "guards": [
@@ -5900,11 +5850,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -5926,11 +5876,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -5963,11 +5913,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -5989,11 +5939,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -6024,11 +5974,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -6050,11 +6000,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -6087,11 +6037,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -6105,11 +6055,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -6132,26 +6082,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -6159,26 +6106,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -6195,26 +6139,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -6222,26 +6163,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -6257,11 +6195,11 @@
           "all": true,
           "label": "Copy command/configuration actions",
           "control": {
-            "id": "desktop/src/lib/HelpCenter.svelte:button:167:52",
+            "id": "desktop/src/lib/HelpCenter.svelte:button:158:52",
             "file": "desktop/src/lib/HelpCenter.svelte",
-            "line": 167,
+            "line": 158,
             "column": 52,
-            "source": "desktop/src/lib/HelpCenter.svelte:167:52",
+            "source": "desktop/src/lib/HelpCenter.svelte:158:52",
             "kind": "button",
             "label": "Copy command/configuration actions",
             "guards": [],
@@ -6275,11 +6213,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:167:52",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:158:52",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 167,
+              "line": 158,
               "column": 52,
-              "source": "desktop/src/lib/HelpCenter.svelte:167:52",
+              "source": "desktop/src/lib/HelpCenter.svelte:158:52",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6292,11 +6230,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:170:114",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:161:114",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 170,
+              "line": 161,
               "column": 114,
-              "source": "desktop/src/lib/HelpCenter.svelte:170:114",
+              "source": "desktop/src/lib/HelpCenter.svelte:161:114",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6309,11 +6247,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:171:76",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:162:76",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 171,
+              "line": 162,
               "column": 76,
-              "source": "desktop/src/lib/HelpCenter.svelte:171:76",
+              "source": "desktop/src/lib/HelpCenter.svelte:162:76",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6326,11 +6264,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:193:92",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:183:92",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 193,
+              "line": 183,
               "column": 92,
-              "source": "desktop/src/lib/HelpCenter.svelte:193:92",
+              "source": "desktop/src/lib/HelpCenter.svelte:183:92",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6343,11 +6281,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:208:36",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:197:36",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 208,
+              "line": 197,
               "column": 36,
-              "source": "desktop/src/lib/HelpCenter.svelte:208:36",
+              "source": "desktop/src/lib/HelpCenter.svelte:197:36",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6360,11 +6298,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:223:84",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:211:84",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 223,
+              "line": 211,
               "column": 84,
-              "source": "desktop/src/lib/HelpCenter.svelte:223:84",
+              "source": "desktop/src/lib/HelpCenter.svelte:211:84",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6377,11 +6315,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:button:225:40",
+              "id": "desktop/src/lib/HelpCenter.svelte:button:213:40",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 225,
+              "line": 213,
               "column": 40,
-              "source": "desktop/src/lib/HelpCenter.svelte:225:40",
+              "source": "desktop/src/lib/HelpCenter.svelte:213:40",
               "kind": "button",
               "label": "Copy command/configuration actions",
               "guards": [],
@@ -6404,11 +6342,11 @@
           "label": "External installation and protocol links",
           "kind": "external-link",
           "control": {
-            "id": "desktop/src/lib/HelpCenter.svelte:link:174:9",
+            "id": "desktop/src/lib/HelpCenter.svelte:link:165:9",
             "file": "desktop/src/lib/HelpCenter.svelte",
-            "line": 174,
+            "line": 165,
             "column": 9,
-            "source": "desktop/src/lib/HelpCenter.svelte:174:9",
+            "source": "desktop/src/lib/HelpCenter.svelte:165:9",
             "kind": "external-link",
             "label": "External installation and protocol links",
             "guards": [],
@@ -6426,11 +6364,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:174:9",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:165:9",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 174,
+              "line": 165,
               "column": 9,
-              "source": "desktop/src/lib/HelpCenter.svelte:174:9",
+              "source": "desktop/src/lib/HelpCenter.svelte:165:9",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6447,11 +6385,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:175:9",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:166:9",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 175,
+              "line": 166,
               "column": 9,
-              "source": "desktop/src/lib/HelpCenter.svelte:175:9",
+              "source": "desktop/src/lib/HelpCenter.svelte:166:9",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6468,11 +6406,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:176:9",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:167:9",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 176,
+              "line": 167,
               "column": 9,
-              "source": "desktop/src/lib/HelpCenter.svelte:176:9",
+              "source": "desktop/src/lib/HelpCenter.svelte:167:9",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6489,11 +6427,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:177:9",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:168:9",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 177,
+              "line": 168,
               "column": 9,
-              "source": "desktop/src/lib/HelpCenter.svelte:177:9",
+              "source": "desktop/src/lib/HelpCenter.svelte:168:9",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6510,11 +6448,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:178:9",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:169:9",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 178,
+              "line": 169,
               "column": 9,
-              "source": "desktop/src/lib/HelpCenter.svelte:178:9",
+              "source": "desktop/src/lib/HelpCenter.svelte:169:9",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6531,11 +6469,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/HelpCenter.svelte:link:210:7",
+              "id": "desktop/src/lib/HelpCenter.svelte:link:199:7",
               "file": "desktop/src/lib/HelpCenter.svelte",
-              "line": 210,
+              "line": 199,
               "column": 7,
-              "source": "desktop/src/lib/HelpCenter.svelte:210:7",
+              "source": "desktop/src/lib/HelpCenter.svelte:199:7",
               "kind": "external-link",
               "label": "External installation and protocol links",
               "guards": [],
@@ -6580,11 +6518,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -6606,11 +6544,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -6643,11 +6581,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -6669,11 +6607,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -6704,11 +6642,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -6730,11 +6668,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -6767,11 +6705,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -6785,11 +6723,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -6812,26 +6750,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -6839,26 +6774,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -6875,26 +6807,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -6902,26 +6831,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -7703,11 +7629,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders three runtime buttons from primaryNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Library / Run / YouTube navigation",
             "guards": [
@@ -7729,11 +7655,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Library / Run / YouTube navigation",
               "guards": [
@@ -7766,11 +7692,11 @@
           "kind": "app-click",
           "note": "One Svelte template control renders two runtime buttons from utilityNavigation.",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Settings / Reports navigation",
             "guards": [
@@ -7792,11 +7718,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Settings / Reports navigation",
               "guards": [
@@ -7827,11 +7753,11 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "app-click",
             "label": "Choose media folder",
             "guards": [
@@ -7853,11 +7779,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+              "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
               "file": "desktop/src/lib/views/ShellSidebar.svelte",
-              "line": 43,
+              "line": 37,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+              "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
               "kind": "app-click",
               "label": "Choose media folder",
               "guards": [
@@ -7890,11 +7816,11 @@
           "clicks": 0,
           "note": "A select action is available but is not a click in the task budgets.",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 41,
+            "line": 45,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+            "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
             "kind": "form-control",
             "label": "Appearance",
             "guards": [],
@@ -7908,11 +7834,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:41:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:form-control:45:7",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 41,
+              "line": 45,
               "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:41:7",
+              "source": "desktop/src/lib/views/ShellHeader.svelte:45:7",
               "kind": "form-control",
               "label": "Appearance",
               "guards": [],
@@ -7935,26 +7861,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Refresh environment",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -7962,26 +7885,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Refresh environment",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -7998,26 +7918,23 @@
           },
           "kind": "app-click",
           "control": {
-            "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+            "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
             "file": "desktop/src/lib/views/ShellHeader.svelte",
-            "line": 50,
-            "column": 7,
-            "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+            "line": 40,
+            "column": 3,
+            "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
             "kind": "app-click",
             "label": "Help and commands",
-            "guards": [
-              "else(environment?.ready)",
-              "else(environmentLoading || booting)"
-            ],
+            "guards": [],
             "targets": [
               {
                 "kind": "callback",
-                "value": "openToolchainSettings",
+                "value": "browseFolder",
                 "confidence": "boundary"
               }
             ],
             "trace": [
-              "openToolchainSettings"
+              "browseFolder"
             ],
             "instances": 1,
             "conditional": false,
@@ -8025,26 +7942,23 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/views/ShellHeader.svelte:button:50:7",
+              "id": "desktop/src/lib/views/ShellHeader.svelte:button:40:3",
               "file": "desktop/src/lib/views/ShellHeader.svelte",
-              "line": 50,
-              "column": 7,
-              "source": "desktop/src/lib/views/ShellHeader.svelte:50:7",
+              "line": 40,
+              "column": 3,
+              "source": "desktop/src/lib/views/ShellHeader.svelte:40:3",
               "kind": "app-click",
               "label": "Help and commands",
-              "guards": [
-                "else(environment?.ready)",
-                "else(environmentLoading || booting)"
-              ],
+              "guards": [],
               "targets": [
                 {
                   "kind": "callback",
-                  "value": "openToolchainSettings",
+                  "value": "browseFolder",
                   "confidence": "boundary"
                 }
               ],
               "trace": [
-                "openToolchainSettings"
+                "browseFolder"
               ],
               "instances": 1,
               "conditional": false,
@@ -8062,11 +7976,11 @@
           "all": true,
           "label": "Report controls (source-conditional)",
           "control": {
-            "id": "desktop/src/lib/ReportBrowser.svelte:button:33:13",
+            "id": "desktop/src/lib/ReportBrowser.svelte:button:35:13",
             "file": "desktop/src/lib/ReportBrowser.svelte",
-            "line": 33,
+            "line": 35,
             "column": 13,
-            "source": "desktop/src/lib/ReportBrowser.svelte:33:13",
+            "source": "desktop/src/lib/ReportBrowser.svelte:35:13",
             "kind": "button",
             "label": "Report controls (source-conditional)",
             "guards": [],
@@ -8087,11 +8001,11 @@
           },
           "controls": [
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:33:13",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:35:13",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 33,
+              "line": 35,
               "column": 13,
-              "source": "desktop/src/lib/ReportBrowser.svelte:33:13",
+              "source": "desktop/src/lib/ReportBrowser.svelte:35:13",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [],
@@ -8111,11 +8025,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:35:15",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:37:15",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 35,
+              "line": 37,
               "column": 15,
-              "source": "desktop/src/lib/ReportBrowser.svelte:35:15",
+              "source": "desktop/src/lib/ReportBrowser.svelte:37:15",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8137,11 +8051,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:36:15",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:38:15",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 36,
+              "line": 38,
               "column": 15,
-              "source": "desktop/src/lib/ReportBrowser.svelte:36:15",
+              "source": "desktop/src/lib/ReportBrowser.svelte:38:15",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8154,11 +8068,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:38:15",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:40:15",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 38,
+              "line": 40,
               "column": 15,
-              "source": "desktop/src/lib/ReportBrowser.svelte:38:15",
+              "source": "desktop/src/lib/ReportBrowser.svelte:40:15",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8171,11 +8085,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:62:17",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:73:17",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 62,
+              "line": 73,
               "column": 17,
-              "source": "desktop/src/lib/ReportBrowser.svelte:62:17",
+              "source": "desktop/src/lib/ReportBrowser.svelte:73:17",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8198,11 +8112,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:67:234",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:78:197",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 67,
-              "column": 234,
-              "source": "desktop/src/lib/ReportBrowser.svelte:67:234",
+              "line": 78,
+              "column": 197,
+              "source": "desktop/src/lib/ReportBrowser.svelte:78:197",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8225,11 +8139,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:94:156",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:105:115",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 94,
-              "column": 156,
-              "source": "desktop/src/lib/ReportBrowser.svelte:94:156",
+              "line": 105,
+              "column": 115,
+              "source": "desktop/src/lib/ReportBrowser.svelte:105:115",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8252,11 +8166,11 @@
               "note": null
             },
             {
-              "id": "desktop/src/lib/ReportBrowser.svelte:button:99:310",
+              "id": "desktop/src/lib/ReportBrowser.svelte:button:110:265",
               "file": "desktop/src/lib/ReportBrowser.svelte",
-              "line": 99,
-              "column": 310,
-              "source": "desktop/src/lib/ReportBrowser.svelte:99:310",
+              "line": 110,
+              "column": 265,
+              "source": "desktop/src/lib/ReportBrowser.svelte:110:265",
               "kind": "button",
               "label": "Report controls (source-conditional)",
               "guards": [
@@ -8333,13 +8247,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+          "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 462,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+            "line": 201,
+            "column": 422,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
             "kind": "button",
             "label": "Add folder",
             "guards": [
@@ -8532,13 +8446,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+          "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 462,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+            "line": 201,
+            "column": 422,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
             "kind": "button",
             "label": "Add folder",
             "guards": [
@@ -8667,13 +8581,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "button",
             "label": "Confirm destinations and start",
             "guards": [
@@ -8774,13 +8688,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+          "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:462",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:422",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 462,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:462",
+            "line": 201,
+            "column": 422,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:422",
             "kind": "button",
             "label": "Add folder",
             "guards": [
@@ -8909,13 +8823,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:85:38",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:89:38",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 85,
+            "line": 89,
             "column": 38,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
             "kind": "form-control",
             "label": "Acknowledge real encodes",
             "guards": [
@@ -8944,13 +8858,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "button",
             "label": "Start full rebuild",
             "guards": [
@@ -9050,13 +8964,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+          "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
           "control": {
-            "id": "desktop/src/lib/views/LibraryView.svelte:button:178:578",
+            "id": "desktop/src/lib/views/LibraryView.svelte:button:201:538",
             "file": "desktop/src/lib/views/LibraryView.svelte",
-            "line": 178,
-            "column": 578,
-            "source": "desktop/src/lib/views/LibraryView.svelte:178:578",
+            "line": 201,
+            "column": 538,
+            "source": "desktop/src/lib/views/LibraryView.svelte:201:538",
             "kind": "button",
             "label": "Add files",
             "guards": [
@@ -9185,13 +9099,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "button",
             "label": "Confirm destinations and start",
             "guards": [
@@ -9271,17 +9185,17 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+          "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:322",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:323",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 86,
-            "column": 322,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+            "line": 90,
+            "column": 323,
+            "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
             "kind": "button",
             "label": "Create upload copies",
             "guards": [
-              "else(run.id)"
+              "else(running)"
             ],
             "targets": [
               {
@@ -9355,13 +9269,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+          "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
           "control": {
-            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:43:7",
+            "id": "desktop/src/lib/views/ShellSidebar.svelte:button:37:7",
             "file": "desktop/src/lib/views/ShellSidebar.svelte",
-            "line": 43,
+            "line": 37,
             "column": 7,
-            "source": "desktop/src/lib/views/ShellSidebar.svelte:43:7",
+            "source": "desktop/src/lib/views/ShellSidebar.svelte:37:7",
             "kind": "button",
             "label": "YouTube navigation item",
             "guards": [
@@ -9397,13 +9311,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+          "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:34:40",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:37:40",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 34,
+            "line": 37,
             "column": 40,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:34:40",
+            "source": "desktop/src/lib/YouTubePreparation.svelte:37:40",
             "kind": "button",
             "label": "Add folder",
             "guards": [],
@@ -9494,17 +9408,17 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+          "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
           "control": {
-            "id": "desktop/src/lib/YouTubePreparation.svelte:button:86:322",
+            "id": "desktop/src/lib/YouTubePreparation.svelte:button:90:323",
             "file": "desktop/src/lib/YouTubePreparation.svelte",
-            "line": 86,
-            "column": 322,
-            "source": "desktop/src/lib/YouTubePreparation.svelte:86:322",
+            "line": 90,
+            "column": 323,
+            "source": "desktop/src/lib/YouTubePreparation.svelte:90:323",
             "kind": "button",
             "label": "Create upload copies",
             "guards": [
-              "else(run.id)"
+              "else(running)"
             ],
             "targets": [
               {
@@ -9581,13 +9495,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+          "source": "desktop/src/lib/RunModePicker.svelte:60:7",
           "control": {
-            "id": "desktop/src/lib/RunModePicker.svelte:button:61:7",
+            "id": "desktop/src/lib/RunModePicker.svelte:button:60:7",
             "file": "desktop/src/lib/RunModePicker.svelte",
-            "line": 61,
+            "line": 60,
             "column": 7,
-            "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+            "source": "desktop/src/lib/RunModePicker.svelte:60:7",
             "kind": "button",
             "label": "Metadata mode tab",
             "guards": [
@@ -9630,13 +9544,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/RunView.svelte:82:230",
+          "source": "desktop/src/lib/views/RunView.svelte:87:230",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:button:82:230",
+            "id": "desktop/src/lib/views/RunView.svelte:button:87:230",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 82,
+            "line": 87,
             "column": 230,
-            "source": "desktop/src/lib/views/RunView.svelte:82:230",
+            "source": "desktop/src/lib/views/RunView.svelte:87:230",
             "kind": "button",
             "label": "Review and create metadata MKVs",
             "guards": [
@@ -9672,13 +9586,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "button",
             "label": "Confirm destinations and start",
             "guards": [
@@ -9754,13 +9668,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+          "source": "desktop/src/lib/RunModePicker.svelte:60:7",
           "control": {
-            "id": "desktop/src/lib/RunModePicker.svelte:button:61:7",
+            "id": "desktop/src/lib/RunModePicker.svelte:button:60:7",
             "file": "desktop/src/lib/RunModePicker.svelte",
-            "line": 61,
+            "line": 60,
             "column": 7,
-            "source": "desktop/src/lib/RunModePicker.svelte:61:7",
+            "source": "desktop/src/lib/RunModePicker.svelte:60:7",
             "kind": "button",
             "label": "Rebuild mode tab",
             "guards": [
@@ -9803,13 +9717,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/RunView.svelte:82:230",
+          "source": "desktop/src/lib/views/RunView.svelte:87:230",
           "control": {
-            "id": "desktop/src/lib/views/RunView.svelte:button:82:230",
+            "id": "desktop/src/lib/views/RunView.svelte:button:87:230",
             "file": "desktop/src/lib/views/RunView.svelte",
-            "line": 82,
+            "line": 87,
             "column": 230,
-            "source": "desktop/src/lib/views/RunView.svelte:82:230",
+            "source": "desktop/src/lib/views/RunView.svelte:87:230",
             "kind": "button",
             "label": "Review and start full rebuild",
             "guards": [
@@ -9845,13 +9759,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:85:38",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:form-control:89:38",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 85,
+            "line": 89,
             "column": 38,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:85:38",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:89:38",
             "kind": "form-control",
             "label": "Acknowledge real encodes",
             "guards": [
@@ -9880,13 +9794,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+          "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
           "control": {
-            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:37:7",
+            "id": "desktop/src/lib/views/OutputPreviewDialog.svelte:button:41:7",
             "file": "desktop/src/lib/views/OutputPreviewDialog.svelte",
-            "line": 37,
+            "line": 41,
             "column": 7,
-            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:37:7",
+            "source": "desktop/src/lib/views/OutputPreviewDialog.svelte:41:7",
             "kind": "button",
             "label": "Start full rebuild",
             "guards": [
@@ -10016,13 +9930,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+          "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "button",
             "label": "Preview before/after",
             "guards": [
@@ -10064,13 +9978,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+          "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "button",
             "label": "Apply reviewed rename",
             "guards": [
@@ -10112,13 +10026,13 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+          "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
           "control": {
-            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:231:170",
+            "id": "desktop/src/lib/MetadataWorkbench.svelte:button:232:170",
             "file": "desktop/src/lib/MetadataWorkbench.svelte",
-            "line": 231,
+            "line": 232,
             "column": 170,
-            "source": "desktop/src/lib/MetadataWorkbench.svelte:231:170",
+            "source": "desktop/src/lib/MetadataWorkbench.svelte:232:170",
             "kind": "button",
             "label": "Confirm rename",
             "guards": [
@@ -10178,17 +10092,17 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/RunProgress.svelte:46:15",
+          "source": "desktop/src/lib/RunProgress.svelte:47:15",
           "control": {
-            "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+            "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
             "file": "desktop/src/lib/RunProgress.svelte",
-            "line": 46,
+            "line": 47,
             "column": 15,
-            "source": "desktop/src/lib/RunProgress.svelte:46:15",
+            "source": "desktop/src/lib/RunProgress.svelte:47:15",
             "kind": "button",
             "label": "Stop after this file",
             "guards": [
-              "run.id || run.starting"
+              "running"
             ],
             "targets": [
               {
@@ -10239,17 +10153,17 @@
             "variables": {}
           },
           "clickFormula": "1",
-          "source": "desktop/src/lib/RunProgress.svelte:46:15",
+          "source": "desktop/src/lib/RunProgress.svelte:47:15",
           "control": {
-            "id": "desktop/src/lib/RunProgress.svelte:button:46:15",
+            "id": "desktop/src/lib/RunProgress.svelte:button:47:15",
             "file": "desktop/src/lib/RunProgress.svelte",
-            "line": 46,
+            "line": 47,
             "column": 15,
-            "source": "desktop/src/lib/RunProgress.svelte:46:15",
+            "source": "desktop/src/lib/RunProgress.svelte:47:15",
             "kind": "button",
             "label": "Stop now",
             "guards": [
-              "run.id || run.starting"
+              "running"
             ],
             "targets": [
               {

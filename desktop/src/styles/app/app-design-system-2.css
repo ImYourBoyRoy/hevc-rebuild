@@ -249,9 +249,7 @@
 .app-shell .report-count strong { color: var(--theme-text); font-size: 15px; }
 .app-shell .diagnostic-heading h3 { font-size: 14px; }
 .app-shell .diagnostic-card pre { font-size: 12px; line-height: 1.6; }
-.app-shell .page-footer { color: var(--theme-muted); font-size: 12px; }
-.app-shell .page-footer svg { color: var(--theme-accent-strong); }
-.app-shell .page-footer i { color: var(--theme-muted); }
+
 .app-shell .confirm-modal { color: var(--theme-text); background: var(--theme-surface); }
 .app-shell .confirm-modal h2 { color: var(--theme-text); font-size: 25px; }
 .app-shell .confirm-modal > p { color: var(--theme-muted); font-size: 14px; line-height: 1.6; }
@@ -332,7 +330,6 @@
 .app-shell :is(button, select, input) { font-family: inherit; }
 .app-shell :is(button, input, select):focus-visible { outline-color: var(--theme-accent); }
 .app-shell input[type="checkbox"], .app-shell input[type="range"] { accent-color: var(--theme-accent); }
-.app-shell .page-footer { border-color: var(--theme-line); }
 
 @media (max-width: 1250px) {
   .app-shell .sidebar { width: 224px; flex-basis: 224px; }
@@ -350,11 +347,10 @@
 @media (max-width: 1080px) {
   .app-shell .sidebar { width: 72px; flex-basis: 72px; padding-inline: 10px; }
   .app-shell .brand-lockup { justify-content: center; padding: 2px 0 38px; }
-  .app-shell .brand-lockup > div:last-child, .app-shell .workspace-label, .app-shell .nav-item span, .app-shell .nav-arrow, .app-shell .nav-count, .app-shell .sidebar-library-copy, .app-shell .sidebar-library .icon-button, .app-shell .sidebar-bottom > span:not(.connection-dot) { display: none; }
+  .app-shell .brand-lockup > div:last-child, .app-shell .nav-item span, .app-shell .nav-count { display: none; }
   .app-shell .nav-item { justify-content: center; padding: 0; }
   .app-shell .nav-item.active { box-shadow: inset 0 -3px var(--theme-accent); }
-  .app-shell .sidebar-library { justify-content: center; padding: 9px 0; }
-  .app-shell .sidebar-bottom { justify-content: center; padding-inline: 0; }
+
   .app-shell .page-wrap, .app-shell .topbar { padding-inline: 22px; }
   .app-shell .environment-layout { grid-template-columns: 1fr; }
   .app-shell .hero-card { min-height: 0; }
@@ -368,7 +364,7 @@
 @media (max-width: 800px) {
   .app-shell .sidebar { width: 60px; flex-basis: 60px; }
   .app-shell .topbar { height: 62px; padding-inline: 14px; }
-  .app-shell .breadcrumbs > span, .app-shell .appearance-label { display: none; }
+
   .app-shell .top-actions { gap: 6px; }
   .app-shell .status-pill { min-height: 36px; padding-inline: 8px; font-size: 10px; }
   .app-shell .theme-control { min-height: 38px; padding-inline: 9px; }
@@ -418,6 +414,6 @@
   .app-shell .apt-update-panel .section-title-row > .button, .app-shell .apt-action-buttons > .button, .app-shell .apt-update-actions > .button, .app-shell .apt-update-warning > .button { width: 100%; }
   .app-shell .apt-update-warning { align-items: flex-start; flex-direction: column; }
   .app-shell .apt-update-list > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 14px minmax(0, 1fr); gap: 5px; }
-  .app-shell .page-footer { align-items: flex-start; flex-direction: column; }
+
   .app-shell .table-scroll { overscroll-behavior-x: contain; }
 }

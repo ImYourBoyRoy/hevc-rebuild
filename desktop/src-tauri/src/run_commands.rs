@@ -402,7 +402,7 @@ pub(crate) fn request_abort(state: State<'_, RunState>, run_id: String) -> Resul
 
 /// Runtime-free body of `request_abort`, shared with the headless server.
 pub(crate) fn request_abort_with(state: &RunState, run_id: String) -> Result<(), String> {
-    let (stop_file, child_pid) = {
+    let (stop_file, child_slot) = {
         let current = state
             .0
             .lock()
@@ -411,15 +411,16 @@ pub(crate) fn request_abort_with(state: &RunState, run_id: String) -> Result<(),
         if job.id != run_id {
             return Err("That run is no longer active.".into());
         }
-        let child_pid = *job
-            .child_pid
-            .lock()
-            .map_err(|_| "Could not lock the engine process id.")?;
-        (job.stop_file.clone(), child_pid)
+        (job.stop_file.clone(), Arc::clone(&job.child_pid))
     };
+    // Mark first, then look for a child: a helper that starts in between sees the marker when it
+    // registers (`remember_job_child`) and is ended there.
     if let Some(path) = stop_file.as_ref() {
-        stop_control::request(path)?;
+        stop_control::request_abort(path)?;
     }
+    let child_pid = *child_slot
+        .lock()
+        .map_err(|_| "Could not lock the engine process id.")?;
     if let Some(process_id) = child_pid {
         crate::process_output::kill_owned_group(process_id)?;
     } else if stop_file.is_none() {

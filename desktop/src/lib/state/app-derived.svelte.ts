@@ -15,11 +15,13 @@ import type { RunUiState } from "./run-ui-state.svelte.ts";
 import type { YoutubeState } from "./youtube-state.svelte.ts";
 import type { ReportsState } from "./reports-state.svelte.ts";
 import type { createWorkspaceState } from "../workspace.svelte.js";
-import type { MediaEntry, YouTubeEstimate, LibraryPosterCard, LibraryCrumb } from "../types.js";
+import type { MediaEntry, MediaQueueSource, YouTubeEstimate, LibraryPosterCard, LibraryCrumb } from "../types.js";
 import { queuePathKey } from "../queue-paths.js";
-import { runProgressStatus } from "../queue-run-state.js";
-import type { SourceRunBatch } from "../run-controller.js";
+import { buildRunBatches } from "../run-selection.js";
+import { libraryFilterCounts, libraryItems, matchesLibraryFilter, pageWindow } from "../library-organize.js";
+import { withRunProgress } from "../library-cards.js";
 import { groupLibraryEntries } from "../library-browse.js";
+import { rebuiltRows, sizeForecast, spaceTotals } from '../space-history.js';
 import { latestFailureRows } from "../latest-outcomes.js";
 import { finiteNumber } from "../telemetry-format.js";
 
@@ -93,18 +95,40 @@ export class AppDerived {
 
   queueRunStatesByPath = $derived.by(() => new Map(Object.entries(this.workspace.queue.runStates).map(([path, state]) => [queuePathKey(path), state])));
 
-  visibleEntries = $derived.by(() => ((this.scanState.scanResult?.entries ?? []).filter((entry) => {
+  searchedEntries = $derived.by(() => {
+    const entries = this.scanState.scanResult?.entries ?? [];
     const query = this.libraryUi.search.trim().toLowerCase();
-    return !query || entry.relative_path.toLowerCase().includes(query) || entry.status.toLowerCase().includes(query) || (entry.resource_forecast?.level ?? "").includes(query);
-  })));
+    if (!query) return entries;
+    return entries.filter((entry) => entry.relative_path.toLowerCase().includes(query) || entry.status.toLowerCase().includes(query) || (entry.resource_forecast?.level ?? "").includes(query));
+  });
 
-  mediaPageCount = $derived.by(() => (Math.max(1, Math.ceil(this.visibleEntries.length / this.libraryUi.mediaPageSize))));
+  /** The filter belongs to the Library's toolbar; other pages show every searched file. */
+  libraryFilterActive = $derived.by(() => (this.appState.page === "library" || this.appState.page === "home" ? this.libraryUi.filter : "all"));
+
+  libraryFilterCounts = $derived.by(() => libraryFilterCounts(this.searchedEntries, (path) => this.queueRunStatesByPath.get(queuePathKey(path))));
+
+  visibleEntries = $derived.by(() => {
+    const filter = this.libraryFilterActive;
+    if (filter === "all") return this.searchedEntries;
+    return this.searchedEntries.filter((entry) => matchesLibraryFilter(entry, this.queueRunStatesByPath.get(queuePathKey(entry.path)), filter));
+  });
+
+  libraryItems = $derived.by(() => libraryItems(this.visibleEntries, this.librarySeriesGroups, this.libraryUi.sort, (path) => this.queueRunStatesByPath.get(queuePathKey(path))));
+
+  /** The Library pages by card, the YouTube table by file. */
+  pagedTotal = $derived.by(() => (this.appState.page === "youtube" ? this.visibleEntries.length : this.libraryItems.length));
+
+  pageWindow = $derived.by(() => pageWindow(this.pagedTotal, this.libraryUi.mediaPage, this.libraryUi.mediaPageSize));
+
+  libraryPageItems = $derived.by(() => this.libraryItems.slice(Math.max(0, this.pageWindow.first - 1), this.pageWindow.last));
+
+  mediaPageCount = $derived.by(() => this.pageWindow.pages);
 
   currentPageEntries = $derived.by(() => (this.visibleEntries.slice((this.libraryUi.mediaPage - 1) * this.libraryUi.mediaPageSize, this.libraryUi.mediaPage * this.libraryUi.mediaPageSize)));
 
-  mediaPageFirst = $derived.by(() => (this.visibleEntries.length ? (this.libraryUi.mediaPage - 1) * this.libraryUi.mediaPageSize + 1 : 0));
+  mediaPageFirst = $derived.by(() => this.pageWindow.first);
 
-  mediaPageLast = $derived.by(() => (Math.min(this.libraryUi.mediaPage * this.libraryUi.mediaPageSize, this.visibleEntries.length)));
+  mediaPageLast = $derived.by(() => this.pageWindow.last);
 
   queuedEntries = $derived.by(() => {
     const unique = new Map<string, MediaEntry>();
@@ -116,88 +140,52 @@ export class AppDerived {
     return [...unique.values()];
   });
 
-  queuedEntryCount = $derived.by(() => (this.queuedEntries.length));
+  queuedEntryByPath = $derived.by(() => new Map(this.queuedEntries.map((entry) => [queuePathKey(entry.path), entry])));
 
-  queueStatusCounts = $derived.by(() => {
-    const labels: Record<string, string> = {
-      queued: "Queued", scanning: "Scanning", renaming: "Renaming", remuxing: "Copying streams",
-      rebuilding: "Rebuilding", validating: "Validating", renamed: "Renamed", completed: "Complete",
-      failed: "Failed", skipped: "Skipped", interrupted: "Interrupted", needs_review: "Needs review",
-      running: "In progress", ready: "Ready",
-    };
-    const counts = new Map<string, number>();
-    for (const entry of this.queuedEntries) {
-      const saved = this.queueRunStatesByPath.get(queuePathKey(entry.path));
-      const activeProgress = this.workspace.run.progress?.filePath && queuePathKey(this.workspace.run.progress.filePath) === queuePathKey(entry.path) ? this.workspace.run.progress : null;
-      const source = this.workspace.queue.sources.find((candidate) => candidate.scanResult?.entries.some((item) => queuePathKey(item.path) === queuePathKey(entry.path)));
-      const suggestion = this.reviewState.queueMatchSuggestions[entry.path];
-      const key = activeProgress
-        ? runProgressStatus(activeProgress.phase, saved?.mode ?? this.workspace.run.mode)
-        : saved?.status
-          ?? (source?.status === "scanning" || suggestion?.status === "searching" ? "scanning"
-            : entry.queue_stale || entry.error || entry.status !== "Ready" || suggestion?.status === "error" ? "needs_review" : "ready");
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+  /** The first queued source that holds each file, so per-file lookups do not search every source. */
+  queueSourceByPath = $derived.by(() => {
+    const byPath = new Map<string, MediaQueueSource>();
+    for (const source of this.workspace.queue.sources) {
+      for (const entry of source.scanResult?.entries ?? []) {
+        const key = queuePathKey(entry.path);
+        if (!byPath.has(key)) byPath.set(key, source);
+      }
     }
-    const order = ["needs_review", "scanning", "queued", "renaming", "remuxing", "rebuilding", "validating", "running", "ready", "renamed", "completed", "skipped", "failed", "interrupted"];
-    return [...counts.entries()]
-      .sort(([left], [right]) => {
-        const leftOrder = order.indexOf(left);
-        const rightOrder = order.indexOf(right);
-        return (leftOrder < 0 ? order.length : leftOrder) - (rightOrder < 0 ? order.length : rightOrder);
-      })
-      .map(([key, count]) => ({ key, label: labels[key] ?? key, count }));
+    return byPath;
   });
+
+  queuedEntryCount = $derived.by(() => (this.queuedEntries.length));
 
   runReviewEntries = $derived.by(() => (this.queuedEntries.filter((entry) => {
     const status = this.queueRunStatesByPath.get(queuePathKey(entry.path))?.status;
     return status === "queued" || status === "failed" || status === "skipped" || status === "interrupted" || status === "needs_review";
   })));
 
-  deferredQueueCount = $derived.by(() => (this.queuedEntries.filter((entry) => {
-    const state = this.queueRunStatesByPath.get(queuePathKey(entry.path));
-    return state?.mode === this.runUi.mode && ["completed", "failed", "skipped", "interrupted", "needs_review"].includes(state.status);
-  }).length));
-
-  queuedInputBytes = $derived.by(() => (this.queuedEntries.reduce((sum, entry) => sum + entry.size_bytes, 0)));
-
-  queuedFreeBytes = $derived.by(() => (Math.min(...this.workspace.queue.sources.map((source) => source.scanResult?.disk_free_bytes ?? Infinity))));
-
   queueHasScans = $derived.by(() => (this.workspace.queue.sources.some((source) => source.scanResult)));
-
-  queuedNeedsReview = $derived.by(() => (this.queuedEntries.filter((entry) => entry.error || entry.status === "Tools required" || entry.status === "Backed up").length + this.workspace.queue.sources.filter((source) => source.changedFiles.length || source.missingFiles.length || source.status === "interrupted" || source.status === "failed").length));
 
   queuedSourceCount = $derived.by(() => (this.workspace.queue.sources.length));
 
   queueSelectionCount = $derived.by(() => (this.workspace.queue.selectedPaths.length));
 
-  runBatches = $derived.by(() => {
-    const selected = new Set(this.workspace.queue.selectedPaths);
-    const seenPaths = new Set<string>();
-    return this.workspace.queue.sources.flatMap((source): SourceRunBatch[] => {
-      if (source.status !== "ready" || !source.scanResult) return [];
-      const missing = new Set(source.missingFiles);
-      const changed = new Set(source.changedFiles);
-      const entries = source.scanResult.entries
-        .filter((entry) => {
-          const key = queuePathKey(entry.path);
-          if (seenPaths.has(key)) return false;
-          seenPaths.add(key);
-          if (selected.size) return selected.has(entry.path);
-          const state = this.queueRunStatesByPath.get(key);
-          if (state?.mode === this.runUi.mode && ["completed", "failed", "skipped", "interrupted", "needs_review"].includes(state.status)) return false;
-          return true;
-        })
-        .map((entry) => ({
-          ...entry,
-          queue_stale: missing.has(entry.path) ? "missing" as const : changed.has(entry.path) ? "changed" as const : undefined,
-        }));
-      return entries.length ? [{ source, entries }] : [];
-    });
-  });
+  runBatches = $derived.by(() => buildRunBatches({
+    sources: this.workspace.queue.sources,
+    selectedPaths: this.workspace.queue.selectedPaths,
+    selectionLost: this.workspace.queue.selectionLost,
+    mode: this.runUi.mode,
+    activeRoot: this.workspace.queue.activeRoot,
+    runStates: this.queueRunStatesByPath,
+  }));
+
+  /** The user's selection emptied itself; nothing runs until they choose again. */
+  selectionLost = $derived.by(() => (this.workspace.queue.selectionLost && !this.workspace.queue.selectedPaths.length));
 
   selectedRunEntries = $derived.by(() => (this.runBatches.flatMap((batch) => batch.entries)));
 
-  selectedMediaPathsForRun = $derived.by(() => (this.workspace.queue.selectedPaths.filter((path) => this.selectedRunEntries.some((entry) => entry.path === path))));
+  selectedRunPathSet = $derived.by(() => new Set(this.selectedRunEntries.map((entry) => entry.path)));
+
+  selectedPathSet = $derived.by(() => new Set(this.workspace.queue.selectedPaths));
+
+  selectedMediaPathsForRun = $derived.by(() => (this.workspace.queue.selectedPaths.filter((path) => this.selectedRunPathSet.has(path))));
 
   selectedRunInputBytes = $derived.by(() => (this.selectedRunEntries.reduce((total, entry) => total + entry.size_bytes, 0)));
 
@@ -237,15 +225,17 @@ export class AppDerived {
 
   librarySeriesGroups = $derived.by(() => (this.scanState.scanResult ? groupLibraryEntries(this.scanState.scanResult.root, this.visibleEntries) : []));
 
-  libraryPosterCards = $derived.by(() => this.d.buildLibraryPosterCards());
+  libraryCards = $derived.by(() => this.d.buildLibraryPosterCards());
 
-  selectedVisibleCount = $derived.by(() => (this.libraryPosterCards.filter((card) => card.selection === "all").length));
+  libraryPosterCards = $derived.by(() => withRunProgress(this.libraryCards, this.workspace.run.progress));
+
+  selectedVisibleCount = $derived.by(() => (this.libraryCards.filter((card) => card.selection === "all").length));
 
   libraryCrumbs = $derived.by((): LibraryCrumb[] => this.d.buildLibraryCrumbs());
 
   libraryLookupMessage = $derived.by(() => (this.d.lookupMessageText()));
 
-  selectedFilteredCount = $derived.by(() => (this.visibleEntries.filter((entry) => this.workspace.queue.selectedPaths.includes(entry.path)).length));
+  selectedFilteredCount = $derived.by(() => (this.visibleEntries.filter((entry) => this.selectedPathSet.has(entry.path)).length));
 
   staleSelectedEntries = $derived.by(() => (this.selectedRunEntries.filter((entry) => entry.queue_stale)));
 
@@ -271,12 +261,12 @@ export class AppDerived {
 
   toolsRequiredEntries = $derived.by(() => ((this.scanState.scanResult?.entries ?? []).filter((entry) => entry.status === "Tools required")));
 
-  highMemoryEntries = $derived.by(() => ((this.scanState.scanResult?.entries ?? []).filter((entry) => entry.resource_forecast?.level === "high" || entry.resource_forecast?.level === "blocked")));
-
-  constrainedMemoryEntries = $derived.by(() => ((this.scanState.scanResult?.entries ?? []).filter((entry) => entry.resource_forecast?.level === "constrained")));
-
   // Only a file's most recent decisive outcome counts, so a failure that a later run fixed (or repeated attempts at
   // one file) does not stay on the Reports screen and the sidebar badge forever. See lib/latest-outcomes.ts.
+  /** Sizes of finished rebuilds in the saved reports: what they reclaimed, and what the next run may do. */
+  rebuiltRows = $derived.by(() => rebuiltRows(this.reportsState.reports));
+  spaceTotals = $derived.by(() => spaceTotals(this.rebuiltRows));
+  sizeForecast = $derived.by(() => (this.runUi.mode === "full" ? sizeForecast(this.rebuiltRows, this.selectedRunInputBytes) : null));
   failedRows = $derived.by(() => latestFailureRows(this.reportsState.reports));
 
   activeReport = $derived.by(() => (this.reportsState.reports.find((report) => report.csv_path === this.reportsState.selectedReportPath) ?? this.reportsState.reports[0] ?? null));
@@ -291,7 +281,7 @@ export class AppDerived {
 
   queueRenameBusy = $derived.by(() => (Object.values(this.workspace.queue.runStates).some((state) => state.status === "renaming")));
 
-  workflowBusy = $derived.by(() => (Boolean(this.scanState.scanning || this.workspace.run.starting || this.workspace.run.id || this.toolSetup.repairId || this.runUi.outputPreviewBusy || this.queueRenameBusy)));
+  workflowBusy = $derived.by(() => (Boolean(this.scanState.scanning || this.workspace.run.starting || this.workspace.run.advancing || this.workspace.run.id || this.toolSetup.repairId || this.runUi.outputPreviewBusy || this.queueRenameBusy)));
 
   modeToolsReady = $derived.by(() => {
     if (this.runUi.mode === "youtube") return this.toolSetup.environment?.youtube_ready;
@@ -300,7 +290,7 @@ export class AppDerived {
     return this.toolSetup.environment?.ready;
   });
 
-  canStart = $derived.by(() => (Boolean(this.modeToolsReady && this.hasQueueCandidates && this.selectedRunEntries.length > 0 && this.unresolvedSelectedPaths === 0 && !this.staleSelectedEntries.length && !this.scanState.scanning && !this.workspace.run.starting && !this.workspace.run.id && !this.toolSetup.repairId && !this.runUi.outputPreviewBusy)));
+  canStart = $derived.by(() => (Boolean(this.modeToolsReady && this.hasQueueCandidates && this.selectedRunEntries.length > 0 && this.unresolvedSelectedPaths === 0 && !this.staleSelectedEntries.length && !this.scanState.scanning && !this.workspace.run.starting && !this.workspace.run.advancing && !this.workspace.run.id && !this.toolSetup.repairId && !this.runUi.outputPreviewBusy)));
 
   overallRunPercent = $derived.by(() => {
     if (!this.workspace.run.progress) return null;

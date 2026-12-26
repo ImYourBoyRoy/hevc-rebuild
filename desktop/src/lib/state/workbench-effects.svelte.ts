@@ -36,7 +36,7 @@ export interface WorkbenchEffectsContext {
   loadLocalArtworkPreviews: (images: LocalArtworkFile[]) => Promise<void>;
   localFileAssets: (path: string) => LocalMediaAssets | undefined;
   makeCurrentSeriesReview: () => SeriesAssignment | null;
-  openMatch: (row: Result) => Promise<void>;
+  openMatch: (row: Result) => Promise<boolean>;
   resumeSeriesArtwork: (scan: ScanResult) => void;
   seedMovieDrafts: (files: OrganizerFile[]) => Promise<void>;
   suggestionForPath: (path: string) => QueueMetadataSuggestion | undefined;
@@ -235,7 +235,7 @@ export function installWorkbenchEffects(ctx: WorkbenchEffectsContext) {
   });
 
   $effect(() => {
-    if (searchState.mediaKind !== "tv" || !searchState.selected || !searchState.detail || renameState.renameBusy) return;
+    if (p.backgroundWorker || searchState.mediaKind !== "tv" || !searchState.selected || !searchState.detail || renameState.renameBusy) return;
     const root = searchState.searchTarget?.kind === "tv"
       ? searchState.searchTarget.root
       : organizerState.organizerScan?.root || organizerState.selectedAnalysisSeriesRoot;

@@ -58,7 +58,7 @@ pub(crate) fn active_job_info(state: &RunState) -> Option<ActiveJobInfo> {
 }
 
 fn remember_job_child(state: &RunState, run_id: &str, process_id: u32) {
-    let child_pid = {
+    let (child_pid, stop_file) = {
         let Ok(current) = state.0.lock() else {
             return;
         };
@@ -68,12 +68,18 @@ fn remember_job_child(state: &RunState, run_id: &str, process_id: u32) {
         if job.id != run_id {
             return;
         }
-        Arc::clone(&job.child_pid)
+        (Arc::clone(&job.child_pid), job.stop_file.clone())
     };
-    let Ok(mut child) = child_pid.lock() else {
-        return;
-    };
-    *child = Some(process_id);
+    {
+        let Ok(mut child) = child_pid.lock() else {
+            return;
+        };
+        *child = Some(process_id);
+    }
+    // "Stop now" may have been pressed while no helper was running.
+    if stop_file.as_deref().is_some_and(stop_control::aborted) {
+        let _ = crate::process_output::kill_owned_group(process_id);
+    }
 }
 
 fn forget_job_child(state: &RunState, run_id: &str) {
@@ -100,6 +106,7 @@ impl Events {
     #[cfg(feature = "desktop")]
     pub(crate) fn from_tauri(app: AppHandle) -> Events {
         Events::from_fn(move |event, payload| {
+            window_guard::reflect_event(&app, event, &payload);
             let _ = app.emit(event, payload);
         })
     }
@@ -300,6 +307,24 @@ mod tests {
         release_job(&state, "run-a");
         assert!(state.0.lock().unwrap().is_none());
         claim_job(&state, new_active_job("run-b".into(), None)).expect("claim after release");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_helper_that_starts_after_stop_now_is_ended_at_once() {
+        let state = RunState::default();
+        let token = stop_control::StopToken::new().unwrap();
+        claim_job(
+            &state,
+            new_active_job("run-a".into(), Some(token.path().to_path_buf())),
+        )
+        .unwrap();
+        run_commands::request_abort_with(&state, "run-a".into()).expect("no helper is running yet");
+        let mut command = Command::new("sleep");
+        command.arg("30");
+        let mut child = crate::process_output::spawn_owned(&mut command).unwrap();
+        child_tracker(&state, "run-a")(Some(child.id()));
+        assert!(!child.wait().unwrap().success(), "ended, not finished");
     }
 
     #[test]

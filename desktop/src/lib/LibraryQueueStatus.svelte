@@ -2,6 +2,7 @@
      Persistent library queue manager: add/remove sources and files, drag or
      keyboard reorder, and cancel an in-flight folder scan. -->
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import { AlertTriangle, ChevronDown, ChevronUp, FolderOpen, GripVertical, Info, Video } from "@lucide/svelte";
   import ScanProgressBar from "./ScanProgressBar.svelte";
   import type { QueueState } from "./workspace-state.js";
@@ -27,6 +28,8 @@
     onReorderFiles?: (root: string, fromPath: string, toPath: string) => void;
     onMoveFile?: (root: string, path: string, delta: number) => void;
     onRestoreExcluded?: (root: string) => void;
+    /** The scan filters, shown beside the queue disclosure. */
+    scanOptions?: Snippet;
   }
 
   let {
@@ -47,6 +50,7 @@
     onReorderFiles,
     onMoveFile,
     onRestoreExcluded,
+    scanOptions,
   }: Props = $props();
 
   let draggingSource = $state("");
@@ -116,8 +120,7 @@
   <section class="library-queue-manager" aria-label="Media queue">
     <div class="library-queue-heading">
       <div>
-        <div class="eyebrow">QUEUE</div>
-        <h2>Sources</h2>
+        <h2 class="sr-only">Sources</h2>
       </div>
       <div class="library-queue-heading-actions">
         {#if onAddFolder}<button class="button secondary" type="button" disabled={busy} onclick={onAddFolder}><FolderOpen size={15} /> Add folder</button>{/if}
@@ -154,6 +157,7 @@
       </div>
     {/if}
 
+    <div class="library-queue-disclosures">
     {#if activeSource?.scanResult && onRemoveFile}
       <details class="library-queue-files">
         <summary>Manage queue · {activeFiles.length} file{activeFiles.length === 1 ? "" : "s"}{hiddenCount ? ` · ${hiddenCount} hidden` : ""}</summary>
@@ -181,6 +185,8 @@
         {/if}
       </details>
     {/if}
+    {@render scanOptions?.()}
+    </div>
   </section>
 {/if}
 

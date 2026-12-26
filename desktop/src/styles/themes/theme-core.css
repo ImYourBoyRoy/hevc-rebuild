@@ -35,7 +35,7 @@ html:not([data-instrument]) .app-shell .button, html:not([data-instrument]) .app
 html:not([data-instrument]) .app-shell .button:active:not(:disabled) { transform: translateY(0) scale(.985); }
 html:not([data-instrument]) .app-shell .home-panel, html:not([data-instrument]) .app-shell .home-action { border-radius: var(--theme-radius); box-shadow: var(--theme-elev-1); transition: transform var(--theme-motion), box-shadow var(--theme-motion), border-color var(--theme-motion); }
 html:not([data-instrument]) .app-shell .home-action:hover { transform: var(--theme-card-lift); box-shadow: var(--theme-elev-2); border-color: var(--theme-line-strong); }
-html:not([data-instrument]) .app-shell .workspace-label, html:not([data-instrument]) .app-shell .sidebar-bottom, html:not([data-instrument]) .app-shell .version-tag, html:not([data-instrument]) .app-shell .sidebar-library-copy span { color: var(--theme-sidebar-muted); }
+
 html:not([data-instrument]) .app-shell .nav-item { color: color-mix(in srgb, var(--theme-sidebar-text) 72%, transparent); }
 html:not([data-instrument]) .app-shell .nav-item.active, html:not([data-instrument]) .app-shell .nav-item:hover { color: var(--theme-sidebar-text); }
 html:not([data-instrument]) .app-shell .brand-mark { color: var(--theme-on-accent); background: var(--theme-brand-fill); box-shadow: var(--theme-brand-glow), 0 6px 16px rgb(0 0 0 / 22%); }
@@ -43,12 +43,11 @@ html:not([data-instrument]) .app-shell .home-kicker, html:not([data-instrument])
 html:not([data-instrument]) .app-shell .page-heading h1, html:not([data-instrument]) .app-shell .home-heading h1 { letter-spacing: -.035em; }
 html:not([data-instrument]) .app-shell .notice { border-radius: var(--theme-radius-sm); border-left: 3px solid var(--theme-notice-edge); margin-inline: 0; box-shadow: var(--theme-elev-1); }
 html:not([data-instrument]) .app-shell .notice.error { --theme-notice-edge: var(--theme-danger-text); }
-html:not([data-instrument]) .app-shell .sidebar-library { border-color: color-mix(in srgb, var(--theme-sidebar-muted) 28%, transparent); background: linear-gradient(160deg, var(--theme-sidebar-raised), color-mix(in srgb, var(--theme-sidebar-raised) 55%, var(--theme-sidebar))); }
-html:not([data-instrument]) .app-shell .sidebar-library-icon { color: var(--theme-accent-strong); background: color-mix(in srgb, var(--theme-accent) 18%, var(--theme-sidebar-raised)); }
+
 /* The neutral status tag used a hard-coded grey on a hard-coded light ground (4.3:1, and light in Dark); the theme's own tokens fix both. Green, amber and red variants are untouched. */
 html:not([data-instrument]) .app-shell .status-tag:not(.status-ready):not(.status-warning):not(.status-error) { color: var(--theme-text); background: var(--theme-raised); border-color: var(--theme-line); }
 html:not([data-instrument]) .app-shell .check-label { color: var(--theme-muted); }
-html:not([data-instrument]) .app-shell .breadcrumbs { color: var(--theme-muted); }
+
 html:not([data-instrument]) .app-shell .theme-control select { min-width: 9.5em; }
 html:not([data-instrument]) .app-shell .status-pill { box-shadow: 0 1px 0 rgb(255 255 255 / 40%) inset; }
 html:not([data-instrument]) .app-shell * { scrollbar-width: thin; scrollbar-color: var(--theme-scroll-thumb) transparent; }
@@ -61,7 +60,7 @@ html:not([data-instrument]) .app-shell * { scrollbar-width: thin; scrollbar-colo
    8px, 12px...), so the page had no rhythm. One 20px gap separates the page's blocks, 16px separates the parts
    of the queue panel, and the search box is wide enough that its placeholder is never clipped. */
 .app-shell .page-wrap-library { display: flex; flex-direction: column; gap: 20px; }
-.app-shell .page-wrap-library > * { flex: none; margin: 0; }
+.app-shell .page-wrap-library > :not(dialog) { flex: none; margin: 0; }
 .app-shell .library-queue-manager { display: flex; flex-direction: column; gap: 16px; }
 .app-shell .library-queue-manager > * { margin: 0; }
 .app-shell .library-queue-heading { align-items: flex-start; gap: 16px; }

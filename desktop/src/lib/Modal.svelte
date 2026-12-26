@@ -58,8 +58,7 @@
 
 <dialog
   bind:this={element}
-  class={className}
-  class:shared-modal={true}
+  class={[className, { "shared-modal": true }]}
   aria-labelledby={labelId}
   aria-describedby={descriptionId}
   tabindex="-1"

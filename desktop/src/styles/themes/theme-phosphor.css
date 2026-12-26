@@ -69,12 +69,11 @@ html[data-instrument="phosphor"] .app-shell.app-shell .button.primary { backgrou
 html[data-instrument="phosphor"] .app-shell.app-shell :is(.icon-button, .status-pill, input, select) { border-radius: 0; }
 
 /* Prompt glyphs, section slashes and a softly blinking cursor on the page title. */
-html[data-instrument="phosphor"] .app-shell.app-shell .breadcrumbs > span:first-child::before { content: "$ "; color: var(--signal); }
 html[data-instrument="phosphor"] .app-shell.app-shell .nav-item.active > span:nth-child(2)::before { content: "> "; color: var(--signal); }
 html[data-instrument="phosphor"] .app-shell.app-shell :is(.section-title-row h2, .table-header h2, .settings-card-heading h2, .library-queue-heading h2)::before { content: "// "; color: var(--phosphor-dim); }
 html[data-instrument="phosphor"] .app-shell.app-shell :is(.page-heading h1, .home-heading h1)::after { content: "_"; margin-left: 4px; color: var(--signal); animation: phosphor-cursor 1.3s ease-in-out infinite; }
 @keyframes phosphor-cursor { 0%, 45% { opacity: 1; } 65%, 85% { opacity: 0; } 100% { opacity: 1; } }
-html[data-instrument="phosphor"] .app-shell.app-shell :is(.home-kicker, .eyebrow, .workspace-label) { color: var(--acid); letter-spacing: .2em; opacity: .9; }
+html[data-instrument="phosphor"] .app-shell.app-shell :is(.home-kicker, .eyebrow) { color: var(--acid); letter-spacing: .2em; opacity: .9; }
 html[data-instrument="phosphor"] .app-shell.app-shell .notice { border-left: 3px solid var(--acid); border-radius: 0; background: var(--theme-accent-soft); }
 html[data-instrument="phosphor"] .app-shell.app-shell .notice.error { border-left-color: var(--theme-danger-text); }
 html[data-instrument="phosphor"] .app-shell.app-shell :is(input, select) { background: #010402; color: var(--theme-text); border: 1px solid var(--theme-line-strong); caret-color: var(--signal); }

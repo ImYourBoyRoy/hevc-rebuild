@@ -18,6 +18,7 @@ import '../../src/styles/themes/theme-phosphor.css';
 import '../../src/styles/themes/theme-ion.css';
 import '../../src/styles/themes/theme-breach.css';
 import '../../src/styles/themes/theme-structure.css';
+import '../../src/styles/themes/theme-shell.css';
 import { mount } from 'svelte';
 import ModalHarness from './ModalHarness.svelte';
 import SupportHarness from './SupportHarness.svelte';

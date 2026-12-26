@@ -19,7 +19,7 @@ const source = (root, paths = [], extra = {}) => ({
   changedFiles: [], missingFiles: [], excludedPaths: [], entryOrder: [], ...extra,
 });
 
-function harness({ desktop = true, scanResponse, hostOverrides = {}, workspaceSetup } = {}) {
+function harness({ desktop = true, scanResponse, hostOverrides = {}, workspaceSetup, loadSettings } = {}) {
   const calls = [];
   const workspace = initialWorkspaceState();
   workspace.queue.loaded = true;
@@ -48,6 +48,7 @@ function harness({ desktop = true, scanResponse, hostOverrides = {}, workspaceSe
       return typeof scanResponse === "function" ? scanResponse(args) : scanResponse;
     }
     if (command === "load_library_queue") return scanResponse;
+    if (command === "load_settings") return loadSettings?.(args.root) ?? null;
     return null;
   };
   const persistence = {
@@ -288,13 +289,13 @@ test("removing a file hides it, prunes its records and refreshes the view; resto
     },
     hostOverrides: { fileTuneOverrides: { "/a/1": "none" } },
   });
-  h.controller.removeQueueEntry("/a/1");
+  h.controller.removeQueueEntries(["/a/1"]);
   assert.deepEqual(h.workspace.queue.sources[0].excludedPaths, ["/a/1"]);
   assert.deepEqual(h.workspace.queue.selectedPaths, ["/a/2"]);
   assert.deepEqual(h.host.fileTuneOverrides, {});
   assert.deepEqual(h.host.scanResult.entries.map((item) => item.path), ["/a/2"]);
   const before = h.calls.length;
-  h.controller.removeQueueEntry("/a/missing");
+  h.controller.removeQueueEntries(["/a/missing"]);
   assert.equal(h.calls.length, before);
   h.controller.restoreExcludedQueueFiles("/a");
   assert.deepEqual(h.workspace.queue.sources[0].excludedPaths, []);
@@ -358,4 +359,54 @@ test("loadMediaQueue starts recovery for interrupted runs, surfaces warnings and
   assert.equal(failing.workspace.queue.loaded, true);
   assert.equal(failing.workspace.queue.persistenceError, "Error: no queue");
   assert.deepEqual(failing.calls.at(-1), ["notice", "error", "Could not restore the media queue: Error: no queue"]);
+});
+
+test("removing a whole series is one save, and emptying the selection that way blocks the next start", () => {
+  const h = harness({ workspaceSetup: (workspace) => {
+    workspace.queue.sources = [source("/a", ["/a/1", "/a/2", "/a/3"])];
+    workspace.queue.activeRoot = "/a";
+    workspace.queue.selectedPaths = ["/a/1", "/a/2"];
+  } });
+  h.controller.removeQueueEntries(["/a/1", "/a/2"]);
+  assert.equal(h.calls.filter((call) => call[0] === "persist").length, 1);
+  assert.deepEqual([h.workspace.queue.selectedPaths, h.workspace.queue.selectionLost], [[], true]);
+});
+
+test("reopening the open source keeps unsaved encode edits; opening another one leaves them with their source", () => {
+  const edited = { id: "edited" };
+  const h = harness({
+    workspaceSetup: (workspace) => { workspace.queue.sources = [source("/a", ["/a/1"]), source("/b", ["/b/1"])]; workspace.queue.activeRoot = "/a"; },
+    hostOverrides: { settings: edited, settingsRoot: "/a", settingsBaseline: "{}", settingsChanged: true },
+  });
+  h.controller.activateQueueSource("/a");
+  assert.equal(h.host.settings, edited);
+  assert.equal(h.host.settingsBaseline, "{}");
+  h.controller.activateQueueSource("/b");
+  assert.deepEqual(h.host.settings, { id: "scan-settings" });
+  assert.deepEqual(h.workspace.queue.sources[0].scanResult.settings, edited);
+});
+
+test("new saved defaults reach every scanned source, and one failure does not hold back the rest", async () => {
+  const h = harness({
+    loadSettings: (root) => { if (root === "/bad") throw new Error("denied"); return { settings: { id: `fresh${root}` }, sources: ["profile"] }; },
+    workspaceSetup: (workspace) => { workspace.queue.sources = [source("/a", ["/a/1"]), source("/bad", ["/bad/1"]), source("/new")]; },
+  });
+  await h.controller.refreshSourceSettings();
+  assert.deepEqual(h.workspace.queue.sources.map((item) => item.scanResult?.settings.id), ["fresh/a", "scan-settings", undefined]);
+  assert.deepEqual(h.workspace.queue.sources[0].scanResult.settings_sources, ["profile"]);
+  assert.match(h.calls.find((call) => call[0] === "notice")[2], /\/bad.*denied/);
+});
+
+test("another client's results are taken without losing this window's selection or settings", async () => {
+  const mine = { id: "mine" };
+  const h = harness({
+    scanResponse: { queue: { sources: [source("/a", ["/a/1"]), source("/theirs", ["/theirs/1"])], selectedMediaPaths: [], runStates: { "/a/1": { status: "completed" } } } },
+    workspaceSetup: (workspace) => { workspace.queue.sources = [source("/a", ["/a/1"])]; workspace.queue.selectedPaths = ["/a/1"]; workspace.queue.runStates = { "/x": { status: "failed" } }; },
+    hostOverrides: { settings: mine },
+  });
+  await h.controller.refreshQueueRunStates();
+  assert.deepEqual(h.workspace.queue.runStates, { "/x": { status: "failed" }, "/a/1": { status: "completed" } });
+  assert.deepEqual(h.workspace.queue.selectedPaths, ["/a/1"]);
+  assert.equal(h.host.settings, mine);
+  assert.deepEqual(h.workspace.queue.sources.map((item) => item.root), ["/a", "/theirs"]);
 });

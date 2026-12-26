@@ -633,7 +633,7 @@ fn decode_streams(
         "-",
     ]);
     command.stdout(Stdio::piped()).stderr(Stdio::piped());
-    let mut child = crate::process_output::spawn_owned(&mut command)
+    let mut child = crate::process_output::spawn_tied(&mut command)
         .map_err(|error| format!("Could not start FFmpeg: {error}"))?;
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();

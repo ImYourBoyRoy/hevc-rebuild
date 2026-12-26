@@ -23,7 +23,9 @@
   import EnvironmentPanel from "#lib/views/EnvironmentPanel.svelte";
   import LibraryView from "#lib/views/LibraryView.svelte";
   import UpdateBanner from "#lib/UpdateBanner.svelte";
-  import { ShieldCheck } from "@lucide/svelte";
+  import CommandPalette from "#lib/CommandPalette.svelte";
+  import ShellStatusBar from "#lib/views/ShellStatusBar.svelte";
+  import { buildAppCommands } from "#lib/app-commands.js";
   import type { OrganizerTemplates, MediaEntry, MediaQueueSource, MetadataLookupStatus, QueueMetadataSuggestion } from "#lib/types.js";
   import { fileName, queuePathKey } from "#lib/queue-paths.js";
   import { bytes, duration } from "#lib/format.js";
@@ -58,6 +60,7 @@
   import { createLibraryRename, type LibraryRenameHost } from "#lib/library-rename.js";
   import { createAppBoot, type AppBootHost } from "#lib/app-boot.js";
   import { createCredentialsController } from "#lib/credentials-controller.js";
+  import { chooseSelection, dropFromSelection } from "#lib/run-selection.js";
   import { createSettingsController } from "#lib/settings-controller.js";
   import { createArtworkController } from "#lib/artwork-controller.js";
   import { createToolSetupController } from "#lib/tool-setup-controller.js";
@@ -73,10 +76,6 @@
   import { queueRunStatusLabel } from "#lib/queue-run-state.js";
   import { createReviewFactories } from "#lib/review-factories.js";
   import { createPosterResolvers, providerPosterUrl, remoteArtworkUrl } from "#lib/poster-urls.js";
-
-
-
-
 
   const toolPathOptions = [
     { key: "ffmpeg", label: "FFmpeg", note: "Encoder and muxer" },
@@ -123,7 +122,7 @@
     setFileStreamSelected, selectedTrackCount, youtubeHdr10plusLossAccepted, setYoutubeHdr10plusLossAccepted,
   } = createFileSettings({
     host: composeHost({
-      get queueSources() { return workspace.queue.sources; }, get activeRoot() { return workspace.queue.activeRoot; },
+      get queueSourceByPath() { return derived.queueSourceByPath; }, get activeRoot() { return workspace.queue.activeRoot; },
       get selectedRunEntries() { return derived.selectedRunEntries; }, get workflowBusy() { return derived.workflowBusy; }, setNotice,
     }, stateHost),
     actions: { reviewedSeriesForPath: (path: string) => reviewedSeriesForPath(path) },
@@ -134,11 +133,6 @@
     clipboard: { writeText: (value: string) => navigator.clipboard.writeText(value) },
   });
   const runEventBuffer = new RunEventBuffer();
-
-
-
-
-
 
   let metadataLookupClaimed = false;
 
@@ -174,7 +168,7 @@
   const {
     loadSettings, previewWorkDirectory, resetSettings, saveSettings, saveMetadataLanguageDraft, updateMetadataSources, addMetadataBlacklistPattern,
     removeMetadataBlacklistPattern, clearMetadataBlacklist, addFilenamePattern, removeFilenamePattern, clearFilenamePatterns,
-  } = createSettingsController({ invoke, isDesktop: () => appState.desktopShell, host: settingsState, persistPreferences });
+  } = createSettingsController({ invoke, isDesktop: () => appState.desktopShell, host: settingsState, persistPreferences, refreshSourceSettings: () => refreshSourceSettings() });
   const {
     loadEnvironment, packageUpdateForTool, checkUbuntuPackageUpdates, refreshToolSetupLogs, openToolSetupLog,
     exportToolSetupLog, reviewSetup, confirmSetup, checkSetupUpdates, handleRepairLine, handleRepairLogWarning, handleRepairFinished,
@@ -216,7 +210,7 @@
   }, stateHost);
   const {
     activateQueueSource, removeQueueSource, scanQueueSource, addQueueSources, reorderQueueSources,
-    moveQueueSource, reorderQueueFiles, moveQueueFile, removeQueueEntry, restoreExcludedQueueFiles, loadMediaQueue,
+    moveQueueSource, reorderQueueFiles, moveQueueFile, removeQueueEntries, restoreExcludedQueueFiles, loadMediaQueue, refreshQueueRunStates, refreshSourceSettings,
   } = createQueueController({ invoke, isDesktop: () => appState.desktopShell, workspace, host: queueHost, persistence: { persistQueueSources } });
   const { browseFolder, browseFile, chooseYoutubeOutput, chooseRebuildOutput, chooseFileOutput, clearFileOutput, analyzeFolder, refreshQueueSource, openFileLocation, cancelScan } = createFilePickers({
     invoke,
@@ -233,6 +227,7 @@
   });
   const libraryReviewHost: LibraryReviewHost = composeHost({
     get librarySeriesGroups() { return derived.librarySeriesGroups; },
+    get seriesReviewsByRoot() { return derived.seriesReviewsByRoot; },
     get queuedEntries() { return derived.queuedEntries; },
     get libraryPosterCards() { return derived.libraryPosterCards; },
     ensureQueueArtworkPreview, showLibraryReview: (target: LibraryTvReviewTarget) => showLibraryReview(target),
@@ -245,10 +240,10 @@
   const { animationSelection, buildLibraryPosterCards, buildLibraryCrumbs, libraryLookupMessage: lookupMessageText } = createLibraryCards({
     getQueueMovieReviews: () => reviewState.queueMovieReviews, getQueueSeriesReviews: () => reviewState.queueSeriesReviews, getQueueMatchSuggestions: () => reviewState.queueMatchSuggestions,
     getQueueArtworkPreviews: () => artwork.queueArtworkPreviews, getLibraryLocalPosters: () => libraryUi.libraryLocalPosters, getAppPreferences: () => appState.appPreferences,
-    getMetadataLookupStatus: () => reviewState.metadataLookupStatus, getQueuedEntries: () => derived.queuedEntries, getFileTuneOverrides: () => runUi.fileTuneOverrides,
-    getSelectedPaths: () => workspace.queue.selectedPaths, getRunProgress: () => workspace.run.progress,
+    getMetadataLookupStatus: () => reviewState.metadataLookupStatus, queuedEntry: (path) => derived.queuedEntryByPath.get(queuePathKey(path)), getFileTuneOverrides: () => runUi.fileTuneOverrides,
+    isSelected: (path) => derived.selectedPathSet.has(path),
     getLibraryBrowse: () => libraryUi.libraryBrowse, setLibraryBrowse: (value) => { libraryUi.libraryBrowse = value; },
-    getLibrarySeriesGroups: () => derived.librarySeriesGroups, getVisibleEntries: () => derived.visibleEntries, getCurrentPageEntries: () => derived.currentPageEntries,
+    getLibrarySeriesGroups: () => derived.librarySeriesGroups, getVisibleEntries: () => derived.visibleEntries, getPageItems: () => derived.libraryPageItems,
     reviewedSeriesForPath, seriesReviewStorageKey, settingsForEntry, resourceForecastFor, queueRunStateForPath: (path) => queueRunStateForPath(path), effectiveContentTuneForEntry, statusLabel, profileSummary,
     chosenPoster, providerPosterUrl, remoteArtworkUrl, seriesSuggestionArtwork, visiblePosterUrl, seasonPosterSources, seasonArtworkPath, displayPosterUrl,
   });
@@ -265,7 +260,7 @@
     get runBatches() { return derived.runBatches; },
     get queueRunStatesByPath() { return derived.queueRunStatesByPath; },
     get workflowBusy() { return derived.workflowBusy; },
-    setNotice, openPage, currentToolPaths, loadReports, loadMediaQueue, selectedPosterOverrides, selectedMetadataOverrides, fileTuneOverridesForBatch, openLog, openMetadataForEntry: (entry: MediaEntry) => openMetadataForEntry(entry), chooseReport,
+    setNotice, openPage, currentToolPaths, loadReports, refreshQueueRunStates, selectedPosterOverrides, selectedMetadataOverrides, fileTuneOverridesForBatch, openLog, openMetadataForEntry: (entry: MediaEntry) => openMetadataForEntry(entry), chooseReport,
   }, stateHost);
   const {
     queueRunStateForPath, noteRunProgress, handleQueueRenameState, beginQueuedRun, adoptActiveRun, finishRun,
@@ -290,19 +285,36 @@
     runs: { queueRunStateForPath, beginQueuedRun },
   });
 
+  function toggleCommandPalette() {
+    runUi.commandPaletteOpen = !runUi.commandPaletteOpen;
+  }
 
+  async function focusSearch() {
+    if (appState.page !== "library" && appState.page !== "youtube") openPage("library");
+    await tick();
+    const field = document.querySelector<HTMLInputElement>(".page-wrap .search-box input");
+    field?.focus();
+    field?.select();
+  }
 
+  function paletteCommands() {
+    return buildAppCommands({
+      page: appState.page === "home" ? "library" : appState.page, theme: appState.theme, desktopShell: appState.desktopShell, workflowBusy: derived.workflowBusy,
+      running: Boolean(workspace.run.id), scanning: scanState.scanning, mutatingRun: derived.mutatingRun, canStart: derived.canStart,
+      environmentLoading: toolSetup.environmentLoading, hasSelection: derived.queueSelectionCount > 0,
+    }, {
+      openPage, focusSearch, browseFolder, browseFile, clearSelection: useWholeQueue, beginRun, stopAfterCurrent,
+      confirmStopNow: () => { runUi.abortConfirmOpen = true; }, loadEnvironment, loadReports, applyTheme,
+    });
+  }
 
+  function keepReadyFiles() {
+    dropFromSelection(workspace.queue, derived.selectedMediaPathsForRun);
+  }
 
-
-
-
-
-
-
-
-
-
+  function useWholeQueue() {
+    chooseSelection(workspace.queue, []);
+  }
 
   function setNotice(message: string, kind: "info" | "success" | "error" = "info") {
     workspace.notice.message = message;
@@ -343,7 +355,7 @@
     setVisibleSelection, setFilteredSelection, selectFilesToReview, sourceNeedsMetadataLookup, showLibraryReview, chooseReviewImage, openLibraryPoster, reviewMediaEntries, reviewLocationPath,
   } = createLibraryActions({
     host: composeHost({
-      get selectedPaths() { return workspace.queue.selectedPaths; }, set selectedPaths(value) { workspace.queue.selectedPaths = value; },
+      get selectedPaths() { return workspace.queue.selectedPaths; }, set selectedPaths(value) { chooseSelection(workspace.queue, value); },
       get libraryPosterCards() { return derived.libraryPosterCards; }, get visibleEntries() { return derived.visibleEntries; }, get currentPageEntries() { return derived.currentPageEntries; },
       get queuedEntries() { return derived.queuedEntries; }, get runReviewEntries() { return derived.runReviewEntries; }, get librarySeriesGroups() { return derived.librarySeriesGroups; }, setNotice,
     }, stateHost),
@@ -358,7 +370,7 @@
   }, stateHost);
   const { handleGlobalKeydown, handleAgentControlRequest, handleUtilityContextMenu, closeContextMenu } = createAppInput({
     host: appInputHost, pageLabel,
-    actions: { openPage, stopAfterCurrent, beginRun, browseFolder, analyzeFolder, loadEnvironment, copyLog, tick },
+    actions: { openPage, stopAfterCurrent, beginRun, browseFolder, analyzeFolder, loadEnvironment, copyLog, toggleCommandPalette, focusSearch, tick },
     env: { document, window, navigator, KeyboardEvent, Menu, getCurrentWindow, invoke },
   });
   const appBootHost: AppBootHost = composeHost({
@@ -397,7 +409,7 @@
 
 {#snippet MetadataWorkbenchSurface(compactItemMode: boolean, backgroundWorker = false)}
   {#await import("#lib/MetadataWorkbench.svelte") then { default: MetadataWorkbench }}
-  <MetadataWorkbench scanResult={scanState.scanResult} focusMediaPath={reviewState.metadataFocusPath} workbenchActive={backgroundWorker || (compactItemMode ? reviewState.metadataDialogOpen : appState.page === "metadata")} {compactItemMode} autoLookupPending={reviewState.metadataLookupPending} metadataAutoLookup={appState.appPreferences.metadataAutoLookup} metadataLanguage={appState.appPreferences.metadataLanguage} textBlacklistPatterns={settingsState.settings?.metadata.text_blacklist ?? []} savePosterBesideMedia={appState.appPreferences.savePosterBesideMedia} tmdbCredentialStatus={credentials.tmdbCredentialStatus} tvdbCredentialStatus={credentials.tvdbCredentialStatus} metadataSources={appState.appPreferences.metadataSources} queueSuggestions={reviewState.queueMatchSuggestions} onOpenSettings={openMetadataProviderSettings} onStartMetadataOnly={startMetadataOnlyFromOrganizer} onAutoLookupConsumed={() => reviewState.metadataLookupPending = false} onClaimAutoLookup={claimMetadataLookup} onLookupStatus={(status: MetadataLookupStatus) => {
+  <MetadataWorkbench {backgroundWorker} scanResult={scanState.scanResult} focusMediaPath={reviewState.metadataFocusPath} workbenchActive={backgroundWorker || (compactItemMode ? reviewState.metadataDialogOpen : appState.page === "metadata")} {compactItemMode} autoLookupPending={reviewState.metadataLookupPending} metadataAutoLookup={appState.appPreferences.metadataAutoLookup} metadataLanguage={appState.appPreferences.metadataLanguage} textBlacklistPatterns={settingsState.settings?.metadata.text_blacklist ?? []} savePosterBesideMedia={appState.appPreferences.savePosterBesideMedia} tmdbCredentialStatus={credentials.tmdbCredentialStatus} tvdbCredentialStatus={credentials.tvdbCredentialStatus} metadataSources={appState.appPreferences.metadataSources} queueSuggestions={reviewState.queueMatchSuggestions} onOpenSettings={openMetadataProviderSettings} onStartMetadataOnly={startMetadataOnlyFromOrganizer} onAutoLookupConsumed={() => reviewState.metadataLookupPending = false} onClaimAutoLookup={claimMetadataLookup} onLookupStatus={(status: MetadataLookupStatus) => {
     if (!status.sourceRoot || !workspace.queue.activeRoot || queuePathKey(status.sourceRoot) === queuePathKey(workspace.queue.activeRoot)) {
       reviewState.metadataLookupStatus = status;
       if (status.status !== "searching") void persistQueueMetadataSuggestions();
@@ -405,24 +417,22 @@
   }} onMatchSuggestion={(mediaPath: string, suggestion: QueueMetadataSuggestion) => {
     reviewState.queueMatchSuggestions = { ...reviewState.queueMatchSuggestions, [mediaPath]: suggestion };
     scheduleQueueMetadataSuggestionSave();
-  }} onPathsRenamed={handleQueuePathsRenamed} onRenameState={handleQueueRenameState} bind:selectedMediaPaths={workspace.queue.selectedPaths} bind:movieAssignments={reviewState.queueMovieReviews} bind:seriesAssignments={reviewState.queueSeriesReviews} bind:organizerTemplates={appState.appPreferences.organizerTemplates} onOrganizerTemplatesChange={(templates: OrganizerTemplates) => void persistPreferences({ organizerTemplates: templates })} animationForPath={(path: string) => { const entry = derived.queuedEntries.find((item) => item.path === path); if (!entry) return runUi.fileTuneOverrides[path] === "animation"; return effectiveContentTuneForEntry(entry, reviewState.queueMovieReviews[path] ?? reviewedSeriesForPath(path), settingsForEntry(entry)) === "animation"; }} onAnimationChange={(path: string, animated: boolean) => setFileTuneOverride(path, animated ? "animation" : "none")} />
+  }} onPathsRenamed={handleQueuePathsRenamed} onRenameState={handleQueueRenameState} bind:selectedMediaPaths={() => workspace.queue.selectedPaths, (paths) => chooseSelection(workspace.queue, paths)} bind:movieAssignments={reviewState.queueMovieReviews} bind:seriesAssignments={reviewState.queueSeriesReviews} bind:organizerTemplates={appState.appPreferences.organizerTemplates} onOrganizerTemplatesChange={(templates: OrganizerTemplates) => void persistPreferences({ organizerTemplates: templates })} animationForPath={(path: string) => { const entry = derived.queuedEntries.find((item) => item.path === path); if (!entry) return runUi.fileTuneOverrides[path] === "animation"; return effectiveContentTuneForEntry(entry, reviewState.queueMovieReviews[path] ?? reviewedSeriesForPath(path), settingsForEntry(entry)) === "animation"; }} onAnimationChange={(path: string, animated: boolean) => setFileTuneOverride(path, animated ? "animation" : "none")} />
   {/await}
 {/snippet}
 
-
-
 <div class="app-shell" data-theme={themeAttributes(appState.theme).theme} data-palette={appState.theme} data-instrument={derived.instrumentTheme ? appState.theme : undefined}>
-  <ShellSidebar environment={toolSetup.environment} environmentLoading={toolSetup.environmentLoading} booting={appState.booting} root={appState.root} failedCount={derived.failedRows.length} {navItemActive} {openPage} {browseFolder} {fileName} />
+  <ShellSidebar environment={toolSetup.environment} failedCount={derived.failedRows.length} {navItemActive} {openPage} />
 
   <main class="main-panel">
     <ThemeBackdrop theme={appState.theme} />
-    <ShellHeader page={appState.page} theme={appState.theme} environment={toolSetup.environment} environmentLoading={toolSetup.environmentLoading} booting={appState.booting} setupGapDetail={derived.setupGapDetail} setupGapLabel={derived.setupGapLabel} notice={workspace.notice} updateLabel={setupUpdateSummary(toolSetup.setupUpdates)?.label ?? ""} updateDetail={setupUpdateSummary(toolSetup.setupUpdates)?.detail ?? ""} reviewUpdates={reviewSetup} {applyTheme} {openPage} {openToolchainSettings} {loadEnvironment} dismissNotice={() => (workspace.notice.message = "")} />
+    <ShellHeader page={appState.page} libraryName={appState.root ? fileName(appState.root) : ""} libraryPath={appState.root} {browseFolder} openCommandPalette={() => (runUi.commandPaletteOpen = true)} theme={appState.theme} environment={toolSetup.environment} environmentLoading={toolSetup.environmentLoading} booting={appState.booting} setupGapDetail={derived.setupGapDetail} setupGapLabel={derived.setupGapLabel} notice={workspace.notice} updateLabel={setupUpdateSummary(toolSetup.setupUpdates)?.label ?? ""} updateDetail={setupUpdateSummary(toolSetup.setupUpdates)?.detail ?? ""} reviewUpdates={reviewSetup} {applyTheme} {openPage} {openToolchainSettings} {loadEnvironment} dismissNotice={() => (workspace.notice.message = "")} />
 
     <UpdateBanner blocked={derived.workflowBusy} />
 
     <RunProgress run={workspace.run} encodeMeasured={derived.encodeMeasured} overallRunPercent={derived.overallRunPercent} progressElapsedLabel={derived.progressElapsedLabel} batchCount={runUi.pendingRunBatches.length} batchIndex={runUi.activeRunBatchIndex} {bytes} {duration} {openProgressDetails} {stopAfterCurrent} stopNow={appState.desktopShell && derived.mutatingRun ? () => (runUi.abortConfirmOpen = true) : undefined} />
 
-    <div class="page-wrap" class:page-wrap-library={appState.page === "library" || appState.page === "home"}>
+    <div class={["page-wrap", { "page-wrap-library": appState.page === "library" || appState.page === "home" }]}>
       {#if appState.page === "help"}
         {#await import("#lib/HelpCenter.svelte") then { default: HelpCenter }}
           <HelpCenter />
@@ -437,21 +447,21 @@
       {:else if appState.page === "metadata"}
         <!-- The record workbench is mounted below so scans can look up matches from the queue. -->
       {:else if appState.page === "library" || appState.page === "home"}
-        <LibraryView bind:root={appState.root} bind:recursive={appState.recursive} bind:minimumSizeMib={appState.minimumSizeMib} bind:search={libraryUi.search} bind:mediaPage={libraryUi.mediaPage} bind:mediaPageSize={libraryUi.mediaPageSize} bind:renameDraft={libraryUi.renameDraft} bind:libraryRenameOpen={libraryUi.libraryRenameOpen} bind:libraryRenameDialog={libraryUi.libraryRenameDialog} bind:moviePatternField={libraryUi.moviePatternField} bind:episodePatternField={libraryUi.episodePatternField} bind:libraryRenameError={libraryUi.libraryRenameError} {workspace} mode={runUi.mode} desktopShell={appState.desktopShell} workflowBusy={derived.workflowBusy} scanning={scanState.scanning} scanProgress={scanState.scanProgress} scanResult={scanState.scanResult} modeToolsReady={derived.modeToolsReady} libraryDropActive={libraryUi.libraryDropActive} analysisErrors={derived.analysisErrors} runReviewEntries={derived.runReviewEntries} unresolvedSelectedPaths={derived.unresolvedSelectedPaths} selectionHasNoRunnableFiles={derived.selectionHasNoRunnableFiles} selectedRunEntries={derived.selectedRunEntries} staleSelectedEntries={derived.staleSelectedEntries} staleRunSources={derived.staleRunSources} libraryPosterCards={derived.libraryPosterCards} selectedVisibleCount={derived.selectedVisibleCount} queueSelectionCount={derived.queueSelectionCount} libraryLookupMessage={derived.libraryLookupMessage} metadataLookupStatus={reviewState.metadataLookupStatus} libraryCrumbs={derived.libraryCrumbs} libraryBrowse={libraryUi.libraryBrowse} visibleEntries={derived.visibleEntries} mediaPageCount={derived.mediaPageCount} mediaPageFirst={derived.mediaPageFirst} mediaPageLast={derived.mediaPageLast} libraryRenameBusy={libraryUi.libraryRenameBusy} {libraryRenameEntries} {libraryRenameShape} {libraryRenameNote} {fileName} {queueRunStateForPath} {persistPreferences} {browseFolder} {browseFile} {analyzeFolder} {openPage} {openInterruptedRecovery} {refreshQueueSource} {scanQueueSource} {activateQueueSource} {removeQueueSource} {cancelScan} {reorderQueueSources} {moveQueueSource} {removeQueueEntry} {reorderQueueFiles} {moveQueueFile} {restoreExcludedQueueFiles} {reviewCurrentBrowse} {observeQueueArtwork} {setPathsAnimated} {openLibraryPoster} {openFileLocation} {openLibraryReview} {openRunSettingsEditor} {chooseLibraryTask} {chooseFileOutput} {clearFileOutput} {setVisibleSelection} {insertRenameToken} {resetRenamePattern} {applyLibraryRename} toggleSelect={(paths: string[], selected: boolean) => { workspace.queue.selectedPaths = selectQueuePaths(workspace.queue.selectedPaths, paths, selected); }} keepReadyFiles={() => workspace.queue.selectedPaths = workspace.queue.selectedPaths.filter((path) => derived.selectedRunEntries.some((entry) => entry.path === path))} />
+        <LibraryView bind:root={appState.root} bind:recursive={appState.recursive} bind:minimumSizeMib={appState.minimumSizeMib} bind:search={libraryUi.search} bind:filter={libraryUi.filter} bind:sort={libraryUi.sort} filterCounts={derived.libraryFilterCounts} pagedTotal={derived.pagedTotal} bind:mediaPage={libraryUi.mediaPage} bind:mediaPageSize={libraryUi.mediaPageSize} bind:renameDraft={libraryUi.renameDraft} bind:libraryRenameOpen={libraryUi.libraryRenameOpen} bind:libraryRenameDialog={libraryUi.libraryRenameDialog} bind:moviePatternField={libraryUi.moviePatternField} bind:episodePatternField={libraryUi.episodePatternField} bind:libraryRenameError={libraryUi.libraryRenameError} {workspace} mode={runUi.mode} desktopShell={appState.desktopShell} workflowBusy={derived.workflowBusy} scanning={scanState.scanning} scanProgress={scanState.scanProgress} scanResult={scanState.scanResult} modeToolsReady={derived.modeToolsReady} libraryDropActive={libraryUi.libraryDropActive} analysisErrors={derived.analysisErrors} runReviewEntries={derived.runReviewEntries} unresolvedSelectedPaths={derived.unresolvedSelectedPaths} selectionHasNoRunnableFiles={derived.selectionHasNoRunnableFiles} selectedRunEntries={derived.selectedRunEntries} staleSelectedEntries={derived.staleSelectedEntries} staleRunSources={derived.staleRunSources} libraryPosterCards={derived.libraryPosterCards} selectedVisibleCount={derived.selectedVisibleCount} queueSelectionCount={derived.queueSelectionCount} libraryLookupMessage={derived.libraryLookupMessage} metadataLookupStatus={reviewState.metadataLookupStatus} libraryCrumbs={derived.libraryCrumbs} libraryBrowse={libraryUi.libraryBrowse} visibleEntries={derived.visibleEntries} mediaPageCount={derived.mediaPageCount} mediaPageFirst={derived.mediaPageFirst} mediaPageLast={derived.mediaPageLast} libraryRenameBusy={libraryUi.libraryRenameBusy} {libraryRenameEntries} {libraryRenameShape} {libraryRenameNote} {fileName} {queueRunStateForPath} {persistPreferences} {browseFolder} {browseFile} {analyzeFolder} {openPage} {openInterruptedRecovery} {refreshQueueSource} {scanQueueSource} {activateQueueSource} {removeQueueSource} {cancelScan} {reorderQueueSources} {moveQueueSource} {removeQueueEntries} {reorderQueueFiles} {moveQueueFile} {restoreExcludedQueueFiles} {reviewCurrentBrowse} {observeQueueArtwork} {setPathsAnimated} {openLibraryPoster} {openFileLocation} {openLibraryReview} {openRunSettingsEditor} {chooseLibraryTask} {chooseFileOutput} {clearFileOutput} {setVisibleSelection} {insertRenameToken} {resetRenamePattern} {applyLibraryRename} toggleSelect={(paths: string[], selected: boolean) => chooseSelection(workspace.queue, selectQueuePaths(workspace.queue.selectedPaths, paths, selected))} {keepReadyFiles} selectionLost={derived.selectionLost} {useWholeQueue} />
 
       {:else if appState.page === "youtube"}
         {#await import("#lib/YouTubePreparation.svelte") then { default: YouTubePreparation }}
-        <YouTubePreparation queue={workspace.queue} run={workspace.run} bind:root={appState.root} bind:recursive={appState.recursive} bind:minimumSizeMib={appState.minimumSizeMib} bind:youtubeResolution={youtubeState.youtubeResolution} bind:youtubeQualityMode={youtubeState.youtubeQualityMode} bind:youtubeSourceMultiplier={youtubeState.youtubeSourceMultiplier} bind:youtubeMode={youtubeState.youtubeMode} bind:youtubeSdrCodec={youtubeState.youtubeSdrCodec} bind:youtubePreset={youtubeState.youtubePreset} bind:youtubeShrink={youtubeState.youtubeShrink} bind:youtubeQualityCheck={youtubeState.youtubeQualityCheck} bind:youtubeOutputDir={youtubeState.youtubeOutputDir} bind:search={libraryUi.search} bind:mediaPage={libraryUi.mediaPage} scanResult={scanState.scanResult} scanProgress={scanState.scanProgress} scanning={scanState.scanning} workflowBusy={derived.workflowBusy} desktopShell={appState.desktopShell} youtubeEstimateSummary={derived.youtubeEstimateSummary} analysisErrors={derived.analysisErrors} toolsRequiredEntries={derived.toolsRequiredEntries} selectedRunEntries={derived.selectedRunEntries} visibleEntries={derived.visibleEntries} selectedVisibleCount={derived.selectedVisibleCount} selectedFilteredCount={derived.selectedFilteredCount} mediaPageSize={libraryUi.mediaPageSize} selectedRunInputBytes={derived.selectedRunInputBytes} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} modeToolsReady={derived.modeToolsReady} canStart={derived.canStart} progressElapsedLabel={derived.progressElapsedLabel} {bytes} {fileName} {persistPreferences} {browseFolder} {browseFile} {analyzeFolder} {chooseYoutubeOutput} {openPage} {setFilteredSelection} {stopAfterCurrent} stopNow={() => (runUi.abortConfirmOpen = true)} {beginRun} onCancelScan={cancelScan}>
-          {#snippet mediaTable()}<MediaTable entries={derived.currentPageEntries} currentPageEntries={derived.currentPageEntries} onOpenLibrary={() => {}} bind:visibleSelectAllCheckbox={libraryUi.visibleSelectAllCheckbox} bind:mediaPage={libraryUi.mediaPage} bind:mediaPageSize={libraryUi.mediaPageSize} {workspace} page={appState.page} mode={runUi.mode} appPreferences={appState.appPreferences} desktopShell={appState.desktopShell} scanning={scanState.scanning} workflowBusy={derived.workflowBusy} settings={settingsState.settings} fileTuneOverrides={runUi.fileTuneOverrides} queueArtworkPreviewBusy={artwork.queueArtworkPreviewBusy} queueArtworkPreviewErrors={artwork.queueArtworkPreviewErrors} queueArtworkPreviews={artwork.queueArtworkPreviews} queueMatchSuggestions={reviewState.queueMatchSuggestions} queueMovieReviews={reviewState.queueMovieReviews} queueRunLogs={libraryUi.queueRunLogs} search={libraryUi.search} selectedVisibleCount={derived.selectedVisibleCount} visibleEntries={derived.visibleEntries} mediaPageCount={derived.mediaPageCount} mediaPageFirst={derived.mediaPageFirst} mediaPageLast={derived.mediaPageLast} youtubeHdr10plusHelperReady={derived.youtubeHdr10plusHelperReady} {chooseFileOutput} {clearFileOutput} {effectiveContentTuneForEntry} {formatMetadataValue} {hasHdr10plusSignal} {loadQueueRunDiagnostics} {metadataSuggestsAnimation} {observeQueueArtwork} {openMetadataForEntry} {openQueueRunReport} {prepareQueueEntryForRetry} {profileSummary} {queueRunStateForPath} {resourceForecastFor} {reviewedSeriesForPath} {selectedStreamIndices} {selectedTrackCount} {setFileStreamSelected} {setFileTuneOverride} {setVisibleSelection} {setYoutubeHdr10plusLossAccepted} {settingsForEntry} {skipQueueEntry} {statusLabel} {streamIsSelectable} {youtubeEstimateFor} {youtubeHdr10plusConsentMessage} {youtubeHdr10plusLossAccepted} toggleEntrySelection={(path: string, selected: boolean) => { workspace.queue.selectedPaths = selected ? [...new Set([...workspace.queue.selectedPaths, path])] : workspace.queue.selectedPaths.filter((item) => item !== path); }} />{/snippet}
+        <YouTubePreparation selectionLost={derived.selectionLost} {useWholeQueue} queue={workspace.queue} run={workspace.run} bind:root={appState.root} bind:recursive={appState.recursive} bind:minimumSizeMib={appState.minimumSizeMib} bind:youtubeResolution={youtubeState.youtubeResolution} bind:youtubeQualityMode={youtubeState.youtubeQualityMode} bind:youtubeSourceMultiplier={youtubeState.youtubeSourceMultiplier} bind:youtubeMode={youtubeState.youtubeMode} bind:youtubeSdrCodec={youtubeState.youtubeSdrCodec} bind:youtubePreset={youtubeState.youtubePreset} bind:youtubeShrink={youtubeState.youtubeShrink} bind:youtubeQualityCheck={youtubeState.youtubeQualityCheck} bind:youtubeOutputDir={youtubeState.youtubeOutputDir} bind:search={libraryUi.search} bind:mediaPage={libraryUi.mediaPage} scanResult={scanState.scanResult} scanProgress={scanState.scanProgress} scanning={scanState.scanning} workflowBusy={derived.workflowBusy} desktopShell={appState.desktopShell} youtubeEstimateSummary={derived.youtubeEstimateSummary} analysisErrors={derived.analysisErrors} toolsRequiredEntries={derived.toolsRequiredEntries} selectedRunEntries={derived.selectedRunEntries} visibleEntries={derived.visibleEntries} selectedVisibleCount={derived.selectedVisibleCount} selectedFilteredCount={derived.selectedFilteredCount} mediaPageSize={libraryUi.mediaPageSize} selectedRunInputBytes={derived.selectedRunInputBytes} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} modeToolsReady={derived.modeToolsReady} canStart={derived.canStart} progressElapsedLabel={derived.progressElapsedLabel} {bytes} {fileName} {persistPreferences} {browseFolder} {browseFile} {analyzeFolder} {chooseYoutubeOutput} {openPage} {setFilteredSelection} {stopAfterCurrent} stopNow={() => (runUi.abortConfirmOpen = true)} {beginRun} onCancelScan={cancelScan}>
+          {#snippet mediaTable()}<MediaTable entries={derived.currentPageEntries} currentPageEntries={derived.currentPageEntries} onOpenLibrary={() => {}} bind:visibleSelectAllCheckbox={libraryUi.visibleSelectAllCheckbox} bind:mediaPage={libraryUi.mediaPage} bind:mediaPageSize={libraryUi.mediaPageSize} {workspace} page={appState.page} mode={runUi.mode} appPreferences={appState.appPreferences} desktopShell={appState.desktopShell} scanning={scanState.scanning} workflowBusy={derived.workflowBusy} settings={settingsState.settings} fileTuneOverrides={runUi.fileTuneOverrides} queueArtworkPreviewBusy={artwork.queueArtworkPreviewBusy} queueArtworkPreviewErrors={artwork.queueArtworkPreviewErrors} queueArtworkPreviews={artwork.queueArtworkPreviews} queueMatchSuggestions={reviewState.queueMatchSuggestions} queueMovieReviews={reviewState.queueMovieReviews} queueRunLogs={libraryUi.queueRunLogs} search={libraryUi.search} selectedVisibleCount={derived.selectedVisibleCount} visibleEntries={derived.visibleEntries} mediaPageCount={derived.mediaPageCount} mediaPageFirst={derived.mediaPageFirst} mediaPageLast={derived.mediaPageLast} youtubeHdr10plusHelperReady={derived.youtubeHdr10plusHelperReady} {chooseFileOutput} {clearFileOutput} {effectiveContentTuneForEntry} {formatMetadataValue} {hasHdr10plusSignal} {loadQueueRunDiagnostics} {metadataSuggestsAnimation} {observeQueueArtwork} {openMetadataForEntry} {openQueueRunReport} {prepareQueueEntryForRetry} {profileSummary} {queueRunStateForPath} {resourceForecastFor} {reviewedSeriesForPath} {selectedStreamIndices} {selectedTrackCount} {setFileStreamSelected} {setFileTuneOverride} {setVisibleSelection} {setYoutubeHdr10plusLossAccepted} {settingsForEntry} {skipQueueEntry} {statusLabel} {streamIsSelectable} {youtubeEstimateFor} {youtubeHdr10plusConsentMessage} {youtubeHdr10plusLossAccepted} toggleEntrySelection={(path: string, selected: boolean) => chooseSelection(workspace.queue, selectQueuePaths(workspace.queue.selectedPaths, [path], selected))} />{/snippet}
         </YouTubePreparation>
         {/await}
 
       {:else if appState.page === "run"}
-        <RunView bind:mode={runUi.mode} bind:integrityLevel={runUi.integrityLevel} bind:stopOnError={runUi.stopOnError} bind:settings={settingsState.settings} bind:runLaunchButton={runUi.runLaunchButton} {workspace} appPreferences={appState.appPreferences} preferenceStorage={appState.preferenceStorage} environment={toolSetup.environment} desktopShell={appState.desktopShell} workflowBusy={derived.workflowBusy} mutatingRun={derived.mutatingRun} canStart={derived.canStart} modeToolsReady={derived.modeToolsReady} scanResult={scanState.scanResult} root={appState.root} settingsChanged={derived.settingsChanged} settingsPath={settingsState.settingsPath} settingsSources={settingsState.settingsSources} forecastOutdated={derived.forecastOutdated} fileSettingsOverrides={runUi.fileSettingsOverrides} runBatches={derived.runBatches} runPlanPreviewByRoot={derived.runPlanPreviewByRoot} selectedRunEntries={derived.selectedRunEntries} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} selectedRunInputBytes={derived.selectedRunInputBytes} selectionInOtherSources={derived.selectionInOtherSources} unresolvedSelectedPaths={derived.unresolvedSelectedPaths} staleSelectedEntries={derived.staleSelectedEntries} staleRunSources={derived.staleRunSources} progressElapsedLabel={derived.progressElapsedLabel} {bytes} {fileName} {openPage} {beginRun} {stopAfterCurrent} onStopNow={() => (runUi.abortConfirmOpen = true)} keepReadyFiles={() => workspace.queue.selectedPaths = workspace.queue.selectedPaths.filter((path) => derived.selectedRunEntries.some((entry) => entry.path === path))} {chooseRebuildOutput} {persistPreferences} {openRunSettingsEditor} {clearRunSettingsOverride} {runEntriesForFolder} {runOverrideSummary} {refreshQueueSource} {loadSettings} {resetSettings} {saveSettings} />
+        <RunView bind:mode={runUi.mode} bind:integrityLevel={runUi.integrityLevel} bind:stopOnError={runUi.stopOnError} bind:settings={settingsState.settings} bind:runLaunchButton={runUi.runLaunchButton} {workspace} appPreferences={appState.appPreferences} preferenceStorage={appState.preferenceStorage} environment={toolSetup.environment} desktopShell={appState.desktopShell} workflowBusy={derived.workflowBusy} mutatingRun={derived.mutatingRun} canStart={derived.canStart} modeToolsReady={derived.modeToolsReady} scanResult={scanState.scanResult} root={appState.root} settingsChanged={derived.settingsChanged} settingsPath={settingsState.settingsPath} settingsSources={settingsState.settingsSources} forecastOutdated={derived.forecastOutdated} fileSettingsOverrides={runUi.fileSettingsOverrides} runBatches={derived.runBatches} runPlanPreviewByRoot={derived.runPlanPreviewByRoot} selectedRunEntries={derived.selectedRunEntries} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} selectedRunInputBytes={derived.selectedRunInputBytes} selectionInOtherSources={derived.selectionInOtherSources} unresolvedSelectedPaths={derived.unresolvedSelectedPaths} staleSelectedEntries={derived.staleSelectedEntries} staleRunSources={derived.staleRunSources} progressElapsedLabel={derived.progressElapsedLabel} {bytes} {fileName} {openPage} {beginRun} {stopAfterCurrent} onStopNow={() => (runUi.abortConfirmOpen = true)} {keepReadyFiles} selectionLost={derived.selectionLost} {useWholeQueue} {chooseRebuildOutput} {persistPreferences} {openRunSettingsEditor} {clearRunSettingsOverride} {runEntriesForFolder} {runOverrideSummary} {refreshQueueSource} {loadSettings} {resetSettings} {saveSettings} />
 
       {:else if appState.page === "reports"}
         {#await import("#lib/ReportBrowser.svelte") then { default: ReportBrowser }}
-        <ReportBrowser repairId={toolSetup.repairId} reportDeleteBusy={reportsState.reportDeleteBusy} bind:reportDeleteConfirm={reportsState.reportDeleteConfirm} failedRows={derived.failedRows} {loadReports} {deleteReportHistory} reports={reportsState.reports} activeReport={derived.activeReport} logLoading={reportsState.logLoading} selectedLog={reportsState.selectedLog} {fileName} {bytes} {isFailure} {isSuccess} {outcomeLabel} {chooseReport} {openLog} {copyLog} {openPage} hasScan={Boolean(scanState.scanResult)} />
+        <ReportBrowser spaceTotals={derived.spaceTotals} repairId={toolSetup.repairId} reportDeleteBusy={reportsState.reportDeleteBusy} bind:reportDeleteConfirm={reportsState.reportDeleteConfirm} failedRows={derived.failedRows} {loadReports} {deleteReportHistory} reports={reportsState.reports} activeReport={derived.activeReport} logLoading={reportsState.logLoading} selectedLog={reportsState.selectedLog} {fileName} {bytes} {isFailure} {isSuccess} {outcomeLabel} {chooseReport} {openLog} {copyLog} {openPage} hasScan={Boolean(scanState.scanResult)} />
         {/await}
 
       {/if}
@@ -468,11 +478,13 @@
 
       <MetadataReviewDialog open={reviewState.metadataDialogOpen} bind:metadataDialogElement={reviewState.metadataDialogElement} metadataWorkbenchSurface={MetadataWorkbenchSurface} scanResult={scanState.scanResult} metadataFocusPath={reviewState.metadataFocusPath} libraryTvReview={reviewState.libraryTvReview} appPreferences={appState.appPreferences} settings={settingsState.settings} queueMovieReviews={reviewState.queueMovieReviews} queueSeriesReviews={reviewState.queueSeriesReviews} queueMatchSuggestions={reviewState.queueMatchSuggestions} {reviewedSeriesForPath} {seriesReviewStorageKey} {seriesGroupForRoot} {episodeDraft} {tvReviewHeading} {tvReviewPaths} {animationSelection} {activeReviewPosterPath} {displayPosterUrl} {reviewPosterChoices} {sharedCommentFor} {reviewMediaEntries} {reviewLocationPath} {mediaInfoLine} {formatMetadataValue} {patchTvField} {setReviewComment} {selectReviewPoster} {chooseReviewImage} {setPathsAnimated} {setMovieComment} {openFileLocation} {openFullMetadataOrganizer} onClose={() => { reviewState.metadataDialogOpen = false; reviewState.libraryTvReview = null; }} />
 
-      <footer class="page-footer"><span><ShieldCheck size={14} /> Local processing · Originals protected</span><span>HEVC Rebuild Studio <i>•</i> Cross-platform desktop</span></footer>
     </div>
+    <ShellStatusBar engineReady={Boolean(toolSetup.environment?.ready)} engineChecking={toolSetup.environmentLoading || appState.booting} engineDetail={derived.setupGapDetail} queuedCount={derived.queuedEntries.length} selectedCount={derived.queueSelectionCount} sizeLabel={derived.selectedRunInputBytes ? bytes(derived.selectedRunInputBytes) : ""} activity={workspace.run.progress ? `${workspace.run.progress.phase} · ${workspace.run.progress.fileName}` : scanState.scanning ? "Scanning media…" : derived.libraryLookupMessage} openToolSettings={openToolchainSettings} />
   </main>
 
-<OutputPreviewDialog open={runUi.outputPreviewOpen} bind:fullAck={runUi.fullAck} outputPreview={runUi.outputPreview} outputPreviewBusy={runUi.outputPreviewBusy} canStart={derived.canStart} runLaunchButton={runUi.runLaunchButton} runBatches={derived.runBatches} selectedRunEntries={derived.selectedRunEntries} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} selectedRunDiskBudget={derived.selectedRunDiskBudget} selectedRunFreeBytes={derived.selectedRunFreeBytes} onClose={() => (runUi.outputPreviewOpen = false)} adjustOutputFolders={() => { runUi.outputPreviewOpen = false; openPage("run"); }} onConfirm={confirmOutputPreview} />
+<CommandPalette open={runUi.commandPaletteOpen} commands={runUi.commandPaletteOpen ? paletteCommands() : []} onClose={() => (runUi.commandPaletteOpen = false)} />
+
+<OutputPreviewDialog sizeForecast={derived.sizeForecast} selectedInputBytes={derived.selectedRunInputBytes} open={runUi.outputPreviewOpen} bind:fullAck={runUi.fullAck} outputPreview={runUi.outputPreview} outputPreviewBusy={runUi.outputPreviewBusy} canStart={derived.canStart} runLaunchButton={runUi.runLaunchButton} runBatches={derived.runBatches} selectedRunEntries={derived.selectedRunEntries} selectedMediaPathsForRun={derived.selectedMediaPathsForRun} selectedRunDiskBudget={derived.selectedRunDiskBudget} selectedRunFreeBytes={derived.selectedRunFreeBytes} onClose={() => (runUi.outputPreviewOpen = false)} adjustOutputFolders={() => { runUi.outputPreviewOpen = false; openPage("run"); }} onConfirm={confirmOutputPreview} />
 
 <StopNowDialog open={runUi.abortConfirmOpen} {workspace} onClose={() => (runUi.abortConfirmOpen = false)} onConfirm={() => void confirmStopNow()} />
 

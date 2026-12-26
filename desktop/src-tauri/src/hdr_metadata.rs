@@ -197,10 +197,9 @@ pub(crate) fn hdr10plus_preservation_mode(x265_hdr10plus: bool) -> &'static str 
     }
 }
 
-/// Demux every encoded video, inject HDR10+ JSON where provided, and remux all
-/// video bitstreams back with mkvmerge so secondary tracks are not dropped.
-/// `video_jsons` is ordered by output video ordinal: `Some(json)` injects,
-/// `None` keeps the demuxed encode as-is.
+/// Demux each video that has HDR10+ JSON, inject it, and remux with mkvmerge. Videos without
+/// JSON (including copied ones that are not HEVC) are taken from the file itself, unchanged and
+/// in their original position. `video_jsons` is ordered by output video ordinal.
 pub(crate) fn apply_hdr10plus_injections_to_matroska(
     ffmpeg: &str,
     mkvmerge: &str,
@@ -238,15 +237,14 @@ pub(crate) fn apply_hdr10plus_injections_to_matroska(
     let mut hevc_inputs = Vec::with_capacity(video_jsons.len());
     let mut cleanup = Vec::new();
     for &(ordinal, json) in video_jsons {
+        let Some(metadata_json) = json else {
+            continue;
+        };
         let stem = format!("hdr10plus-inject-v{ordinal}.{token}");
         let raw_hevc = work_dir.join(format!("{stem}.hevc"));
-        let final_hevc = if json.is_some() {
-            work_dir.join(format!("{stem}.injected.hevc"))
-        } else {
-            raw_hevc.clone()
-        };
+        let final_hevc = work_dir.join(format!("{stem}.injected.hevc"));
         for path in [&raw_hevc, &final_hevc] {
-            if path.exists() && (json.is_some() || path != &raw_hevc) {
+            if path.exists() {
                 return Err(format!(
                     "HDR10+ remux refused to overwrite existing work file {}",
                     path.display()
@@ -280,27 +278,23 @@ pub(crate) fn apply_hdr10plus_injections_to_matroska(
             ));
         }
         cleanup.push(raw_hevc.clone());
-
-        if let Some(metadata_json) = json {
-            if final_hevc.exists() {
-                let _ = fs::remove_file(&raw_hevc);
-                return Err(format!(
-                    "HDR10+ remux refused to overwrite existing work file {}",
-                    final_hevc.display()
-                ));
-            }
-            inject_hdr10plus(hdr10plus_tool, &raw_hevc, metadata_json, &final_hevc)?;
-            cleanup.push(final_hevc.clone());
-        }
+        inject_hdr10plus(hdr10plus_tool, &raw_hevc, metadata_json, &final_hevc)?;
+        cleanup.push(final_hevc.clone());
         hevc_inputs.push(final_hevc);
     }
 
+    let selection = remux_video_selection(video_jsons);
     let mut remux = Command::new(mkvmerge);
     remux.args(["-o"]).arg(&remuxed);
+    remux.args(["--track-order", &selection.track_order]);
     for hevc in &hevc_inputs {
         remux.arg(hevc);
     }
-    remux.args(["--no-video"]).arg(matroska);
+    match &selection.kept_tracks {
+        Some(tracks) => remux.args(["--video-tracks", tracks]),
+        None => remux.arg("--no-video"),
+    };
+    remux.arg(matroska);
     let remux = remux
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -333,6 +327,38 @@ pub(crate) fn apply_hdr10plus_injections_to_matroska(
         let _ = fs::remove_file(path);
     }
     Ok(())
+}
+
+struct RemuxVideoSelection {
+    /// mkvmerge `--track-order`: injected videos come from their own input files, the rest from
+    /// the Matroska file, which is the last input. Videos lead that file, so a video's ordinal is
+    /// its track id.
+    track_order: String,
+    /// Track ids to keep from the Matroska file, or `None` when every video was injected.
+    kept_tracks: Option<String>,
+}
+
+fn remux_video_selection(video_jsons: &[(usize, Option<&Path>)]) -> RemuxVideoSelection {
+    let matroska_input = video_jsons
+        .iter()
+        .filter(|(_, json)| json.is_some())
+        .count();
+    let mut injected = 0usize;
+    let mut order = Vec::with_capacity(video_jsons.len());
+    let mut kept = Vec::new();
+    for (ordinal, json) in video_jsons {
+        if json.is_some() {
+            order.push(format!("{injected}:0"));
+            injected += 1;
+        } else {
+            order.push(format!("{matroska_input}:{ordinal}"));
+            kept.push(ordinal.to_string());
+        }
+    }
+    RemuxVideoSelection {
+        track_order: order.join(","),
+        kept_tracks: (!kept.is_empty()).then(|| kept.join(",")),
+    }
 }
 
 /// Inject HDR10+ into one video ordinal of an MP4 (YouTube temp outputs).
@@ -1047,6 +1073,17 @@ mod tests {
     fn hdr10plus_preservation_mode_prefers_encode_time_when_x265_supports_it() {
         assert_eq!(hdr10plus_preservation_mode(true), "encode-time");
         assert_eq!(hdr10plus_preservation_mode(false), "post-inject");
+    }
+
+    #[test]
+    fn hdr10plus_remux_keeps_uninjected_videos_in_their_place() {
+        let json = Path::new("a.json");
+        let only = remux_video_selection(&[(0, Some(json))]);
+        assert_eq!(only.track_order, "0:0");
+        assert_eq!(only.kept_tracks, None);
+        let mixed = remux_video_selection(&[(0, None), (1, Some(json)), (2, None)]);
+        assert_eq!(mixed.track_order, "1:0,0:0,1:2");
+        assert_eq!(mixed.kept_tracks.as_deref(), Some("0,2"));
     }
 
     #[test]

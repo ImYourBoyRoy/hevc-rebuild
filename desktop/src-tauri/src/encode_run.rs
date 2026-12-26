@@ -13,7 +13,7 @@
 //! Notes: the guard policy is the shared `runtime_guard` policy (memory reserve,
 //! swap pressure, disk reserve, projected output size).
 
-use crate::process_output::{kill_owned_group, spawn_owned};
+use crate::process_output::{kill_owned_group, spawn_tied};
 use crate::resource_monitor::RuntimeResourceSnapshot;
 use crate::runtime_guard::{GuardObservation, LiveGuard};
 use serde_json::{json, Map, Value};
@@ -341,7 +341,7 @@ pub(crate) fn run_encode(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let mut child = spawn_owned(&mut command).map_err(|error| {
+    let mut child = spawn_tied(&mut command).map_err(|error| {
         EncodeFailure::failed(format!("Could not start FFmpeg: {error}"), Map::new())
     })?;
     let pid = child.id();
@@ -443,12 +443,12 @@ pub(crate) fn run_encode(
         }
         return Ok(resources);
     }
-    let stop_requested = spec.stop_file.is_some_and(crate::stop_control::requested);
-    // An abort writes the stop marker before terminating the owned process
+    let aborted = spec.stop_file.is_some_and(crate::stop_control::aborted);
+    // An abort writes the abort marker before terminating the owned process
     // tree. Unix reports that as a signal; Windows taskkill reports an exit
     // code. The marker distinguishes either operator action from an unrelated
-    // crash or system kill.
-    if stop_requested {
+    // crash or system kill; a safe stop never explains a failed encode.
+    if aborted {
         return Err(EncodeFailure::Interrupted { resources });
     }
     if killed_by_signal(&status) {
@@ -601,6 +601,14 @@ mod tests {
         ));
         let token = crate::stop_control::StopToken::new().unwrap();
         crate::stop_control::request(token.path()).unwrap();
+        assert!(
+            matches!(
+                run_encode(&spec(Some(token.path())), |_| {}, |_| {}),
+                Err(EncodeFailure::Failed { .. })
+            ),
+            "a pending safe stop must not hide a crashed encode"
+        );
+        crate::stop_control::request_abort(token.path()).unwrap();
         assert!(matches!(
             run_encode(&spec(Some(token.path())), |_| {}, |_| {}),
             Err(EncodeFailure::Interrupted { .. })

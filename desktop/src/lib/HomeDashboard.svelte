@@ -104,7 +104,6 @@
 
 <section class="page-heading home-heading">
   <div>
-    <div class="eyebrow">WORKSPACE</div>
     <h1>Home</h1>
     <p>{intro}</p>
   </div>
@@ -116,14 +115,14 @@
 
 <div class="home-layout">
   <div class="home-actions">
-    <article class="home-action" class:home-action-primary={focus === "add" || focus === "library"}>
+    <article class={["home-action", { "home-action-primary": focus === "add" || focus === "library" }]}>
       <p class="home-kicker">Library</p>
       <h2>{hasMedia ? "Review the library" : "Add media"}</h2>
       <p>{hasMedia ? "Posters, titles, and the proposed filename are on the library cards." : "Scan a folder or files into one queue. Posters and titles appear as each file is matched."}</p>
       {#if hasMedia && queueLine}<p class="home-queue">{queueLine}</p>{/if}
       <div class="home-action-buttons">
         {#if hasMedia}
-          <button class="button" class:primary={focus === "library"} class:secondary={focus !== "library"} type="button" onclick={() => onOpen("library")}>Open library</button>
+          <button class={["button", { primary: focus === "library", secondary: focus !== "library" }]} type="button" onclick={() => onOpen("library")}>Open library</button>
           <button class="button secondary" type="button" onclick={onAddFolder}>Add folder</button>
         {:else}
           <button class="button primary" type="button" onclick={onAddFolder}>Add folder</button>
@@ -141,13 +140,13 @@
       </div>
     </article>
 
-    <article class="home-action" class:home-action-primary={focus === "run"}>
+    <article class={["home-action", { "home-action-primary": focus === "run" }]}>
       <p class="home-kicker">Rebuild</p>
       <h2>Write metadata or rebuild</h2>
       <p>Metadata-only keeps the video. A full rebuild encodes it to HEVC after validation.</p>
       {#if activityLabel}<p class="home-queue">{activityLabel}</p>{/if}
       <div class="home-action-buttons">
-        <button class="button" class:primary={focus === "run"} class:secondary={focus !== "run"} type="button" onclick={() => onOpen("run")}>Open run setup</button>
+        <button class={["button", { primary: focus === "run", secondary: focus !== "run" }]} type="button" onclick={() => onOpen("run")}>Open run setup</button>
       </div>
     </article>
 
@@ -185,7 +184,7 @@
     {#if checksOpen && checks.length}
       <ul class="home-checks">
         {#each checks as check (check.key)}
-          <li class="home-check" class:home-check-missing={check.required && !check.available}>
+          <li class={["home-check", { "home-check-missing": check.required && !check.available }]}>
             <span class="home-mark" aria-hidden="true">{#if check.available}<Check size={14} />{:else}<X size={14} />{/if}</span>
             <strong>{check.label}</strong>
             <small>{checkDetail(check)}</small>

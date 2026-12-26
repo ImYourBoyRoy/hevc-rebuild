@@ -15,6 +15,7 @@
   --dos-yellow: #ffff55;
   --dos-font: "Perfect DOS VGA 437", "Px437 IBM VGA 9x16", "Ubuntu Mono", "DejaVu Sans Mono", "Cascadia Mono", ui-monospace, monospace;
   --theme-page: #0000aa;
+  --shell-chrome-text: #000000; --shell-chrome-muted: #000000; --shell-field: #ffffff; --shell-field-line: #000000; --shell-hover: #ffffff; --shell-status-fill: #aaaaaa;
   --q-frame: #55ffff; --q-frame-bg: #0000aa; --q-row-line: #4a4ae0; --q-row-hover: #0000cc; --q-row-active: #000088; --q-accent: #ffff55; --q-muted: #a0a0ff; --q-radius: 0px;
   --q-head-bg: #aaaaaa; --q-head-fg: #000000; --q-border-width: 3px; --q-border-style: double; --q-ok: #55ff55; --q-warn: #ffff55; --q-bad: #ffb0b0;
   --theme-surface: #0000aa;
@@ -79,27 +80,22 @@ html[data-palette="dos"], html[data-palette="dos"] body { background: #0000aa; }
 
 /* The menu bar: gray with black text, like DOS Edit. */
 .app-shell[data-palette="dos"] .topbar { background: #aaaaaa; color: #000; border-bottom: 2px solid #000; backdrop-filter: none; }
-.app-shell[data-palette="dos"] .topbar :is(.breadcrumbs, .breadcrumbs strong, .breadcrumbs span, .appearance-label, .theme-control) { color: #000; font-weight: 700; }
-.app-shell[data-palette="dos"] .topbar .breadcrumbs svg { color: #000; }
+.app-shell[data-palette="dos"] :is(.topbar, .status-bar) { color: #000; font-weight: 700; }
+.app-shell[data-palette="dos"] .status-bar { border-top: 2px solid #000; }
+.app-shell[data-palette="dos"] .status-bar .connection-dot.green { background: #006600; }
 .app-shell[data-palette="dos"] .theme-control { background: transparent; border: 0; }
-.app-shell[data-palette="dos"] .topbar :is(select, .theme-control select) { background: #000; color: #55ffff; border: 2px solid #000; }
-.app-shell[data-palette="dos"] .topbar .status-pill.good { background: #000; color: #55ff55; border: 2px solid #000; }
-.app-shell[data-palette="dos"] .topbar .status-pill.good .status-dot { background: #55ff55; box-shadow: none; animation: none; }
 .app-shell[data-palette="dos"] .topbar .status-pill.warning { background: #ffff55; color: #000; border: 2px solid #000; }
 
 /* The sidebar: a deep-blue list box with a double cyan edge. */
 .app-shell[data-palette="dos"] .sidebar { background: #000088; border-right: 4px double #55ffff; }
 .app-shell[data-palette="dos"] .brand-mark { color: #000; background: #ffff55; border: 2px solid #fff; box-shadow: 3px 3px 0 #000; }
 .app-shell[data-palette="dos"] .brand-name { color: #fff; letter-spacing: .06em; }
-.app-shell[data-palette="dos"] :is(.workspace-label, .sidebar .workspace-label) { color: #ffff55; letter-spacing: .12em; }
+.app-shell[data-palette="dos"] { color: #ffff55; letter-spacing: .12em; }
 html[data-palette="dos"] .app-shell[data-palette="dos"] .nav-item { color: #d0d0d0; background: transparent; box-shadow: none; border: 0; }
 html[data-palette="dos"] .app-shell[data-palette="dos"] .nav-item:hover:not(.active) { background: #0000aa; color: #fff; }
 html[data-palette="dos"] .app-shell[data-palette="dos"] .nav-item.active { background: #00aaaa; color: #000; font-weight: 700; box-shadow: none; }
 html[data-palette="dos"] .app-shell[data-palette="dos"] .nav-item.active svg { color: #000; }
 .app-shell[data-palette="dos"] .nav-count { background: #aa0000; color: #fff; }
-.app-shell[data-palette="dos"] .sidebar-library { background: #0000aa; border: 3px double #55ffff; box-shadow: 4px 4px 0 #000; }
-.app-shell[data-palette="dos"] .sidebar-library-icon { background: #ffff55; color: #000; border: 0; }
-.app-shell[data-palette="dos"] .sidebar-library-copy strong { color: #fff; }
 
 /* Windows: a double cyan frame and a hard black block shadow on every surface of every screen. */
 .app-shell[data-palette="dos"] :is(.library-poster-card, .run-console-card, .settings-card, .metadata-provider-card, .metadata-credential-card, .card-surface, .table-card, .diagnostic-card, .report-item, .report-scrub-card, .hardware-card, .setup-card, .metric-card, .mode-card, .home-panel, .home-action, .empty-state, .run-mode-picker, .hero-card) {
@@ -115,17 +111,18 @@ html[data-palette="dos"] .app-shell[data-palette="dos"] .nav-item.active svg { c
 /* Window titles are gray title tabs with black text; page titles end in a double rule and a block cursor. */
 .app-shell[data-palette="dos"] :is(.section-title-row h2, .table-header h2, .settings-card-heading h2, .library-queue-heading h2, .report-heading h2) { display: inline-block; background: #aaaaaa; color: #000; padding: 0 10px; font-weight: 700; letter-spacing: .04em; }
 .app-shell[data-palette="dos"] :is(.page-heading h1, .home-heading h1, .hero-copy h2) { color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-.app-shell[data-palette="dos"] :is(.page-heading h1, .home-heading h1)::after { content: "\2588"; margin-left: 8px; color: #55ff55; animation: dos-cursor 1.2s ease-in-out infinite; }
+.app-shell[data-palette="dos"] :is(.page-heading h1, .home-heading h1)::after { content: "\2588"; margin-left: 8px; color: #55ff55; animation: dos-cursor 1.2s ease-in-out 8; }
 @keyframes dos-cursor { 0%, 45% { opacity: 1; } 65%, 85% { opacity: 0; } 100% { opacity: 1; } }
 .app-shell[data-palette="dos"] .page-heading, .app-shell[data-palette="dos"] .home-heading { padding-bottom: 10px; border-bottom: 4px double #55ffff; }
 .app-shell[data-palette="dos"] :is(.home-kicker, .eyebrow) { color: #ffff55; letter-spacing: .14em; text-transform: uppercase; }
 .app-shell[data-palette="dos"] :is(.home-kicker, .eyebrow)::before { content: "\00BB  "; }
-.app-shell[data-palette="dos"] :is(.breadcrumbs strong) { text-transform: uppercase; }
 
 /* Buttons: gray DOS buttons with a bevel and a block shadow; the default action is bright green. */
 .app-shell[data-palette="dos"] :is(.button, .icon-button) { background: #aaaaaa; color: #000; font-weight: 700; border: 2px solid; border-color: #ffffff #555555 #555555 #ffffff; box-shadow: 4px 4px 0 #000; min-height: 36px; }
 .app-shell[data-palette="dos"] :is(.button, .icon-button):hover:not(:disabled) { background: #ffffff; color: #000; transform: none; }
 .app-shell[data-palette="dos"] :is(.button, .icon-button):active:not(:disabled) { transform: translate(4px, 4px); box-shadow: none; border-color: #555555 #ffffff #ffffff #555555; }
+.app-shell[data-palette="dos"] .button.secondary { background: #aaaaaa; color: #000; border-color: #ffffff #555555 #555555 #ffffff; }
+.app-shell[data-palette="dos"] .button.secondary:hover:not(:disabled) { background: #ffffff; color: #000; }
 .app-shell[data-palette="dos"] .button.primary { background: #55ff55; color: #000; border-color: #ffffff #006600 #006600 #ffffff; }
 .app-shell[data-palette="dos"] .button.primary:hover:not(:disabled) { background: #ffffff; }
 .app-shell[data-palette="dos"] .button.danger-outline { background: #aa0000; color: #fff; border-color: #ff8080 #550000 #550000 #ff8080; }

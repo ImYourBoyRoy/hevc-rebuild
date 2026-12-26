@@ -19,7 +19,7 @@
     }
   }
 </script>
-<span class="info-tip" class:pinned onfocusout={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) pinned = false; }} onkeydown={onKeydown} role="presentation">
+<span class={["info-tip", { pinned }]} onfocusout={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) pinned = false; }} onkeydown={onKeydown} role="presentation">
   <button type="button" class="info-tip-button" aria-label={label} aria-describedby={id} aria-expanded={pinned} onclick={toggle}><Info size={14} aria-hidden="true" /></button>
   <span class="info-tip-popover" role="tooltip" {id}>{#if title}<strong>{title}</strong>{/if}<span>{text}</span></span>
 </span>

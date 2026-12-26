@@ -284,7 +284,13 @@ fn is_owned_incomplete_temp(file_name: &str, stem: &str) -> bool {
         let Some(token) = token.strip_suffix(suffix) else {
             continue;
         };
-        return token.len() == 32 && token.bytes().all(|byte| byte.is_ascii_hexdigit());
+        // Process id, clock and counter in hex, dash-separated for upload copies. The length
+        // varies with the clock and the process id, so only its plausible range is checked.
+        let digits = token.bytes().filter(u8::is_ascii_hexdigit).count();
+        let dashes = token.bytes().filter(|byte| *byte == b'-').count();
+        return (16..=64).contains(&digits)
+            && digits + dashes == token.len()
+            && (dashes == 0 || prefix == ".upload-" && dashes == 2);
     }
     false
 }

@@ -1,7 +1,7 @@
 import {runBrowserContract} from './browser-contract-runner.mjs';
 async function contract(page){
   const callback=page.getByRole('status',{name:'YouTube callback'});
-  await page.getByRole('heading',{name:'YouTube prep.',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'YouTube',exact:true}).waitFor();
   const text=await page.locator('main').textContent();
   for(const policy of ['normal YouTube uploads','YouTube Live','Dolby Vision files are skipped','HDR10+','preserved on re-encode','separate files','Source unchanged']){if(!text.toLowerCase().includes(policy.toLowerCase()))throw new Error(`Policy ${policy} lost`);}
   if(!await page.getByRole('button',{name:'Create upload copies',exact:true}).isDisabled())throw new Error('No-source gate lost');

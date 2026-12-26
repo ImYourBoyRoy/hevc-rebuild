@@ -25,9 +25,29 @@ pub(crate) fn backup_dir(parent: &Path) -> PathBuf {
 
 /// True when `parent/<name>` already has a backup in the current or the legacy
 /// folder, meaning that file was rebuilt before and must not be rebuilt again.
+///
+/// A rebuild always writes Matroska, so `Movie.mkv` can be the result of an original that is
+/// backed up as `Movie.mp4`: for an `.mkv` file every media extension of the same name counts.
 pub(crate) fn has_backup(parent: &Path, name: &OsStr) -> bool {
-    parent.join(BACKUP_FOLDER).join(name).exists()
-        || parent.join(LEGACY_BACKUP_FOLDER).join(name).exists()
+    let file = Path::new(name);
+    let rebuilt_container = file
+        .extension()
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("mkv"));
+    [BACKUP_FOLDER, LEGACY_BACKUP_FOLDER]
+        .into_iter()
+        .map(|folder| parent.join(folder))
+        .filter(|folder| folder.is_dir())
+        .any(|folder| {
+            folder.join(name).exists()
+                || rebuilt_container
+                    && crate::media_scan::MEDIA_EXTENSIONS.iter().any(|extension| {
+                        let backup = folder.join(file);
+                        backup.with_extension(extension).exists()
+                            || backup
+                                .with_extension(extension.to_ascii_uppercase())
+                                .exists()
+                    })
+        })
 }
 
 /// Exclusions applied when a caller names none. The current backup folder is
@@ -112,6 +132,17 @@ mod tests {
         std::fs::create_dir(root.join(BACKUP_FOLDER)).unwrap();
         std::fs::write(root.join(BACKUP_FOLDER).join("New.mkv"), b"x").unwrap();
         assert!(has_backup(&root, OsStr::new("New.mkv")));
+
+        std::fs::write(root.join(BACKUP_FOLDER).join("Phone.1080p.MP4"), b"x").unwrap();
+        assert!(
+            has_backup(&root, OsStr::new("Phone.1080p.mkv")),
+            "the rebuilt MKV of an MP4 original must not be encoded a second time"
+        );
+        assert!(!has_backup(&root, OsStr::new("Phone.mkv")));
+        assert!(
+            !has_backup(&root, OsStr::new("Phone.1080p.avi")),
+            "only the Matroska output can be the rebuilt copy"
+        );
         let _ = std::fs::remove_dir_all(root);
     }
 

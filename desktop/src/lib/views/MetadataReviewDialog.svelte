@@ -63,14 +63,14 @@
 </script>
 
 {#if open && scanResult?.entries.find((entry) => entry.path === metadataFocusPath)}
-  {@const focusedEntry = scanResult.entries.find((entry) => entry.path === metadataFocusPath)!}
-  {@const focusedMovie = queueMovieReviews[focusedEntry.path]}
-  {@const focusedSeries = reviewedSeriesForPath(focusedEntry.path)}
-  {@const focusedSuggestion = queueMatchSuggestions[focusedEntry.path]}
-  {@const focusedFilename = proposedFilenameForEntry(focusedEntry, focusedMovie, focusedSeries, focusedSuggestion, appPreferences.organizerTemplates)}
-  {@const focusedProposedName = focusedFilename?.name ?? focusedEntry.name}
-  {@const focusedDestination = reviewDestinationPath(focusedEntry, focusedProposedName, appPreferences)}
-  {@const focusedFolder = focusedEntry.path.slice(0, Math.max(focusedEntry.path.lastIndexOf("/"), focusedEntry.path.lastIndexOf("\\")))}
+  {const focusedEntry = $derived(scanResult.entries.find((entry) => entry.path === metadataFocusPath)!)}
+  {const focusedMovie = $derived(queueMovieReviews[focusedEntry.path])}
+  {const focusedSeries = $derived(reviewedSeriesForPath(focusedEntry.path))}
+  {const focusedSuggestion = $derived(queueMatchSuggestions[focusedEntry.path])}
+  {const focusedFilename = $derived(proposedFilenameForEntry(focusedEntry, focusedMovie, focusedSeries, focusedSuggestion, appPreferences.organizerTemplates))}
+  {const focusedProposedName = $derived(focusedFilename?.name ?? focusedEntry.name)}
+  {const focusedDestination = $derived(reviewDestinationPath(focusedEntry, focusedProposedName, appPreferences))}
+  {const focusedFolder = $derived(focusedEntry.path.slice(0, Math.max(focusedEntry.path.lastIndexOf("/"), focusedEntry.path.lastIndexOf("\\"))))}
   <Modal {open} class="metadata-review-dialog" bind:element={metadataDialogElement} labelId="metadata-review-dialog-title" closeOnBackdrop={true} onClose={onClose} initialFocus=".metadata-review-dialog-header button">
     <header class="metadata-review-dialog-header">
       <div class="metadata-review-dialog-title">
@@ -99,17 +99,17 @@
     </header>
     <div class="metadata-review-dialog-content">
       {#if libraryTvReview}
-        {@const target = libraryTvReview}
-        {@const review = queueSeriesReviews[seriesReviewStorageKey(target.seriesRoot)]}
-        {@const seasonKey = target.season === null ? "" : String(target.season)}
-        {@const seasonRecord = seasonKey ? review?.seasonRecords?.[seasonKey] : undefined}
-        {@const episodeRecord = target.episodePath ? (review?.episodeAssignments?.[target.episodePath] ?? episodeDraft(target.episodePath)) : undefined}
-        {@const group = seriesGroupForRoot(target.seriesRoot)}
-        {@const posterPath = activeReviewPosterPath(target, review)}
-        {@const markedPaths = tvReviewPaths(target)}
-        {@const marked = animationSelection(markedPaths)}
-        {@const premiereYear = seasonPremiereYear(review, target.season)}
-        {@const seasonYear = seasonRecord?.year && seasonRecord.year !== review.year ? seasonRecord.year : (premiereYear || seasonRecord?.year || "")}
+        {const target = $derived(libraryTvReview)}
+        {const review = $derived(queueSeriesReviews[seriesReviewStorageKey(target.seriesRoot)])}
+        {const seasonKey = $derived(target.season === null ? "" : String(target.season))}
+        {const seasonRecord = $derived(seasonKey ? review?.seasonRecords?.[seasonKey] : undefined)}
+        {const episodeRecord = $derived(target.episodePath ? (review?.episodeAssignments?.[target.episodePath] ?? episodeDraft(target.episodePath)) : undefined)}
+        {const group = $derived(seriesGroupForRoot(target.seriesRoot))}
+        {const posterPath = $derived(activeReviewPosterPath(target, review))}
+        {const markedPaths = $derived(tvReviewPaths(target))}
+        {const marked = $derived(animationSelection(markedPaths))}
+        {const premiereYear = $derived(seasonPremiereYear(review, target.season))}
+        {const seasonYear = $derived(seasonRecord?.year && seasonRecord.year !== review.year ? seasonRecord.year : (premiereYear || seasonRecord?.year || ""))}
         {#if review && (target.level !== "season" || seasonRecord) && (target.level !== "episode" || target.episodePath)}
           <LibraryTvReview
             level={target.level}
@@ -161,7 +161,7 @@
       {:else}
         {@render metadataWorkbenchSurface(true)}
         {#if focusedEntry && queueMovieReviews[focusedEntry.path]}
-          {@const movieComment = queueMovieReviews[focusedEntry.path].comment?.trim() ?? ""}
+          {const movieComment = $derived(queueMovieReviews[focusedEntry.path].comment?.trim() ?? "")}
           <div class="review-fields review-movie-comment">
             <label>Comment<input maxlength="500" value={movieComment || settings?.metadata.comment || ""} oninput={(event) => setMovieComment(focusedEntry.path, event.currentTarget.value)} /></label>
             {#if movieComment}<p class="review-note"><button class="text-button" type="button" onclick={() => setMovieComment(focusedEntry.path, "")}>Use the shared comment</button></p>{/if}
@@ -169,7 +169,7 @@
         {/if}
       {/if}
       {#if focusedEntry}
-      {@const mediaEntries = libraryTvReview ? reviewMediaEntries(libraryTvReview) : [focusedEntry]}
+      {const mediaEntries = $derived(libraryTvReview ? reviewMediaEntries(libraryTvReview) : [focusedEntry])}
       {#if mediaEntries.length}
         <details class="review-more review-media-info">
           <summary>Media info · {mediaEntries.length} file{mediaEntries.length === 1 ? "" : "s"}</summary>

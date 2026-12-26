@@ -34,6 +34,10 @@ export interface AppInputActions {
   analyzeFolder(): Promise<unknown> | unknown;
   loadEnvironment(): Promise<unknown> | unknown;
   copyLog(): Promise<unknown> | unknown;
+  /** Opens or closes the command palette (Ctrl+K). */
+  toggleCommandPalette(): void;
+  /** Moves the keyboard to the Library search field, opening the Library first (Ctrl+F). */
+  focusSearch(): Promise<unknown> | unknown;
   tick(): Promise<void>;
 }
 
@@ -57,7 +61,7 @@ export interface AppInputDeps {
 export function createAppInput(deps: AppInputDeps) {
   const { host: h, actions, env, pageLabel } = deps;
   const { document, window, navigator, KeyboardEvent, Menu, getCurrentWindow, invoke } = env;
-  const { openPage, stopAfterCurrent, beginRun, browseFolder, analyzeFolder, loadEnvironment, copyLog, tick } = actions;
+  const { openPage, stopAfterCurrent, beginRun, browseFolder, analyzeFolder, loadEnvironment, copyLog, toggleCommandPalette, focusSearch, tick } = actions;
   const setNotice = h.setNotice.bind(h);
   let contextMenu: Menu | null = null;
 
@@ -69,6 +73,17 @@ export function createAppInput(deps: AppInputDeps) {
       event.preventDefault();
       openPage(h.page === "help" ? "library" : "help");
       return;
+    }
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+      const key = event.key.toLowerCase();
+      if (key === "k" || key === "f") {
+        // Both are window-level commands. While a dialog is open only the palette may close itself.
+        event.preventDefault();
+        const dialog = document.querySelector("dialog[open]");
+        if (key === "k" && (!dialog || dialog.classList.contains("command-palette"))) toggleCommandPalette();
+        if (key === "f" && !dialog) void focusSearch();
+        return;
+      }
     }
     if (typing && !(event.altKey || event.ctrlKey || event.metaKey)) return;
     if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
@@ -221,7 +236,7 @@ export function createAppInput(deps: AppInputDeps) {
       { id: "youtube", text: "YouTube", enabled: h.page !== "youtube", action: () => { openPage("youtube"); } },
       { id: "run", text: "Run", enabled: h.page !== "run", action: () => { openPage("run"); } },
       { id: "settings", text: "Settings", enabled: h.page !== "settings", action: () => { openPage("settings"); } },
-      { id: "reports", text: "Reports & errors", enabled: h.page !== "reports", action: () => { openPage("reports"); } },
+      { id: "reports", text: "Reports", enabled: h.page !== "reports", action: () => { openPage("reports"); } },
       { item: "Separator" },
       { id: "refresh-environment", text: "Refresh environment", enabled: !h.environmentLoading, action: () => { void loadEnvironment(); } },
     ];

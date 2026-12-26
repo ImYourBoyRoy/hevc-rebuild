@@ -163,25 +163,19 @@ html[data-theme="dark"] body { background: #14191a; }
 .brand-lockup { padding-bottom: 38px; }
 .brand-mark { width: 42px; height: 42px; border-radius: 13px; color: #d7f1dd; background: #28503d; box-shadow: inset 0 0 0 1px #56826a; }
 .brand-name { font-size: 15px; }
-.brand-edition, .sidebar-library-copy span, .version-tag { font-size: 10px; }
-.workspace-label { font-size: 12px; }
+
 .nav-item { min-height: 50px; border-radius: 11px; }
 .nav-item span:nth-child(2) { font-size: 15px; }
 .nav-item.active { background: var(--theme-sidebar-raised); }
-.sidebar-library { padding: 12px 9px; border-color: rgb(229 242 232 / 15%); background: rgb(255 255 255 / 5%); }
-.sidebar-library-icon { width: 36px; height: 36px; }
-.sidebar-library-copy strong { font-size: 13px; }
-.sidebar-bottom { font-size: 12px; }
 
 .app-shell .main-panel { color: var(--theme-text); background: var(--theme-page); }
 .app-shell .topbar { height: 76px; padding-inline: clamp(24px, 3vw, 48px); color: var(--theme-muted); border-color: var(--theme-line); background: var(--theme-surface); }
-.app-shell .breadcrumbs { font-size: 13px; }
-.app-shell .breadcrumbs strong { color: var(--theme-text); }
+
 .app-shell .top-actions { gap: 12px; }
 .app-shell .status-pill { min-height: 40px; padding-inline: 13px; font-size: 12px; letter-spacing: .035em; }
 .app-shell .theme-control { min-height: 42px; gap: 9px; padding-inline: 12px; color: var(--theme-text); border-color: var(--theme-line); background: var(--theme-raised); }
 .app-shell .theme-control select { max-width: 100px; color: inherit; font-size: 14px; }
-.app-shell .appearance-label { color: var(--theme-muted); font-size: 12px; }
+
 .app-shell .icon-button { width: 40px; height: 40px; color: var(--theme-text); border-color: var(--theme-line); background: var(--theme-surface); }
 
 .global-run-progress { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr); align-items: center; gap: 16px 24px; padding: 14px clamp(24px, 3vw, 48px); color: var(--theme-text); border-bottom: 1px solid var(--theme-line); background: var(--theme-raised); }
@@ -316,7 +310,7 @@ html[data-theme="dark"] body { background: #14191a; }
 .app-shell .empty-state .empty-icon { width: 50px; height: 50px; }
 
 .app-shell .topbar, .app-shell .main-panel, .app-shell .page-wrap { color: var(--theme-text); }
-.app-shell .sidebar-library-copy span, .app-shell .brand-edition, .app-shell .workspace-label, .app-shell .sidebar-bottom, .app-shell .version-tag { color: #adc0b3; }
+
 .app-shell .nav-item { color: #c1d0c6; }
 .app-shell .nav-item:hover, .app-shell .nav-item.active { color: #f4fbf5; background: var(--theme-sidebar-raised); }
 .app-shell .nav-item.active { box-shadow: inset 3px 0 var(--theme-accent); }
@@ -332,7 +326,7 @@ html[data-theme="dark"] body { background: #14191a; }
 .app-shell .encoder-note > svg { color: var(--theme-accent-strong); }
 .app-shell .encoder-note strong { color: var(--theme-text); }
 .app-shell :is(.page-heading h1, .section-title-row h2, .table-header h2, .metric-card strong, .setup-content h3, .empty-state strong, .empty-state h2, .hardware-card h3, .tool-check-heading strong, .tool-check-copy strong, .scan-progress strong, .summary-tile strong, .scan-next-step strong, .mode-title, .settings-card-heading h3, .form-row strong, .toggle-row strong, .text-setting strong, .launch-left strong, .run-console-heading strong, .report-item-copy strong, .report-heading h2, .diagnostic-heading h3, .confirm-modal h2) { color: var(--theme-text); }
-.app-shell :is(.page-heading p, .metric-card small, .empty-state p, .file-cell-sub, .hardware-os, .hardware-specs span, .tool-check-heading span, .tool-check-copy small, .tool-version, .gpu-strip, .gpu-strip small, thead th, tbody td, .profile-primary, .stream-count, .mode-description, .settings-intro p, .settings-card-heading p, .form-row small, .toggle-row small, .text-setting small, .resource-grid label, .config-source, .report-item-copy small, .report-heading p, .report-list-heading span, .detail-cell, .confirm-modal > p, .confirm-facts span, .page-footer, .encoder-note, .launch-left span) { color: var(--theme-muted); }
+.app-shell :is(.page-heading p, .metric-card small, .empty-state p, .file-cell-sub, .hardware-os, .hardware-specs span, .tool-check-heading span, .tool-check-copy small, .tool-version, .gpu-strip, .gpu-strip small, thead th, tbody td, .profile-primary, .stream-count, .mode-description, .settings-intro p, .settings-card-heading p, .form-row small, .toggle-row small, .text-setting small, .resource-grid label, .config-source, .report-item-copy small, .report-heading p, .report-list-heading span, .detail-cell, .confirm-modal > p, .confirm-facts span, .encoder-note, .launch-left span) { color: var(--theme-muted); }
 .app-shell .tool-check-row, .app-shell .form-row, .app-shell .toggle-row, .app-shell .settings-card-heading, .app-shell .tool-check-heading, .app-shell .table-header, .app-shell .run-console-heading, .app-shell .diagnostic-heading, .app-shell .confirm-check { border-color: var(--theme-line); }
 .app-shell .table-card, .app-shell .table-header, .app-shell table { color: var(--theme-text); }
 .app-shell thead th { background: var(--theme-raised); font-size: 11px; }

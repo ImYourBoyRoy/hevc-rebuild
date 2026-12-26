@@ -165,6 +165,7 @@ export async function installBridge(page, FIXTURES, tinyPng) {
         return { deletedImageCount: 2, deletedBytes: 2048, failedFileCount: 0, message: 'Removed 2 unused posters.', remaining: clone(window.__goldenArtworkCache) };
       },
       scan_local_library_assets: (args) => ({
+        root: args.request.root,
         directories: args.request.directoryPaths
           .filter((path) => path.endsWith('/Show Name') || path.endsWith('/Season 1'))
           .map((path) => ({ path, artwork: [{ name: 'poster.jpg', path: `${path}/poster.jpg`, role: 'poster' }] })),

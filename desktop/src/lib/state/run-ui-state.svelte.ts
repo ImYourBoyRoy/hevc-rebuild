@@ -18,6 +18,7 @@ export class RunUiState {
   outputPreviewBusy = $state(false);
   recoveryReviewOpen = $state(false);
   abortConfirmOpen = $state(false);
+  commandPaletteOpen = $state(false);
   recoveryReviewItems = $state<RecoveryReviewItem[]>([]);
   recoveryReviewIndex = $state(0);
   recoveryProbeEntry = $state<MediaEntry | null>(null);
@@ -26,6 +27,7 @@ export class RunUiState {
   recoveryProbeAttempted = $state(false);
   recoveryAcknowledged = $state(false);
   pendingRecoveryFullConfirmed = $state(false);
+  recoveryStartsRun = $state(false);
   recoveryReviewedPaths = $state<Set<string>>(new Set());
   fileTuneOverrides = $state<Record<string, "animation" | "none">>({});
   fileStreamOverrides = $state<Record<string, number[]>>({});

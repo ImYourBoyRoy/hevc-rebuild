@@ -222,7 +222,7 @@ pub(super) fn storage_preflight(
     Ok((estimated_temp, recommended, free_bytes >= recommended))
 }
 
-pub(super) fn unique_token() -> String {
+pub(crate) fn unique_token() -> String {
     let nanos = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
@@ -240,7 +240,7 @@ pub(super) fn unique_token() -> String {
 /// user's library. Only that exact auto-created name is ever removed, and
 /// `remove_dir` refuses a non-empty folder, so a shared absolute work root or a
 /// concurrent run's folder is never touched.
-pub(super) fn remove_empty_auto_work_root(work_dir: &Path) {
+pub(crate) fn remove_empty_auto_work_root(work_dir: &Path) {
     if let Some(parent) = work_dir.parent() {
         if parent
             .file_name()

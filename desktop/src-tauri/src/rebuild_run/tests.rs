@@ -342,6 +342,59 @@ fn quality_gate_refuses_a_picture_below_the_floor_and_leaves_the_original_alone(
 }
 
 #[test]
+fn stop_now_during_validation_never_replaces_the_original() {
+    if !crate::media_tools_ready("stop now during validation", &MEDIA_TOOLS) {
+        return;
+    }
+    let _state_guard = crate::TEST_STATE_LOCK
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
+    let state_dir = scratch("abort-late-state");
+    std::env::set_var("HEVC_REBUILD_PORTABLE_DATA_DIR", &state_dir);
+    for (label, phase, aborts) in [
+        ("abort-late", "Validating video", true),
+        ("safe-stop-late", "Validating video", false),
+    ] {
+        let root = scratch(label);
+        let source = make_h264_clip(&root, "Clip (2024).mkv").expect("build the H.264 fixture");
+        let original = fs::read(&source).unwrap();
+        let token = crate::stop_control::StopToken::new().unwrap();
+        let marker = token.path().to_string_lossy().into_owned();
+        let options = RebuildRunOptions::from_engine_args(&rebuild_args(
+            &root,
+            &["--stop-request-file", &marker],
+        ))
+        .unwrap();
+        let result = run_rebuild(
+            &options,
+            |progress| {
+                if progress.phase.starts_with(phase) {
+                    if aborts {
+                        crate::stop_control::request_abort(token.path()).unwrap();
+                    } else {
+                        crate::stop_control::request(token.path()).unwrap();
+                    }
+                }
+            },
+            |_| {},
+            |_| {},
+        )
+        .unwrap();
+        if aborts {
+            assert!(result.stop_requested);
+            assert_eq!(result.files[0].status, "INTERRUPTED", "{:?}", result.files);
+            assert_eq!(fs::read(&source).unwrap(), original);
+            assert_eq!(visible_entries(&root), ["Clip (2024).mkv"]);
+            assert!(!root.join(crate::backup_folder::BACKUP_FOLDER).exists());
+        } else {
+            assert_eq!(result.succeeded, 1, "a safe stop finishes the current file");
+        }
+        let _ = fs::remove_dir_all(root);
+    }
+    let _ = fs::remove_dir_all(state_dir);
+}
+
+#[test]
 fn quality_gate_in_report_mode_installs_anyway_and_says_so() {
     let Some(run) = rebuild_with_gate(
         "gate-report",

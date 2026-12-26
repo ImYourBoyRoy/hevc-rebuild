@@ -40,7 +40,7 @@
       </div>
 
       <section class="queue-recovery-evidence" aria-label="Last run report">
-        <div class="queue-recovery-section-title"><strong>Last report</strong><span class="status-tag" class:status-ready={recoveryReportStatus === "OK" || recoveryReportStatus === "METADATA_OK" || recoveryReportStatus === "TEST_OK"} class:status-error={recoveryReportStatus === "FAILED"}>{recoveryReportStatus || "NOT RECORDED"}</span></div>
+        <div class="queue-recovery-section-title"><strong>Last report</strong><span class={["status-tag", { "status-ready": recoveryReportStatus === "OK" || recoveryReportStatus === "METADATA_OK" || recoveryReportStatus === "TEST_OK", "status-error": recoveryReportStatus === "FAILED" }]}>{recoveryReportStatus || "NOT RECORDED"}</span></div>
         {#if recoveryCurrentItem.state.reportPath}<code class="queue-recovery-report-path">{recoveryCurrentItem.state.reportPath}</code>{/if}
         {#if recoveryCurrentItem.report}
           <p>{recoveryCurrentItem.report.message || "The report has no additional message for this file."}</p>
@@ -53,7 +53,7 @@
       </section>
 
       <div class="queue-recovery-inspection">
-        <div class="queue-recovery-section-title"><strong>Output check</strong>{#if recoveryProbeEntry}<span class="status-tag" class:status-ready={recoveryProbeEntry.status === "Ready"} class:status-error={recoveryProbeEntry.status !== "Ready"}>{recoveryProbeEntry.status}</span>{/if}</div>
+        <div class="queue-recovery-section-title"><strong>Output check</strong>{#if recoveryProbeEntry}<span class={["status-tag", { "status-ready": recoveryProbeEntry.status === "Ready", "status-error": recoveryProbeEntry.status !== "Ready" }]}>{recoveryProbeEntry.status}</span>{/if}</div>
         {#if recoveryProbeEntry?.profile}
           <p>{recoveryProbeEntry.profile.video.width} × {recoveryProbeEntry.profile.video.height} · {recoveryProbeEntry.profile.video.source_bit_depth}-bit · {recoveryProbeEntry.profile.video.codec ?? "video codec unknown"}{recoveryProbeEntry.profile.hdr.dolby_vision ? " · Dolby Vision" : recoveryProbeEntry.profile.hdr.hdr10plus ? " · HDR10+" : recoveryProbeEntry.profile.hdr.hdr10 ? " · HDR10" : recoveryProbeEntry.profile.hdr.hlg ? " · HLG" : " · SDR"}</p>
           <small>{recoveryProbeEntry.profile.tracks.length} streams · {recoveryProbeEntry.profile.chapters_count} chapters · {(recoveryProbeEntry.size_bytes / (1024 ** 3)).toFixed(2)} GiB</small>

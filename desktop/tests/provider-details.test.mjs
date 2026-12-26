@@ -230,3 +230,15 @@ test("reviewSeriesCandidate picks the analyzed series before opening the match, 
   await tv.details.reviewTargetCandidate(row({ provider: "tmdb", kind: "tv" }));
   assert.deepEqual(commands(tv), ["chooseAnalyzedSeries", "load_tmdb_tv_details"]);
 });
+
+test("a slow answer for a match the user already left is dropped, and never assigned to a film", async () => {
+  let release;
+  const slow = new Promise((resolve) => { release = resolve; });
+  const h = harness({ payloads: { load_tmdb_movie_details: (args) => (args.id === 1 ? slow : { movie: { title: "Second" } }) } });
+  const first = h.details.reviewMovieCandidate("/a.mkv", row({ id: "1" }));
+  await h.details.openMatch(row({ id: "2" }));
+  release({ movie: { title: "First" } });
+  await first;
+  assert.deepEqual([h.host.detail.title, h.host.selected.id, h.host.loadingDetail], ["Second", "2", false]);
+  assert.equal(commands(h).includes("assignCurrentMovie"), false);
+});

@@ -3,10 +3,7 @@ html[data-instrument] .app-shell .report-item.active {
   background: color-mix(in srgb, var(--signal) 10%, black);
   box-shadow: inset 0 0 0 1px var(--signal), 0 0 18px color-mix(in srgb, var(--signal) 40%, transparent);
 }
-html[data-instrument] .app-shell :is(
-  .metric-icon, .settings-icon, .empty-icon, .setup-symbol, .hardware-avatar,
-  .file-icon, .mode-icon, .next-icon, .confirm-symbol, .sidebar-library-icon, .error-summary-icon
-) {
+html[data-instrument] .app-shell :is(.metric-icon, .settings-icon, .empty-icon, .setup-symbol, .hardware-avatar, .file-icon, .mode-icon, .next-icon, .confirm-symbol, .error-summary-icon) {
   color: var(--signal);
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--signal);
@@ -132,7 +129,7 @@ html[data-instrument="ion"] .app-shell .hero-sweep {
   opacity: .55;
 }
 html[data-instrument="ion"] .app-shell .brand-mark,
-html[data-instrument="ion"] .app-shell :is(.metric-icon, .mode-icon, .empty-icon, .settings-icon, .file-icon, .next-icon, .hardware-avatar, .sidebar-library-icon) {
+html[data-instrument="ion"] .app-shell :is(.metric-icon, .mode-icon, .empty-icon, .settings-icon, .file-icon, .next-icon, .hardware-avatar) {
   clip-path: none;
   border-radius: 10px;
   box-shadow: none;

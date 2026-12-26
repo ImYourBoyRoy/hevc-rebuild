@@ -4,10 +4,10 @@
      the Animated mark, and Rename / Organize titles / Metadata-only / Rebuild sit on the cards.
      Streams, memory, and output stay behind the card. -->
 <script lang="ts">
-  import { ChevronRight, Film, LoaderCircle } from "@lucide/svelte";
+  import { ChevronRight, Film, FolderOpen, LoaderCircle, SlidersHorizontal, SquarePen, X } from "@lucide/svelte";
   import type { LibraryCrumb, LibraryPosterCard } from "./types.js";
   import type { Action } from "svelte/action";
-  import type { Attachment } from "svelte/attachments";
+  import { fromAction, type Attachment } from "svelte/attachments";
   import "../styles/components/library-poster-grid-1.css";
   import "../styles/components/library-poster-grid-2.css";
 
@@ -107,7 +107,7 @@
 </script>
 
 <section class="library-poster-grid" aria-label="Queued media">
-  <div class="library-poster-toolbar">
+  <div class={["library-poster-toolbar", { "library-poster-toolbar-empty": !cards.length }]}>
     {#if crumbs.length}
       <nav class="library-crumbs" aria-label="Library location">
         {#each crumbs as crumb, index (crumb.label)}
@@ -148,7 +148,7 @@
       <span>{cards.length} shown</span>
     </label>
     {#if lookupMessage}
-      <p class="library-poster-lookup" class:error={lookupFailed} role="status">
+      <p class={["library-poster-lookup", { error: lookupFailed }]} role="status">
         {#if !lookupFailed}<LoaderCircle class="spin" size={16} />{/if}
         {lookupMessage}
       </p>
@@ -157,7 +157,7 @@
 
   <div class="library-poster-cards">
     {#each cards as card (card.path)}
-      <article class="library-poster-card" class:selected={card.selection === "all"}>
+      <article class={["library-poster-card", { selected: card.selection === "all" }]}>
         <div class="library-poster-topline">
           <label class="library-poster-check">
             <input
@@ -179,7 +179,7 @@
           class="library-poster-frame"
           type="button"
           aria-label={card.kind === "media" ? `Review title and poster for ${card.filename}` : `Open ${card.title}`}
-          use:observeArtwork={{ mediaPath: card.mediaPaths[0] ?? card.path, artworkPath: card.localArtworkPath }}
+          {@attach fromAction(observeArtwork, () => ({ mediaPath: card.mediaPaths[0] ?? card.path, artworkPath: card.localArtworkPath }))}
           onclick={() => onOpenReview(card.path)}
         >
           {#if card.posterUrl}
@@ -212,14 +212,13 @@
           {/if}
           {#if card.provider}<small>{card.provider}</small>{/if}
         </button>
-        <button class="text-button library-poster-location" type="button" onclick={() => onOpenLocation(card.path)}>Open file location</button>
-
         {#if card.error}<p class="library-poster-note">{card.error}</p>{/if}
         {#if card.stale === "missing"}<p class="library-poster-note">This file is missing. Refresh the folder after you restore or remove it.</p>
         {:else if card.stale === "changed"}<p class="library-poster-note warning">This file changed after its scan. Refresh the folder before running it.</p>{/if}
         {#if card.warning}<p class="library-poster-note warning">{card.warning}</p>{/if}
         {#if card.runLabel}<small class="library-poster-proposed">{card.runLabel}</small>{/if}
 
+        <div class="library-poster-tools">
         <label class="library-poster-animated">
           <input
             type="checkbox"
@@ -231,16 +230,13 @@
           />
           Animated
         </label>
-        {#if card.reviewLabel}
-          <button class="text-button library-poster-review" type="button" onclick={() => onReview(card.path)}>{card.reviewLabel}</button>
-        {/if}
-        {#if canAdjustRun && card.kind === "media" && card.selected}
-          <button class="text-button library-poster-adjust" type="button" onclick={() => onAdjustRun(card.mediaPaths)}>Adjust this run</button>
-        {/if}
-        {#if onRemoveFromQueue && card.mediaPaths.length}
-          <button class="text-button" type="button" disabled={busy} aria-label={`Remove ${card.title} from queue`} onclick={() => onRemoveFromQueue(card.mediaPaths)}>Remove from queue</button>
-        {/if}
-
+          <span class="library-poster-buttons">
+          {#if card.reviewLabel}<button class="icon-button library-poster-review" type="button" aria-label={card.reviewLabel} title={card.reviewLabel} onclick={() => onReview(card.path)}><SquarePen size={15} /></button>{/if}
+          {#if canAdjustRun && card.kind === "media" && card.selected}<button class="icon-button library-poster-adjust" type="button" aria-label="Adjust this run" title="Adjust this run" onclick={() => onAdjustRun(card.mediaPaths)}><SlidersHorizontal size={15} /></button>{/if}
+          <button class="icon-button library-poster-location" type="button" aria-label="Open file location" title="Open file location" onclick={() => onOpenLocation(card.path)}><FolderOpen size={15} /></button>
+          {#if onRemoveFromQueue && card.mediaPaths.length}<button class="icon-button" type="button" disabled={busy} aria-label={`Remove ${card.title} from queue`} title="Remove from queue" onclick={() => onRemoveFromQueue(card.mediaPaths)}><X size={15} /></button>{/if}
+          </span>
+        </div>
         {#if card.kind === "media"}
         <details class="library-poster-details">
           <summary>Streams and output</summary>

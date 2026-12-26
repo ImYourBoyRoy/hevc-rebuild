@@ -204,12 +204,10 @@ pub(super) fn execute(
     ));
     emit(context, frame, "Copying streams", 0.08, None, None);
     if let Err(error) = run_mkvmerge(context, frame, &temp_output) {
-        state.interrupted = options
-            .stop_file
-            .as_deref()
-            .is_some_and(crate::stop_control::requested);
+        state.interrupted = abort_requested(options);
         return Err(error);
     }
+    check_abort(options, state)?;
 
     state.phase = "metadata embedding";
     emit(
@@ -262,6 +260,7 @@ pub(super) fn execute(
         .get("poster_path")
         .is_some_and(|poster| !poster.is_null());
 
+    check_abort(options, state)?;
     state.phase = "lossless output validation";
     (context.line)(
         "Checking every copied stream, packet payload, track flag, chapter, and HDR profile".into(),
@@ -344,6 +343,7 @@ pub(super) fn execute(
         return Err("The output was not accepted because compressed source-stream payload hashes were not verified.".into());
     }
 
+    check_abort(options, state)?;
     state.phase = "validated output install";
     let installed = install_export_output(&temp_output, &final_output)?;
     state.temp_output = None;
@@ -378,6 +378,22 @@ pub(super) fn execute(
     Ok(())
 }
 
+fn abort_requested(options: &MetadataRunOptions) -> bool {
+    options
+        .stop_file
+        .as_deref()
+        .is_some_and(crate::stop_control::aborted)
+}
+
+/// Checked between stages and right before the install: "stop now" must never add a file.
+fn check_abort(options: &MetadataRunOptions, state: &mut FileState) -> Result<(), String> {
+    if abort_requested(options) {
+        state.interrupted = true;
+        return Err("Stopped by request.".into());
+    }
+    Ok(())
+}
+
 /// Stream-copy every source track with live percent progress. The child owns a
 /// process group so an abort can kill it without orphaning helpers.
 fn run_mkvmerge(
@@ -395,7 +411,7 @@ fn run_mkvmerge(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    let mut child = spawn_owned(&mut command)
+    let mut child = spawn_tied(&mut command)
         .map_err(|error| format!("Could not start MKVToolNix remux: {error}"))?;
     (context.child)(Some(child.id()));
     let stderr_reader = child.stderr.take().map(|stream| {

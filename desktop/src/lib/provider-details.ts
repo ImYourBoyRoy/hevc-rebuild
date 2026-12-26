@@ -184,7 +184,12 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
     };
   }
 
-  async function openMatch(row: Result) {
+  let openRequest = 0;
+
+  /** Opens a match. A slower answer for a match the user has already left is dropped. Returns whether this one is open. */
+  async function openMatch(row: Result): Promise<boolean> {
+    const request = ++openRequest;
+    const current = () => request === openRequest;
     h.provider = row.provider;
     h.mediaKind = row.kind;
     h.selected = row;
@@ -200,6 +205,7 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
     try {
       if (row.provider === "tmdb" && row.kind === "movie") {
         const value = await invoke<Record<string, unknown>>("load_tmdb_movie_details", { id: Number(row.id), language: h.metadataLanguage });
+        if (!current()) return false;
         const movie = value.movie as Record<string, unknown>;
         h.detail = {
           title: String(movie.title ?? row.title), originalTitle: typeof movie.originalTitle === "string" ? movie.originalTitle : null,
@@ -214,6 +220,7 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
         };
       } else if (row.provider === "tmdb") {
         const value = await invoke<Record<string, unknown>>("load_tmdb_tv_details", { id: Number(row.id), language: h.metadataLanguage });
+        if (!current()) return false;
         const show = value.show as Record<string, unknown>;
         h.detail = {
           title: String(show.title ?? row.title), originalTitle: typeof show.originalTitle === "string" ? show.originalTitle : null,
@@ -231,6 +238,7 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
         const value = await invoke<Record<string, unknown>>("load_tvdb_details", {
           id: Number(row.id), kind: row.kind === "movie" ? "movie" : "series", language: h.metadataLanguage,
         });
+        if (!current()) return false;
         h.detail = {
           title: String(value.title ?? row.title),
           originalTitle: typeof value.originalTitle === "string" ? value.originalTitle : null,
@@ -250,6 +258,7 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
         };
       } else if (row.kind === "movie" && row.provider === "wikidata") {
         const value = await invoke<Record<string, unknown>>("load_public_film_details", { entityId: row.id, language: h.metadataLanguage });
+        if (!current()) return false;
         h.detail = {
           title: String(value.title ?? row.title), originalTitle: null,
           year: typeof value.year === "string" ? value.year : row.year,
@@ -262,6 +271,7 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
         };
       } else {
         const value = await invoke<Record<string, unknown>>("load_public_tv_details", { showId: Number(row.id) });
+        if (!current()) return false;
         const show = value.show as Record<string, unknown>;
         h.detail = {
           title: String(show.title ?? row.title), originalTitle: null,
@@ -277,19 +287,21 @@ export function createProviderDetails(deps: ProviderDetailsDeps) {
         };
       }
     } catch (cause) {
+      if (!current()) return false;
       h.error = String(cause);
     } finally {
-      h.loadingDetail = false;
+      if (current()) h.loadingDetail = false;
     }
     h.selectedArtwork = {};
     h.pendingArtworkSave = null;
     h.renamePreview = null;
     if (h.mediaKind === "tv" && h.organizerScan) syncEpisodeAssignments(h.organizerScan.files);
+    return true;
   }
 
   async function reviewMovieCandidate(path: string, row: Result, assignAfterReview = true) {
     h.selectedMediaPaths = [...new Set([...h.selectedMediaPaths, path])];
-    await openMatch(row);
+    if (!await openMatch(row)) return;
     if (h.detail && assignAfterReview) assignCurrentMovie([path]);
   }
 

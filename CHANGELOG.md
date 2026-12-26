@@ -2,6 +2,40 @@
 
 All notable changes to HEVC Rebuild Studio. The newest version is first.
 
+## 1.6.0
+
+### Added
+- **Search commands (Ctrl+K).** Find any page, action or appearance by name and run it from the keyboard.
+- **Library filters and sorting.** Show only what is to rebuild, already HEVC, HDR, in need of attention or finished; sort by name, size or status; Ctrl+F jumps to the search field. These change what is shown, never what is queued.
+- **Space saved.** Reports show how much smaller your rebuilt files are, and the output review estimates the size of a rebuild from your own past results once there are at least five.
+- **The computer stays awake while a job runs.** Linux, Windows and macOS each use their own mechanism, and it ends with the app.
+- **A job is visible outside the window.** Progress on the taskbar or dock icon, a request for attention when a job ends in the background, and a question before the window closes on a running job.
+- A status bar with the engine state, the queue, the selection and the version.
+
+### Changed
+- **The window is laid out as a desktop application.** A toolbar, a compact sidebar, a status bar and an action bar that stays in place replace the web-style breadcrumbs, page footer, headline labels and oversized cards. Text, controls and spacing share one desktop-sized scale.
+- **All eight themes were reworked.** Light and Dark use quiet, grained materials instead of drifting colour blobs; Cinema has smooth velvet and no longer hides page titles while it starts; every theme draws its own check boxes, fields and dialogs.
+
+### Fixed
+- **Stop now** no longer lets the current file finish and replace the original when it arrives between two stages, between two sources, or while the engine is still starting.
+- Review and rename dialogs opened from the Library appeared in the top left corner of the window with no padding, and hid the Animated check box.
+- On Linux, an encoder no longer keeps running for hours after the app that started it was closed or crashed.
+- An organizer rename that fails part-way returns every file of the group to its own name, and names any file it could not restore.
+- A file rebuilt to `.mkv` from another container is recognised as already done when its original is in the backup folder.
+- Outputs rejected by validation (`.error.mkv` with a log) are never offered as new work.
+- HDR10+ data is matched to the right video when a file has more than one, and a failed YouTube HDR10+ export can no longer block the next one.
+- The selection, unsaved encode settings and results are kept when a source is reopened or another client is running jobs; the next start is blocked with an explanation when a selection was emptied.
+- A slow title lookup can no longer be applied to a film you have already left.
+- Ordinary rebuilds in Reports are no longer labelled "YouTube size".
+- Light, Dark, OLED and DOS no longer redraw the window while nothing is happening; a pulsing status dot kept the processor busy for as long as the app was open.
+- DOS and Breach: unreadable hover and key-cap text, and a hard-edged band across the work area.
+
+### Security
+- Updated `serde_json`, `vite` and related packages; `cargo audit` and `pnpm audit` report no known vulnerabilities.
+
+### Updated
+- Tauri 2.13.1, tokio 1.55, rmcp 3.17, zip 9.10, Svelte 5.63, SvelteKit 3.7, Vite 8.4, `@lucide/svelte` 1.96, pnpm 12.30.1 and Node 26.15.1 (LTS). The primary TypeScript stays on 6.0.3.
+
 ## 1.5.1
 
 ### Fixed

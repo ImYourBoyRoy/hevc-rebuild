@@ -29,7 +29,7 @@ html[data-instrument="ion"] .app-shell.app-shell .main-panel { background-image:
 
 html[data-instrument="ion"] .app-shell.app-shell :is(.page-heading h1, .home-heading h1, .hero-copy h2) { font-weight: 300; text-transform: uppercase; letter-spacing: .2em; color: var(--ion-ice); text-shadow: var(--ion-glow); }
 html[data-instrument="ion"] .app-shell.app-shell :is(.section-title-row h2, .table-header h2, .settings-card-heading h2, .library-queue-heading h2) { font-weight: 500; letter-spacing: .06em; color: var(--ion-ice); }
-html[data-instrument="ion"] .app-shell.app-shell :is(.home-kicker, .eyebrow, .workspace-label) { color: color-mix(in srgb, var(--signal) 85%, #fff); letter-spacing: .24em; }
+html[data-instrument="ion"] .app-shell.app-shell :is(.home-kicker, .eyebrow) { color: color-mix(in srgb, var(--signal) 85%, #fff); letter-spacing: .24em; }
 html[data-instrument="ion"] .app-shell.app-shell :is(.home-kicker, .eyebrow)::before { content: "\25C6"; margin-right: 8px; font-size: .78em; color: var(--ion-violet); }
 html[data-instrument="ion"] .app-shell.app-shell :is(.status-pill, .nav-count, .metric-card strong, .home-action p, table, .library-poster-copy) { font-variant-numeric: tabular-nums; }
 

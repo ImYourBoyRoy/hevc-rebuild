@@ -56,6 +56,7 @@ use model::*;
 pub(crate) use options::RebuildRunOptions;
 use options::*;
 use output::*;
+pub(crate) use output::{remove_empty_auto_work_root, unique_token};
 pub(crate) use progress::closing_lines;
 use progress::*;
 use resources::*;
@@ -356,6 +357,13 @@ fn process_one(
     match outcome {
         Ok(()) => {}
         Err(message) => {
+            // A helper that "stop now" ended reports an ordinary error; the marker says why. An
+            // error during the install itself is still reported as one.
+            state.interrupted |= abort_requested(context.options)
+                && !matches!(
+                    state.phase,
+                    Phase::TransactionCommit | Phase::ValidatedOutputInstall
+                );
             let status = if state.interrupted {
                 RunStatus::Interrupted
             } else if matches!(state.status(), RunStatus::Skipped | RunStatus::Info) {
@@ -462,6 +470,23 @@ fn expected_duration(options: &RebuildRunOptions, duration: f64) -> f64 {
     }
 }
 
+fn abort_requested(options: &RebuildRunOptions) -> bool {
+    options
+        .stop_file
+        .as_deref()
+        .is_some_and(crate::stop_control::aborted)
+}
+
+/// Checked between stages, and last of all right before the install, so "stop now" always
+/// leaves the original in place even when no helper process was running to end.
+fn check_abort(context: &Context<'_>, state: &mut FileState) -> Result<(), String> {
+    if abort_requested(context.options) {
+        state.interrupted = true;
+        return Err("Stopped by request.".into());
+    }
+    Ok(())
+}
+
 /// Run one file through every stage. Each stage either advances the shared
 /// `FilePlan`/`state` or returns an error that `process_one` records; the phase
 /// recorded in `state` decides how a late failure is retained.
@@ -473,6 +498,7 @@ fn execute(
 ) -> Result<(), String> {
     let options = context.options;
     let mut plan = analyze_source(context, frame)?;
+    check_abort(context, state)?;
     verify_hdr10plus_sources(context, frame, &mut plan)?;
     plan.content_tune = resolve_content_tune(options, frame.source, &plan, state)?;
     if let Flow::Finished = resolve_dolby_vision(context, frame, state, &mut plan)? {
@@ -483,12 +509,16 @@ fn execute(
         finish_info_only(context, frame, state, &plan, &info_plan);
         return Ok(());
     }
+    check_abort(context, state)?;
     let targets = prepare_output(context, frame, state, &plan)?;
     let hdr10plus = extract_hdr10plus(context, frame, state, work_dir, &plan)?;
+    check_abort(context, state)?;
     encode_video(
         context, frame, state, &plan, &targets, &hdr10plus, info_plan,
     )?;
+    check_abort(context, state)?;
     inject_hdr10plus(context, frame, state, work_dir, &plan, &targets, &hdr10plus)?;
+    check_abort(context, state)?;
     let mut embedded = embed_metadata(context, frame, state, work_dir, &plan, &targets)?;
     if plan.unstorable_data_streams > 0 {
         embedded.notes.push_str(&format!(
@@ -496,9 +526,12 @@ fn execute(
             plan.unstorable_data_streams
         ));
     }
+    check_abort(context, state)?;
     validate_output(context, frame, state, work_dir, &plan, &targets, &embedded)?;
+    check_abort(context, state)?;
     let quality_note = check_quality(context, frame, state, &plan, &targets)?;
     embedded.notes.push_str(&quality_note);
+    check_abort(context, state)?;
     install_output(context, frame, state, &targets, &embedded)
 }
 

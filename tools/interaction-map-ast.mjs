@@ -45,7 +45,8 @@ export function sourceSlice(source, node) {
 export function expressionForAttribute(attribute) {
   if (!attribute) return null;
   if (attribute.type === "EventHandler") return attribute.expression ?? null;
-  const value = attribute.value ?? [];
+  // A single expression is one node rather than a list, and a bare attribute is `true`.
+  const value = [attribute.value ?? []].flat().filter((item) => item && typeof item === "object");
   const expression = value.find((item) => item.type === "MustacheTag" || item.type === "RawMustacheTag" || item.type === "AttributeShorthand");
   return expression?.expression ?? null;
 }
@@ -53,7 +54,7 @@ export function expressionForAttribute(attribute) {
 export function attributeValue(source, attribute) {
   if (!attribute) return "";
   if (attribute.value === true || attribute.value == null) return "true";
-  return (attribute.value ?? []).map((part) => {
+  return [attribute.value].flat().map((part) => {
     if (part.type === "Text") return part.data;
     if (part.expression) return `{${sourceSlice(source, part.expression)}}`;
     return sourceSlice(source, part);

@@ -47,6 +47,43 @@ fn installed_rename_sync_failure_keeps_paths_and_reports_unconfirmed_durability(
     fs::remove_dir_all(root).unwrap();
 }
 
+#[test]
+fn a_group_that_cannot_be_fully_staged_returns_every_file_to_its_own_name() {
+    let root = scratch();
+    let items = ["a", "b", "c"].map(|name| {
+        let source = root.join(format!("{name}.mkv"));
+        fs::write(&source, name.as_bytes()).unwrap();
+        input(
+            &source,
+            RenameTemplateKind::Movie,
+            "{title}{ext}",
+            &[("title", format!("Renamed {name}").as_str())],
+        )
+    });
+    let plan = build_plan_with_patterns(&root.to_string_lossy(), Vec::from(items), &[]).unwrap();
+    let locked = root.join("b.mkv");
+    let error = apply_plan_with(
+        plan,
+        |_| Ok(()),
+        |from, to| {
+            if from == locked {
+                return Err(io::Error::other("open in a player"));
+            }
+            rename_without_replacing(from, to)
+        },
+    )
+    .unwrap_err();
+    assert!(error.contains("no rename was kept"), "{error}");
+    let mut names = fs::read_dir(&root)
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+        .collect::<Vec<_>>();
+    names.sort();
+    assert_eq!(names, ["a.mkv", "b.mkv", "c.mkv"]);
+    assert_eq!(fs::read(root.join("a.mkv")).unwrap(), b"a");
+    fs::remove_dir_all(root).unwrap();
+}
+
 fn input(
     source: &Path,
     kind: RenameTemplateKind,

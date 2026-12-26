@@ -5,6 +5,7 @@
 // native menu API and the route's actions are injected fakes. Run: pnpm test:app-input
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { createAppInput } from "../src/lib/app-input.ts";
 
@@ -18,7 +19,7 @@ globalThis.HTMLInputElement = FakeInput;
 globalThis.HTMLTextAreaElement = FakeTextArea;
 globalThis.HTMLSelectElement = FakeSelect;
 
-function harness({ hostOver = {}, menuFail = false, selection = "", clipboardFail = false, invokeFail = false } = {}) {
+function harness({ hostOver = {}, menuFail = false, selection = "", clipboardFail = false, invokeFail = false, dialog = null } = {}) {
   const log = [];
   const calls = [];
   const dispatched = [];
@@ -33,11 +34,11 @@ function harness({ hostOver = {}, menuFail = false, selection = "", clipboardFai
   const actions = {
     openPage: (page) => calls.push(["openPage", page]), stopAfterCurrent: async () => { calls.push(["stopAfterCurrent"]); }, beginRun: async () => { calls.push(["beginRun"]); },
     browseFolder: async () => { calls.push(["browseFolder"]); }, analyzeFolder: async () => { calls.push(["analyzeFolder"]); }, loadEnvironment: async () => { calls.push(["loadEnvironment"]); },
-    copyLog: async () => { calls.push(["copyLog"]); }, tick: async () => { calls.push(["tick"]); },
+    copyLog: async () => { calls.push(["copyLog"]); }, toggleCommandPalette: () => { calls.push(["palette"]); }, focusSearch: async () => { calls.push(["search"]); }, tick: async () => { calls.push(["tick"]); },
   };
   class FakeKeyboardEvent { constructor(type, init) { this.type = type; Object.assign(this, init); } }
   const env = {
-    document: { activeElement: new FakeHTMLElement({ outerHTML: "<button>x</button>" }), title: "HEVC", body: { innerText: "page text" } },
+    document: { activeElement: new FakeHTMLElement({ outerHTML: "<button>x</button>" }), title: "HEVC", body: { innerText: "page text" }, querySelector: () => dialog },
     window: { dispatchEvent: (event) => dispatched.push(event), getSelection: () => ({ toString: () => selection }) },
     navigator: { clipboard: { writeText: async (value) => { if (clipboardFail) throw new Error("denied"); calls.push(["clipboard", value]); } } },
     KeyboardEvent: FakeKeyboardEvent,
@@ -260,4 +261,29 @@ test("showNativeContextMenu replaces an open menu and reports a failure", async 
   const failing = harness({ menuFail: true });
   await failing.input.showNativeContextMenu([{ item: "Copy" }]);
   assert.deepEqual(failing.log, [["error", "Could not open the native context menu: Error: no menu"]]);
+});
+
+test("Ctrl+K toggles the palette and Ctrl+F finds in the library, but neither opens over another dialog", () => {
+  const press = (key, dialog) => {
+    const { input, calls } = harness({ dialog });
+    let prevented = false;
+    input.handleGlobalKeydown({ key, ctrlKey: true, altKey: false, metaKey: false, shiftKey: false, target: new FakeInput(), preventDefault: () => { prevented = true; } });
+    assert.equal(prevented, true);
+    return calls.map(([name]) => name);
+  };
+  const other = { classList: { contains: () => false } };
+  const palette = { classList: { contains: (name) => name === "command-palette" } };
+  assert.deepEqual(press("k", null), ["palette"]);
+  assert.deepEqual(press("K", palette), ["palette"]);
+  assert.deepEqual(press("k", other), []);
+  assert.deepEqual(press("f", null), ["search"]);
+  assert.deepEqual(press("f", other), []);
+});
+
+// The native snapshot finds the library label by selector, so a renamed element would silently empty it.
+test("the native control channel reads a library label that the header still renders", () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const selector = read("../src-tauri/src/agent_control.rs").match(/const label = document\.querySelector\("\.([\w-]+) span"\)/);
+  assert.ok(selector, "agent_control.rs names the label element");
+  assert.match(read("../src/lib/views/ShellHeader.svelte"), new RegExp(`class="${selector[1]}"[^\\n]*<span>`));
 });

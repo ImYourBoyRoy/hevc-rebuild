@@ -11,6 +11,7 @@ pub(super) fn run_integrity_job(
     tool_paths: ToolPaths,
     stop_file: PathBuf,
 ) {
+    let _awake = crate::keep_awake::hold("Processing media");
     let result = crate::integrity::check_paths(
         &files,
         level,
@@ -454,6 +455,7 @@ pub(super) fn run_check_job(
     stop_file: PathBuf,
     queue_sync: Option<QueueRunSync>,
 ) {
+    let _awake = crate::keep_awake::hold("Processing media");
     let outcome = execute_native_check(&jobs, &id, &prepared, &stop_file);
     finish_media_job(jobs, id, stop_file, queue_sync, outcome);
 }
@@ -465,6 +467,7 @@ pub(super) fn run_media_job(
     stop_file: PathBuf,
     queue_sync: Option<QueueRunSync>,
 ) {
+    let _awake = crate::keep_awake::hold("Processing media");
     let outcome = execute_media_args(&jobs, &id, &args, false);
     finish_media_job(jobs, id, stop_file, queue_sync, outcome);
 }
@@ -551,6 +554,7 @@ pub(super) fn run_media_queue_job(
     stop_on_error: bool,
     echo_to_stderr: bool,
 ) {
+    let _awake = crate::keep_awake::hold("Processing media");
     let total_files = plans
         .iter()
         .map(|plan| plan.run.selected_files.len())

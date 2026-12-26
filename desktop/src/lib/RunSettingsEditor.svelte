@@ -143,7 +143,6 @@
 
 <Modal open={open} class="run-settings-modal" labelId="run-settings-title" onClose={onClose}>
   <button class="icon-button modal-close" type="button" aria-label="Close current-run settings" onclick={onClose}><X size={18} /></button>
-  <div class="eyebrow">CURRENT RUN ONLY</div>
   <h2 id="run-settings-title">Adjust this run</h2>
   <p class="run-settings-lead">
     {#if singleFile}Editing <strong>{fileName(firstEntry?.path ?? "")}</strong>.{:else}Editing {entries.length} selected files.{/if}

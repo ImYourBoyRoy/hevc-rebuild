@@ -98,21 +98,25 @@ export function reorderSourceEntries(sources: MediaQueueSource[], sourceRoot: st
   });
 }
 
-export function removeEntryFromSources(sources: MediaQueueSource[], path: string): { sources: MediaQueueSource[]; removed: boolean } {
-  const key = queuePathKey(path);
-  let removed = false;
-  const next = sources.map((source) => {
-    if (!source.scanResult?.entries.some((entry) => queuePathKey(entry.path) === key)) return source;
-    removed = true;
-    const entries = source.scanResult.entries.filter((entry) => queuePathKey(entry.path) !== key);
+/** The given paths that are really queued, in the given order and spelling. */
+export function queuedPathsAmong(sources: MediaQueueSource[], paths: string[]): string[] {
+  const queued = new Set(sources.flatMap((source) => source.scanResult?.entries.map((entry) => queuePathKey(entry.path)) ?? []));
+  return [...new Set(paths)].filter((path) => queued.has(queuePathKey(path)));
+}
+
+export function removeEntriesFromSources(sources: MediaQueueSource[], paths: string[]): MediaQueueSource[] {
+  const keys = new Map(paths.map((path) => [queuePathKey(path), path]));
+  return sources.map((source) => {
+    const gone = source.scanResult?.entries.filter((entry) => keys.has(queuePathKey(entry.path))) ?? [];
+    if (!source.scanResult || !gone.length) return source;
+    const entries = source.scanResult.entries.filter((entry) => !keys.has(queuePathKey(entry.path)));
     return {
       ...source,
       scanResult: { ...source.scanResult, entries, candidate_count: entries.length },
-      excludedPaths: [...new Set([...(source.excludedPaths ?? []), path])],
+      excludedPaths: [...new Set([...(source.excludedPaths ?? []), ...gone.map((entry) => keys.get(queuePathKey(entry.path))!)])],
       entryOrder: entries.map((entry) => entry.path),
     };
   });
-  return { sources: next, removed };
 }
 
 export function restoreExcludedFiles(sources: MediaQueueSource[], sourceRoot: string): MediaQueueSource[] {
@@ -132,10 +136,10 @@ function filterRecord<T>(record: Record<string, T>, keep: (path: string) => bool
   return Object.fromEntries(Object.entries(record).filter(([path]) => keep(path)));
 }
 
-/** Drops one file from every per-file record. Series reviews are keyed by folder and are left alone. */
-export function withoutQueuePath(path: string, records: QueuePerFileRecords): QueuePerFileRecords {
-  const key = queuePathKey(path);
-  const keep = (candidate: string) => queuePathKey(candidate) !== key;
+/** Drops files from every per-file record. Series reviews are keyed by folder and are left alone. */
+export function withoutQueuePaths(paths: string[], records: QueuePerFileRecords): QueuePerFileRecords {
+  const keys = new Set(paths.map(queuePathKey));
+  const keep = (candidate: string) => !keys.has(queuePathKey(candidate));
   return {
     selectedPaths: records.selectedPaths.filter(keep),
     fileTuneOverrides: filterRecord(records.fileTuneOverrides, keep),

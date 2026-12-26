@@ -80,12 +80,54 @@ The channel is local-only, has no shell execution, returns bounded text/state,
 and is disabled unless explicitly enabled. The global keyboard map is F8 for
 Help, Alt+1 Library, Alt+2 Run, Alt+3 YouTube, Alt+4 Settings, Alt+5 Reports,
 Alt+6 Help, Alt+M metadata, Alt+S stop-after-current, Alt+Shift+S stop-now
-confirmation, and Ctrl+Enter start. Native pickers, OS drag/drop, screen-reader
+confirmation, Ctrl+Enter start, Ctrl+K command search, and Ctrl+F find in the
+library. Native pickers, OS drag/drop, screen-reader
 announcements, close/reopen, and stop-now during a live encode still require a
 real-window walkthrough; synthetic browser tests do not close those gates.
 System WebDriver may be used by maintainers, but is never a runtime dependency.
 
+## Remote builds and cache lifecycle
+
+Maintainer compilation, Clippy, tests, and release builds belong on the sibling
+Remote_Build server. Follow its remote-project-build skill, use a unique project
+slug, and use a reviewed project task template with the exact per-project cache
+policy. The project slug is `hevc-rebuild` (registered 2026-12-26): upload the
+repository root, then run `tauri-linux-vm` with `app_dir=desktop`,
+`bundles=deb`, `checks=run` for Clippy-free lib tests plus a package.
+Do not guess a generic task, upload the checkout blindly, or run repeated full
+Tauri builds on this workstation; treat the gate list below as the required
+matrix for anything that template does not cover.
+
+Use pnpm tauri dev only for a single interactive native QA session, then close
+it. Batch ordinary edits and reuse the remote project cache. A cold rebuild is
+for a lockfile or toolchain change, a confirmed cache problem, a configured
+cache age/high-water trigger, or release acceptance. Purge only the exact
+project target through Remote_Build's guarded cache policy after required
+artifacts have been collected and verified. Never run a global Cargo or temp
+directory purge.
+
+Build cleanup applies only to project-owned compiler output and verified
+temporary build workspaces. Preserve source media, app state, reports, failed
+outputs, and all resolved work directories, including source-adjacent
+.hevc-rebuild-work; those can contain user work and are not build caches.
+
+### Browser-contract cache retention
+
+desktop/tests/browser-contract-runner.mjs creates a separate
+desktop/.native-smoke/browser-contracts/acceptance-* directory per run and
+points Vite's cacheDir at that run's cache/ child. The runner deliberately
+retains these directories, so Vite caches can accumulate independently of
+Cargo targets. After the matching browser and fixture-server processes exit,
+remove only cache/ children from completed runs whose success is confirmed;
+preserve failed or ambiguous run caches, contract files, Playwright output,
+server logs, and reports. Keep the newest five successful caches unless a
+release or investigation requires more. Do not delete the whole .native-smoke
+tree or deb-extracted-package-review. For existing runs without clear result
+evidence, mark them needs-review; age alone is not proof of success.
+
 ## Verification and release gates
+
+Run the maintainer gate matrix remotely once a verified adapter is available.
 
 Use the pinned Node/pnpm versions from `.nvmrc`, `package.json`, and CI. The
 Rust MSRV is controlled by the current Tauri release and the lockfile. Before

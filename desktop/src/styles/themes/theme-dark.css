@@ -36,6 +36,11 @@
   --theme-shadow: 0 1px 0 rgb(255 255 255 / 3%) inset, 0 10px 26px rgb(0 0 0 / 28%);
   --theme-elev-2: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 16px 36px rgb(0 0 0 / 40%);
 }
+/* Material: bead-blasted graphite with a soft light along the top edge. The grain dithers the gradient, so it never bands. */
+.app-shell[data-palette="dark"] { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0.13 0 0 0 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.app-shell[data-palette="dark"] .main-panel { background-color: var(--theme-page); background-image: var(--grain), radial-gradient(130% 80% at 50% -20%, #1c2829 0%, #10181a 52%, #0b1112 100%); }
+.app-shell[data-palette="dark"] .sidebar { background-image: var(--grain), linear-gradient(180deg, #131d1f 0%, #0a1113 100%); box-shadow: inset -1px 0 0 rgb(0 0 0 / 60%), inset -2px 0 0 rgb(255 255 255 / 3%); }
+.app-shell[data-palette="dark"] :is(.card-surface, .table-card, .settings-card, .library-poster-card) { background: linear-gradient(180deg, #1a2628, #151f21); border-color: #2b3b3e; box-shadow: 0 1px 0 rgb(255 255 255 / 6%) inset, 0 1px 2px rgb(0 0 0 / 40%), 0 10px 24px rgb(0 0 0 / 22%); }
 .app-shell[data-theme="dark"] .topbar { backdrop-filter: saturate(1.2) blur(12px); border-bottom-color: var(--theme-line); }
 .app-shell[data-theme="dark"] .button.primary { color: var(--theme-on-accent); box-shadow: 0 1px 0 rgb(255 255 255 / 25%) inset, 0 6px 16px color-mix(in srgb, var(--theme-accent) 18%, transparent); }
 .app-shell[data-theme="dark"] .button.secondary { background: var(--theme-raised); color: var(--theme-text); }

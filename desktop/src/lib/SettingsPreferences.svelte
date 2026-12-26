@@ -111,7 +111,7 @@
 </script>
 <!-- the app stylesheets (src/styles/app) explicitly scopes settings/provider/credential/cache/filter families; draft bindings are owned by the route, which owns validation, secure storage and native effects. -->
         <section class="page-heading settings-page-heading">
-          <div><div class="eyebrow">APP-WIDE PREFERENCES</div><h1>Settings</h1><p>Choose the services and defaults the library tools use across the app.</p></div>
+          <div><h1>Settings</h1><p>Choose the services and defaults the library tools use across the app.</p></div>
           <div class="heading-actions">
             {#if preferenceStorage}<div class="library-chip"><Settings2 size={15} /><span title={preferenceStorage.settingsFile}>{preferenceStorage.portable ? "Portable profile" : "User profile"}</span></div>{/if}
             {#if settings}<button class="button primary" type="button" disabled={!settingsChanged || workflowBusy} onclick={saveSettings}>{settingsChanged ? "Save app defaults" : "Defaults saved"}</button>{/if}
@@ -149,16 +149,16 @@
           </label>
 
           <div class="metadata-source-grid" aria-label="Available metadata providers">
-            <article class="metadata-provider-card" class:provider-selected={appPreferences.metadataSources.tmdb}>
+            <article class={["metadata-provider-card", { "provider-selected": appPreferences.metadataSources.tmdb }]}>
               <div class="metadata-provider-card-top">
                 <label class="metadata-provider-choice"><input type="checkbox" checked={appPreferences.metadataSources.tmdb} onchange={(event) => updateMetadataSources({ tmdb: event.currentTarget.checked })} /><strong>TMDB</strong></label>
-                <span class="provider-state" class:provider-state-ready={tmdbCredentialStatus.configured} class:provider-state-needed={!tmdbCredentialStatus.configured}>{tmdbCredentialStatus.configured ? "Token saved" : "Token required"}</span>
+                <span class={["provider-state", { "provider-state-ready": tmdbCredentialStatus.configured, "provider-state-needed": !tmdbCredentialStatus.configured }]}>{tmdbCredentialStatus.configured ? "Token saved" : "Token required"}</span>
               </div>
               <p>Movies and series, localized details, episode guides, ratings, and artwork.</p>
               {#if !tmdbCredentialStatus.configured}<button class="provider-setup-link" type="button" onclick={() => void openMetadataProviderSettings("tmdb")}>Add TMDB token <ArrowRight size={14} /></button>{/if}
             </article>
 
-            <article class="metadata-provider-card" class:provider-selected={appPreferences.metadataSources.wikidata}>
+            <article class={["metadata-provider-card", { "provider-selected": appPreferences.metadataSources.wikidata }]}>
               <div class="metadata-provider-card-top">
                 <label class="metadata-provider-choice"><input type="checkbox" checked={appPreferences.metadataSources.wikidata} onchange={(event) => updateMetadataSources({ wikidata: event.currentTarget.checked })} /><strong>Wikidata</strong></label>
                 <span class="provider-state provider-state-open">Open catalog</span>
@@ -166,7 +166,7 @@
               <p>Movie titles, release years, language-aware labels, and links to related public records. Coverage varies by film.</p>
             </article>
 
-            <article class="metadata-provider-card" class:provider-selected={appPreferences.metadataSources.tvmaze}>
+            <article class={["metadata-provider-card", { "provider-selected": appPreferences.metadataSources.tvmaze }]}>
               <div class="metadata-provider-card-top">
                 <label class="metadata-provider-choice"><input type="checkbox" checked={appPreferences.metadataSources.tvmaze} onchange={(event) => updateMetadataSources({ tvmaze: event.currentTarget.checked })} /><strong>TVmaze</strong></label>
                 <span class="provider-state provider-state-open">No key needed</span>
@@ -174,10 +174,10 @@
               <p>TV series, seasons, episodes, audience ratings, and artwork. Descriptions use the language supplied by contributors.</p>
             </article>
 
-            <article class="metadata-provider-card" class:provider-selected={appPreferences.metadataSources.tvdb}>
+            <article class={["metadata-provider-card", { "provider-selected": appPreferences.metadataSources.tvdb }]}>
               <div class="metadata-provider-card-top">
                 <label class="metadata-provider-choice"><input type="checkbox" checked={appPreferences.metadataSources.tvdb} onchange={(event) => updateMetadataSources({ tvdb: event.currentTarget.checked })} /><strong>TheTVDB</strong></label>
-                <span class="provider-state" class:provider-state-ready={tvdbCredentialStatus.configured} class:provider-state-needed={!tvdbCredentialStatus.configured}>{tvdbCredentialStatus.configured ? "Key saved" : "Project key required"}</span>
+                <span class={["provider-state", { "provider-state-ready": tvdbCredentialStatus.configured, "provider-state-needed": !tvdbCredentialStatus.configured }]}>{tvdbCredentialStatus.configured ? "Key saved" : "Project key required"}</span>
               </div>
               <p>TV and movie records, posters, and the provider’s default season order. Anime may use different aired, DVD, or absolute episode numbering.</p>
               {#if !tvdbCredentialStatus.configured}<button class="provider-setup-link" type="button" onclick={() => void openMetadataProviderSettings("tvdb")}>Set up TheTVDB access <ArrowRight size={14} /></button>{/if}
@@ -187,7 +187,7 @@
           <section class="metadata-credential-card" id="tmdb-credential-settings" aria-labelledby="tmdb-credential-title">
             <div class="metadata-credential-heading">
               <div><strong id="tmdb-credential-title">TMDB API Read Access Token</strong><small>{tmdbCredentialStatus.configured ? "Saved in this user’s operating-system keyring." : desktopShell ? "Add a token to include TMDB results in searches." : "Open the installed desktop app to save this token securely."}</small></div>
-              <span class="status-tag" class:status-ready={tmdbCredentialStatus.configured} class:status-warning={!desktopShell} class:status-error={desktopShell && !tmdbCredentialStatus.secureStoreAvailable}>{tmdbCredentialStatus.configured ? "TOKEN SAVED" : desktopShell ? tmdbCredentialStatus.secureStoreAvailable ? "SETUP NEEDED" : "KEYRING UNAVAILABLE" : "DESKTOP APP"}</span>
+              <span class={["status-tag", { "status-ready": tmdbCredentialStatus.configured, "status-warning": !desktopShell, "status-error": desktopShell && !tmdbCredentialStatus.secureStoreAvailable }]}>{tmdbCredentialStatus.configured ? "TOKEN SAVED" : desktopShell ? tmdbCredentialStatus.secureStoreAvailable ? "SETUP NEEDED" : "KEYRING UNAVAILABLE" : "DESKTOP APP"}</span>
             </div>
             {#if tmdbCredentialStatus.message}<p class="metadata-credential-message" role="status">{tmdbCredentialStatus.message}</p>{/if}
             <label class="metadata-token" for="tmdb-api-token">{tmdbCredentialStatus.configured ? "Saved token or replacement" : "API Read Access Token"}
@@ -203,7 +203,7 @@
           <section class="metadata-credential-card tvdb-credential-card" id="tvdb-credential-settings" aria-labelledby="tvdb-credential-title">
             <div class="metadata-credential-heading">
               <div><strong id="tvdb-credential-title">TheTVDB project access</strong><small>{tvdbCredentialStatus.configured ? `Project key saved${tvdbCredentialStatus.subscriberPinConfigured ? " with subscriber PIN" : ""} in this user’s operating-system keyring.` : desktopShell ? "Enter a project API key before TheTVDB can be searched." : "Open the installed desktop app to save credentials securely."}</small></div>
-              <span class="status-tag" class:status-ready={tvdbCredentialStatus.configured} class:status-warning={!desktopShell} class:status-error={desktopShell && !tvdbCredentialStatus.secureStoreAvailable}>{tvdbCredentialStatus.configured ? "KEY SAVED" : desktopShell ? tvdbCredentialStatus.secureStoreAvailable ? "SETUP NEEDED" : "KEYRING UNAVAILABLE" : "DESKTOP APP"}</span>
+              <span class={["status-tag", { "status-ready": tvdbCredentialStatus.configured, "status-warning": !desktopShell, "status-error": desktopShell && !tvdbCredentialStatus.secureStoreAvailable }]}>{tvdbCredentialStatus.configured ? "KEY SAVED" : desktopShell ? tvdbCredentialStatus.secureStoreAvailable ? "SETUP NEEDED" : "KEYRING UNAVAILABLE" : "DESKTOP APP"}</span>
             </div>
             {#if tvdbCredentialStatus.message}<p class="metadata-credential-message" role="status">{tvdbCredentialStatus.message}</p>{/if}
             <p class="provider-access-copy">The key belongs to a TheTVDB API project. Direct access requires an approved project access model; subscriber-supported keys may also require your personal PIN. Check current terms with TheTVDB before saving a key.</p>
@@ -307,9 +307,9 @@
           <p class="filename-filter-help">Ignores case. <code>*</code> matches any length and <code>?</code> matches one character. With no include patterns, every supported name is scanned. Excludes override includes and match files and folders. The starting chips skip extras, samples, trailers, and hidden folders; remove a chip to scan that name. App state folders stay excluded.</p>
           <div class="filename-filter-columns">
             {#each [{ kind: "include", title: "Include names", hint: "Only names matching at least one pattern are scanned." }, { kind: "exclude", title: "Exclude names", hint: "Names matching any pattern are skipped." }] as filter (filter.kind)}
-              {@const kind = filter.kind as "include" | "exclude"}
-              {@const key = kind === "include" ? "filenameIncludePatterns" : "filenameExcludePatterns"}
-              {@const draft = kind === "include" ? newFilenameIncludePattern : newFilenameExcludePattern}
+              {const kind = $derived(filter.kind as "include" | "exclude")}
+              {const key = $derived(kind === "include" ? "filenameIncludePatterns" : "filenameExcludePatterns")}
+              {const draft = $derived(kind === "include" ? newFilenameIncludePattern : newFilenameExcludePattern)}
               <div class="filename-filter-list">
                 <div class="filename-filter-heading"><strong>{filter.title}</strong><span>{appPreferences[key].length}/100</span></div>
                 <small>{filter.hint}</small>

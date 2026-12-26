@@ -17,7 +17,7 @@
   import type { createSearchPanel } from "#lib/search-panel.js";
 
   type Props = {
-    derived: WorkbenchDerived;
+    bench: WorkbenchDerived;
     applyArtworkSave: ReturnType<typeof createArtworkSave>["applyArtworkSave"];
     applyNames: ReturnType<typeof createOrganizerRename>["applyNames"];
     artworkSaveState: WorkbenchArtworkSaveState;
@@ -61,16 +61,16 @@
     toggleMedia: ReturnType<typeof createOrganizerRename>["toggleMedia"];
     updateEpisode: ReturnType<typeof createOrganizerRename>["updateEpisode"];
   };
-  let { derived, applyArtworkSave, applyNames, artworkSaveState, assignCurrentMovie, chooseMovieProviderPoster, chooseOrganizerFolder, chooseSeriesLocalPoster, chooseSeriesLocalSeasonPoster, chooseSeriesProviderPoster, chooseSeriesProviderSeasonPoster, compactItemMode, createMetadataOnlyCopies, currentReviewedSeriesRoot, currentSeriesYearMismatch, episodeForKey, loadLocalArtworkPreviews, localAssetsState, localDirectoryAssets, movieArtworkTargets, movieAssignments = $bindable(), organizerState, organizerTemplates = $bindable(), plannedArtworkPaths, previewNames, renameState, saveOrganizerTemplates, scanCurrentSeriesFolder, scanResult, searchCurrentSeriesRecord, searchMovieRecord, searchState, selectAllMedia, selectedMediaPaths = $bindable(), selectedMovieArtwork, selectedPathsInOrganizer, selectedSeasonArtwork, selectedSeriesArtwork, seriesAssignments = $bindable(), stageArtworkSave, stageCurrentFilmPoster, toggleMedia, updateEpisode }: Props = $props();
+  let { bench, applyArtworkSave, applyNames, artworkSaveState, assignCurrentMovie, chooseMovieProviderPoster, chooseOrganizerFolder, chooseSeriesLocalPoster, chooseSeriesLocalSeasonPoster, chooseSeriesProviderPoster, chooseSeriesProviderSeasonPoster, compactItemMode, createMetadataOnlyCopies, currentReviewedSeriesRoot, currentSeriesYearMismatch, episodeForKey, loadLocalArtworkPreviews, localAssetsState, localDirectoryAssets, movieArtworkTargets, movieAssignments = $bindable(), organizerState, organizerTemplates = $bindable(), plannedArtworkPaths, previewNames, renameState, saveOrganizerTemplates, scanCurrentSeriesFolder, scanResult, searchCurrentSeriesRecord, searchMovieRecord, searchState, selectAllMedia, selectedMediaPaths = $bindable(), selectedMovieArtwork, selectedPathsInOrganizer, selectedSeasonArtwork, selectedSeriesArtwork, seriesAssignments = $bindable(), stageArtworkSave, stageCurrentFilmPoster, toggleMedia, updateEpisode }: Props = $props();
 </script>
 
     <section class="metadata-detail card-surface">
       {#if searchState.loadingDetail}
         <div class="metadata-empty"><LoaderCircle size={24} class="spin" /><strong>Loading {searchState.mediaKind === "movie" ? "film" : "series"} details</strong><span>{searchState.mediaKind === "movie" ? "Getting title information, certification and artwork." : "Getting show details, seasons, episodes and series artwork."}</span></div>
       {:else if searchState.detail}
-        <div class="metadata-detail-heading"><div><div class="eyebrow">REVIEWED SOURCE RECORD</div><h2>{searchState.detail.title}{#if searchState.detail.year} <span>({searchState.detail.year})</span>{/if}</h2><p>{searchState.detail.originalTitle && searchState.detail.originalTitle !== searchState.detail.title ? `Original title: ${searchState.detail.originalTitle} · ` : ""}{searchState.detail.genres.join(" · ") || searchState.detail.attribution}</p><small class="metadata-provider-attribution">{searchState.detail.attribution}</small>{#if searchState.detail.episodeOrderLabel}<div class="metadata-episode-order-note"><strong>Episode numbering:</strong> {searchState.detail.episodeOrderLabel}. Check it against the source files before assigning episodes.</div>{/if}</div>{#if safeHttpUrl(searchState.detail.sourceUrl)}<a class="button secondary" href={safeHttpUrl(searchState.detail.sourceUrl) ?? undefined} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Open source</a>{/if}</div>
+        <div class="metadata-detail-heading"><div><h2>{searchState.detail.title}{#if searchState.detail.year} <span>({searchState.detail.year})</span>{/if}</h2><p>{searchState.detail.originalTitle && searchState.detail.originalTitle !== searchState.detail.title ? `Original title: ${searchState.detail.originalTitle} · ` : ""}{searchState.detail.genres.join(" · ") || searchState.detail.attribution}</p><small class="metadata-provider-attribution">{searchState.detail.attribution}</small>{#if searchState.detail.episodeOrderLabel}<div class="metadata-episode-order-note"><strong>Episode numbering:</strong> {searchState.detail.episodeOrderLabel}. Check it against the source files before assigning episodes.</div>{/if}</div>{#if safeHttpUrl(searchState.detail.sourceUrl)}<a class="button secondary" href={safeHttpUrl(searchState.detail.sourceUrl) ?? undefined} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Open source</a>{/if}</div>
         {#if currentSeriesYearMismatch()}
-          {@const mismatch = currentSeriesYearMismatch()}
+          {const mismatch = $derived(currentSeriesYearMismatch())}
           <div class="metadata-episode-order-note metadata-series-year-warning" role="alert">
             <strong>Check the series year before renaming</strong>
             <span>{mismatch?.text}. This may be a different series or a different listing year.</span>
@@ -84,14 +84,14 @@
           {#if searchState.mediaKind === "tv"}<div><small>SEASONS</small><strong>{searchState.detail.seasons.length}</strong></div><div><small>EPISODES</small><strong>{searchState.detail.episodes.length}</strong></div>{/if}
         </div>
         {#if searchState.mediaKind === "tv" && organizerState.organizerScan && localDirectoryAssets(organizerState.organizerScan.root)?.artwork.length}
-          {@const localShowArt = localDirectoryAssets(organizerState.organizerScan.root)?.artwork ?? []}
+          {const localShowArt = $derived(localDirectoryAssets(organizerState.organizerScan.root)?.artwork ?? [])}
           <section class="metadata-local-artwork-section">
             <div class="metadata-artwork-heading"><h3>Artwork already beside this series</h3><small>Choose a local image to use as the show poster. The original image stays where it is.</small></div>
             <div class="metadata-local-artwork-grid">
               {#each localShowArt.slice(0, 4) as image (image.path)}
                 <figure>
                   {#if localAssetsState.localArtworkPreviews[image.path]}<img src={localAssetsState.localArtworkPreviews[image.path]} alt={`${image.role}: ${image.name}`} />{:else if localAssetsState.localArtworkPreviewBusy[image.path]}<span>Loading preview…</span>{:else}<button class="link-button" onclick={() => loadLocalArtworkPreviews([image])}>Load preview</button>{/if}
-                  <button type="button" class="metadata-artwork-choice" class:selected={seriesAssignments[currentReviewedSeriesRoot()]?.localPosterPath === image.path} onclick={() => chooseSeriesLocalPoster(image.path)}>{seriesAssignments[currentReviewedSeriesRoot()]?.localPosterPath === image.path ? "Clear local poster" : "Use as series poster"}</button>
+                  <button type="button" class={["metadata-artwork-choice", { selected: seriesAssignments[currentReviewedSeriesRoot()]?.localPosterPath === image.path }]} onclick={() => chooseSeriesLocalPoster(image.path)}>{seriesAssignments[currentReviewedSeriesRoot()]?.localPosterPath === image.path ? "Clear local poster" : "Use as series poster"}</button>
                   <figcaption>{image.role} · {image.name}</figcaption>
                 </figure>
               {/each}
@@ -111,7 +111,7 @@
           <div class="metadata-artwork-heading"><h3>{searchState.mediaKind === "movie" ? "Poster options" : "Series poster options"}</h3><small>Select a preferred poster after checking its source and reuse terms.</small></div>
           <div class="metadata-artwork-grid">
             {#each searchState.detail.artwork as image (image.id)}
-              <article class="metadata-artwork" class:selected={organizerState.selectedArtwork[searchState.mediaKind === "movie" ? "movie" : "series"] === image.id}>
+              <article class={["metadata-artwork", { selected: organizerState.selectedArtwork[searchState.mediaKind === "movie" ? "movie" : "series"] === image.id }]}>
                 <a href={safeHttpUrl(image.sourceUrl) ?? undefined} target="_blank" rel="noreferrer"><img src={image.thumbnailUrl} alt={image.title} loading="lazy" /></a>
                 <div><strong>{image.title}</strong><small>{image.attribution ?? image.provider}{#if image.license} · {image.license}{/if}</small>{#if image.licenseUrl}<a href={safeHttpUrl(image.licenseUrl) ?? undefined} target="_blank" rel="noreferrer">Review image license</a>{/if}</div>
                 <button class="metadata-artwork-choice" disabled={artworkSaveState.artworkBusy} onclick={() => searchState.mediaKind === "tv" ? chooseSeriesProviderPoster(image.id) : (organizerState.selectedArtwork = { ...organizerState.selectedArtwork, movie: image.id }, artworkSaveState.pendingArtworkSave = null, artworkSaveState.artworkMessage = "")}>
@@ -127,10 +127,10 @@
             {#if selectedPathsInOrganizer().length && !movieArtworkTargets().length}<small class="metadata-warning">Assign this reviewed title to the selected movie files before saving its poster.</small>{/if}
           </div>
         {:else if organizerState.organizerScan && searchState.mediaKind === "tv"}
-          {@const seriesRoot = organizerState.organizerScan.root}
-          {@const seriesArt = selectedSeriesArtwork()}
+          {const seriesRoot = $derived(organizerState.organizerScan.root)}
+          {const seriesArt = $derived(selectedSeriesArtwork())}
           {#if seriesArt}
-            {@const seriesExtension = artworkFileExtension(seriesArt)}
+            {const seriesExtension = $derived(artworkFileExtension(seriesArt))}
             <div class="metadata-artwork-save-actions"><button class="button secondary" disabled={artworkSaveState.artworkBusy} onclick={() => stageArtworkSave(seriesArt, seriesArtworkTargets(seriesRoot), "series poster for Kodi, Jellyfin, and Plex", [{ kind: "series", seriesRoot, candidateId: seriesArt.id }, null])}>Review series poster destinations</button><small>Copies will use <code>folder.{seriesExtension}</code> and <code>poster.{seriesExtension}</code> at the series root, with one source and license record for each. The saved folder image will be used in rebuilds.</small></div>
           {/if}
         {/if}
@@ -138,24 +138,24 @@
           <section class="metadata-season-list"><h3>Series seasons</h3>{#each searchState.detail.seasons as season (season.number)}
             <div class="metadata-season-row"><strong>{season.title ?? `Season ${season.number}`}</strong><span>{season.yearStart ?? "Dates unknown"}</span>
               {#if season.artwork.length}<div class="metadata-season-artwork">{#each season.artwork as image (image.id)}
-                <button class:selected={organizerState.selectedArtwork[`season:${season.number}`] === image.id} disabled={artworkSaveState.artworkBusy} title={`Choose ${image.title} for ${season.title ?? `Season ${season.number}`}`} onclick={() => chooseSeriesProviderSeasonPoster(season.number ?? 0, image.id)}>
+                <button class={{ selected: organizerState.selectedArtwork[`season:${season.number}`] === image.id }} disabled={artworkSaveState.artworkBusy} title={`Choose ${image.title} for ${season.title ?? `Season ${season.number}`}`} onclick={() => chooseSeriesProviderSeasonPoster(season.number ?? 0, image.id)}>
                   <img src={image.thumbnailUrl} alt={image.title} loading="lazy" />{organizerState.selectedArtwork[`season:${season.number}`] === image.id ? "Selected" : "Use season poster"}
                 </button>
               {/each}</div>{/if}
               {#if organizerState.organizerScan && season.number !== null}
-                {@const seasonNumber = season.number}
-                {@const seasonRoot = organizerState.organizerScan.root}
-                {@const seasonDirectory = organizerState.organizerScan.seasonDirectories.find((item) => item.season === seasonNumber)}
-                {@const chosenSeasonPoster = selectedSeasonArtwork(seasonNumber)}
+                {const seasonNumber = $derived(season.number)}
+                {const seasonRoot = $derived(organizerState.organizerScan.root)}
+                {const seasonDirectory = $derived(organizerState.organizerScan.seasonDirectories.find((item) => item.season === seasonNumber))}
+                {const chosenSeasonPoster = $derived(selectedSeasonArtwork(seasonNumber))}
                 {#if seasonDirectory && localDirectoryAssets(seasonDirectory.path)?.artwork.length}
-                  {@const localSeasonArt = localDirectoryAssets(seasonDirectory.path)?.artwork ?? []}
+                  {const localSeasonArt = $derived(localDirectoryAssets(seasonDirectory.path)?.artwork ?? [])}
                   <details class="metadata-local-artwork" ontoggle={(event) => event.currentTarget.open && loadLocalArtworkPreviews(localSeasonArt)}>
                     <summary>Local season artwork · {localSeasonArt.length} image{localSeasonArt.length === 1 ? "" : "s"}</summary>
                     <div class="metadata-local-artwork-grid">
                       {#each localSeasonArt.slice(0, 4) as image (image.path)}
                         <figure>
                           {#if localAssetsState.localArtworkPreviews[image.path]}<img src={localAssetsState.localArtworkPreviews[image.path]} alt={`${image.role}: ${image.name}`} />{:else if localAssetsState.localArtworkPreviewBusy[image.path]}<span>Loading preview…</span>{:else}<button class="link-button" onclick={() => loadLocalArtworkPreviews([image])}>Load preview</button>{/if}
-                          <button type="button" class="metadata-artwork-choice" class:selected={seriesAssignments[currentReviewedSeriesRoot()]?.localSeasonPosterPaths[String(seasonNumber)] === image.path} onclick={() => chooseSeriesLocalSeasonPoster(seasonNumber, image.path)}>{seriesAssignments[currentReviewedSeriesRoot()]?.localSeasonPosterPaths[String(seasonNumber)] === image.path ? "Clear season poster" : `Use for Season ${String(seasonNumber).padStart(2, "0")}`}</button>
+                          <button type="button" class={["metadata-artwork-choice", { selected: seriesAssignments[currentReviewedSeriesRoot()]?.localSeasonPosterPaths[String(seasonNumber)] === image.path }]} onclick={() => chooseSeriesLocalSeasonPoster(seasonNumber, image.path)}>{seriesAssignments[currentReviewedSeriesRoot()]?.localSeasonPosterPaths[String(seasonNumber)] === image.path ? "Clear season poster" : `Use for Season ${String(seasonNumber).padStart(2, "0")}`}</button>
                           <figcaption>{image.role} · {image.name}</figcaption>
                         </figure>
                       {/each}
@@ -171,7 +171,7 @@
           <details class="metadata-episodes"><summary>Episode metadata · {searchState.detail.episodes.length} entries</summary><div>{#each searchState.detail.episodes as episode (String(episode.season) + "-" + episode.episode)}<article><strong>S{String(episode.season).padStart(2, "0")}E{String(episode.episode).padStart(2, "0")} · {episode.title}</strong><small>{episode.airdate ?? "Air date unknown"}{#if episode.summary} · {episode.summary}{/if}</small><a href={safeHttpUrl(episode.sourceUrl) ?? undefined} target="_blank" rel="noreferrer">Open source</a></article>{/each}</div></details>
         {/if}
 
-        <section class="metadata-organizer" class:compact-item-organizer={compactItemMode}>
+        <section class={["metadata-organizer", { "compact-item-organizer": compactItemMode }]}>
           <div class="metadata-artwork-heading"><h3>{searchState.mediaKind === "movie" ? "Review film filenames" : "Organize this series"}</h3><small>{organizerState.organizerSource === "analysis" ? "Using the media files from your current analysis. Metadata writes use this selected film or series association." : "Folder scans stay local. Nothing is renamed until you inspect the before/after list and confirm."}</small></div>
           {#if organizerState.organizerSource === "analysis" && searchState.mediaKind === "tv" && organizerState.organizerScan}
             <button class="button secondary" disabled={renameState.renameBusy || artworkSaveState.artworkBusy} onclick={scanCurrentSeriesFolder}><Film size={16} /> Scan complete series folder for full rename</button>
@@ -184,7 +184,7 @@
           {/if}
           {#if organizerState.organizerScan}
           <div class="metadata-folder-summary"><strong>{organizerState.organizerScan.root}</strong><span>{organizerState.organizerScan.files.length} video files · {organizerState.organizerScan.seasonDirectories.length} season folders</span>
-              <div><button class="link-button" onclick={() => selectAllMedia(true)}>{compactItemMode ? searchState.mediaKind === "movie" ? "Select this film" : "Select this episode" : searchState.mediaKind === "movie" ? "Select these files" : "Select supported episodes"}</button><button class="link-button" onclick={() => selectAllMedia(false)}>Clear selection here</button><small>{selectedPathsInOrganizer().length} selected here · shared with Media library</small>{#if searchState.mediaKind === "tv"}<button class="link-button" disabled={!derived.desktop} onclick={searchCurrentSeriesRecord}><Search size={14} /> Search another series title</button>{/if}</div>
+              <div><button class="link-button" onclick={() => selectAllMedia(true)}>{compactItemMode ? searchState.mediaKind === "movie" ? "Select this film" : "Select this episode" : searchState.mediaKind === "movie" ? "Select these files" : "Select supported episodes"}</button><button class="link-button" onclick={() => selectAllMedia(false)}>Clear selection here</button><small>{selectedPathsInOrganizer().length} selected here · shared with Media library</small>{#if searchState.mediaKind === "tv"}<button class="link-button" disabled={!bench.desktop} onclick={searchCurrentSeriesRecord}><Search size={14} /> Search another series title</button>{/if}</div>
               {#if searchState.mediaKind === "tv" && organizerState.organizerScan.files.some((file) => file.multipleEpisodes)}<small class="metadata-warning">Multi-episode files stay out of this rename plan because one filename cannot safely represent several episode matches.</small>{/if}
               {#if searchState.mediaKind === "tv" && organizerState.organizerScan.episodeGaps.length}<small class="metadata-warning">Possible gaps in the filename numbering: {#each organizerState.organizerScan.episodeGaps as gap, index (index)}{#if index > 0} · {/if}Season {gap.season}: {gap.examples.map((episode) => String(episode).padStart(2, "0")).join(", ")}{#if gap.missingCount > gap.examples.length} and {gap.missingCount - gap.examples.length} more{/if}{/each}. Check against the episodes you expect; this filename check cannot identify specials or alternate episode orders.</small>{/if}
               {#if organizerState.organizerScan.truncated}<small class="metadata-warning">The 10,000-file scan limit was reached; series-wide rename is disabled.</small>{/if}
@@ -210,11 +210,11 @@
               </label>
             {:else}
               <div class="metadata-rename-scope" role="radiogroup" aria-label="TV rename scope">
-                <label class:selected={organizerState.tvRenameScope === "series-tree"}>
+                <label class={{ selected: organizerState.tvRenameScope === "series-tree" }}>
                   <input type="radio" name="tv-rename-scope" checked={organizerState.tvRenameScope === "series-tree"} disabled={organizerState.organizerSource === "analysis"} onchange={() => { organizerState.tvRenameScope = "series-tree"; renameState.renamePreview = null; renameState.confirmRename = false; }} />
                   <span><strong>Organize the full series</strong><small>{organizerState.organizerSource === "analysis" ? "Scan the complete series folder first; the library analysis may omit files below its size filter." : "Rename the series folder, season folders, and every selected supported episode. The scan must be complete and all supported episodes must be selected and matched."}</small></span>
                 </label>
-                <label class:selected={organizerState.tvRenameScope === "episodes-only"}>
+                <label class={{ selected: organizerState.tvRenameScope === "episodes-only" }}>
                   <input type="radio" name="tv-rename-scope" checked={organizerState.tvRenameScope === "episodes-only"} onchange={() => { organizerState.tvRenameScope = "episodes-only"; renameState.renamePreview = null; renameState.confirmRename = false; }} />
                   <span><strong>Rename selected episode files only</strong><small>Keep series and season folders exactly as they are. Select one episode for an individual rename or several for a batch.</small></span>
                 </label>
@@ -226,12 +226,12 @@
               </div>
             {/if}
             <div class="metadata-organizer-files">
-              {#each derived.visibleOrganizerFiles as file (file.path)}
-                {@const checked = selectedMediaPaths.includes(file.path)}
-                {@const assigned = episodeForKey(organizerState.episodeAssignments[file.path])}
+              {#each bench.visibleOrganizerFiles as file (file.path)}
+                {const checked = $derived(selectedMediaPaths.includes(file.path))}
+                {const assigned = $derived(episodeForKey(organizerState.episodeAssignments[file.path]))}
                 <article>
                   <label class="metadata-file-check"><input type="checkbox" checked={checked} disabled={searchState.mediaKind === "tv" && file.multipleEpisodes} onchange={(event) => toggleMedia(file.path, event.currentTarget.checked)} /><span><strong>{file.name}</strong><small>{file.parentPath}</small></span></label>
-                  {#if searchState.mediaKind === "movie"}<button class="link-button" disabled={!derived.desktop} onclick={() => searchMovieRecord(file, movieAssignments[file.path]?.title)}><Search size={14} /> Search this film title</button>{/if}
+                  {#if searchState.mediaKind === "movie"}<button class="link-button" disabled={!bench.desktop} onclick={() => searchMovieRecord(file, movieAssignments[file.path]?.title)}><Search size={14} /> Search this film title</button>{/if}
                   {#if searchState.mediaKind === "tv"}
                     {#if file.multipleEpisodes}<span class="metadata-warning">Multi-episode file needs manual split handling</span>{:else}
                       <select aria-label={`Match episode for ${file.name}`} value={organizerState.episodeAssignments[file.path] ?? ""} onchange={(event) => { organizerState.episodeAssignments = { ...organizerState.episodeAssignments, [file.path]: event.currentTarget.value }; renameState.renamePreview = null; }}>
@@ -250,8 +250,8 @@
                   {/if}
                   {#if searchState.mediaKind === "movie"}
                     {#if movieAssignments[file.path]}
-                      {@const assignment = movieAssignments[file.path]}
-                      {@const poster = assignedMoviePoster(assignment)}
+                      {const assignment = $derived(movieAssignments[file.path])}
+                      {const poster = $derived(assignedMoviePoster(assignment))}
                       <div class="metadata-movie-assignment">
                         <strong>Assigned: {assignment.title}{assignment.year ? ` (${assignment.year})` : ""}</strong>
                         <label>Title<input bind:value={movieAssignments[file.path].title} oninput={() => { renameState.renamePreview = null; }} /></label>
@@ -281,12 +281,11 @@
             {#if !compactItemMode}
               <section class="metadata-mkv-action" aria-label="Create a metadata-only MKV copy">
                 <div>
-                  <span class="eyebrow">NO VIDEO ENCODING</span>
                   <h3>Create a tagged MKV copy</h3>
                   <p>Use the reviewed title, metadata and selected poster in a new MKV. Source streams are copied and checked; the original stays in place. Apply the filename changes above first if you want the new copy to use those names.</p>
                   <small>{selectedPathsInOrganizer().length} file{selectedPathsInOrganizer().length === 1 ? "" : "s"} selected in this organizer · destination and collisions are reviewed before the copy starts</small>
                 </div>
-                <button class="button primary" type="button" disabled={!derived.desktop || renameState.renameBusy || !selectedPathsInOrganizer().length} onclick={createMetadataOnlyCopies}>
+                <button class="button primary" type="button" disabled={!bench.desktop || renameState.renameBusy || !selectedPathsInOrganizer().length} onclick={createMetadataOnlyCopies}>
                   <FileText size={16} /> Review MKV output plan <ArrowRight size={15} />
                 </button>
               </section>
@@ -300,7 +299,7 @@
               <div class="metadata-rename-preview">
                 <div><strong>Before → after</strong><span>{renameState.renamePreview.items.length} planned paths · {renameState.renamePreview.conflicts.length} conflicts</span></div>
                 <div class="metadata-rename-table"><div><strong>Current path</strong><strong>After confirmation</strong></div>
-                  {#each renameState.renamePreview.items as item (item.sourcePath)}<div class:unchanged={item.unchanged}><span>{item.sourcePath}</span><span>{item.targetPath}{#if item.unchanged}<small>Unchanged</small>{/if}</span></div>{/each}
+                  {#each renameState.renamePreview.items as item (item.sourcePath)}<div class={{ unchanged: item.unchanged }}><span>{item.sourcePath}</span><span>{item.targetPath}{#if item.unchanged}<small>Unchanged</small>{/if}</span></div>{/each}
                 </div>
                 {#if renameState.renamePreview.conflicts.length}<div class="metadata-conflicts"><strong>Rename blocked · resolve every duplicate or occupied destination</strong>{#each renameState.renamePreview.conflicts as conflict, index (index)}<p>{conflict.reason}<small>{conflict.targetPath}</small></p>{/each}</div>
                 {:else if !renameState.renamePreview.canApply}<small>Every selected name is already correct; no changes will be made.</small>{/if}

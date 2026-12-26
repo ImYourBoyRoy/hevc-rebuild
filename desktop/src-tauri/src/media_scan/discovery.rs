@@ -2,7 +2,7 @@
 
 use super::*;
 
-const MEDIA_EXTENSIONS: &[&str] = &[
+pub(crate) const MEDIA_EXTENSIONS: &[&str] = &[
     "mkv", "mp4", "m4v", "mov", "avi", "ts", "m2ts", "mts", "webm",
 ];
 
@@ -225,11 +225,29 @@ fn is_season_directory(name: &str) -> bool {
         .is_some_and(|character| character.is_ascii_digit())
 }
 
+/// An output that failed validation is kept for review as `Name.error.mkv` (or `Name.error.2.mkv`)
+/// with a `.log` beside it. It is never new work. Without the log it is the user's own file.
+fn is_rejected_output(path: &Path) -> bool {
+    let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) else {
+        return false;
+    };
+    let base = match stem.rsplit_once('.') {
+        Some((base, number))
+            if !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit()) =>
+        {
+            base
+        }
+        _ => stem,
+    };
+    base.ends_with(".error") && path.with_extension("log").is_file()
+}
+
 fn is_candidate(path: &Path, minimum_bytes: u64) -> bool {
     if path.file_name().is_some_and(|name| {
         let name = name.to_string_lossy();
         name.starts_with("Test_") || name.contains(".hevc-rebuild.")
-    }) {
+    }) || is_rejected_output(path)
+    {
         return false;
     }
     let extension = path

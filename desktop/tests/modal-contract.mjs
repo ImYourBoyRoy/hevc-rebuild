@@ -28,9 +28,12 @@ async function contract(page) {
   await open.click(); await page.getByRole('button', { name: 'Cancel', exact: true }).click();
   if (await page.evaluate(() => document.activeElement?.id) !== 'opener') throw new Error('Cancel focus return failed');
   await page.getByRole('checkbox', { name: 'Allow backdrop dismissal' }).check();
-  await open.click(); const box = await dialog.boundingBox();
+  await open.click();
+  // Measure the settled dialog: the click lands 2 px outside it, and an opening dialog still changes size.
+  await dialog.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+  const box = await dialog.boundingBox();
   await page.mouse.click(Math.max(0, box.x - 2), Math.max(0, box.y - 2));
-  if (await dialog.count()) throw new Error('Opt-in backdrop dismissal failed');
+  try { await dialog.waitFor({ state: 'detached', timeout: 2000 }); } catch { throw new Error('Opt-in backdrop dismissal failed'); }
   for (const surface of ['Metadata review', 'Library rename', 'Full rebuild', 'Output preview', 'Recovery', 'Tool repair']) {
     await page.getByRole('combobox', { name: 'Surface' }).selectOption(surface);
     await open.click();

@@ -133,7 +133,7 @@
     {#if posters.length}
       <div class="review-poster-rail" role="listbox" aria-label="Poster choices">
         {#each posters as image (image.path)}
-          <button type="button" role="option" aria-selected={image.path === selectedPosterPath} class:is-selected={image.path === selectedPosterPath} onclick={() => onSelectPoster(image.path)}>
+          <button type="button" role="option" aria-selected={image.path === selectedPosterPath} class={{ "is-selected": image.path === selectedPosterPath }} onclick={() => onSelectPoster(image.path)}>
             {#if image.url}<img src={image.url} alt="" referrerpolicy="no-referrer" />{:else}<span>Poster</span>{/if}
           </button>
         {/each}

@@ -21,6 +21,7 @@
   import "../styles/themes/theme-ion.css";
   import "../styles/themes/theme-breach.css";
   import "../styles/themes/theme-structure.css";
+  import "../styles/themes/theme-shell.css";
   let { children } = $props();
 </script>
 

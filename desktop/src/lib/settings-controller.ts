@@ -38,6 +38,8 @@ export interface SettingsDeps {
   isDesktop: () => boolean;
   host: SettingsHost;
   persistPreferences: (patch: Partial<AppPreferences>, successMessage?: string) => Promise<boolean> | boolean | void;
+  /** Saved defaults apply to every queued source, not only the open one. */
+  refreshSourceSettings: () => Promise<void>;
 }
 
 export function createSettingsController(deps: SettingsDeps) {
@@ -78,7 +80,10 @@ export function createSettingsController(deps: SettingsDeps) {
     try {
       if (h.appPreferences.settings) {
         const folder = h.root.trim() || h.settingsRoot;
-        if (await persistPreferences({ settings: null }, "Removed the saved application profile.") && folder) await loadSettings(folder);
+        if (await persistPreferences({ settings: null }, "Removed the saved application profile.") && folder) {
+          await loadSettings(folder);
+          await deps.refreshSourceSettings();
+        }
       } else {
         h.settings = JSON.parse(h.settingsBaseline) as Settings;
         h.setNotice("Restored the effective settings for this library.", "success");
@@ -95,6 +100,7 @@ export function createSettingsController(deps: SettingsDeps) {
       h.settingsBaseline = JSON.stringify(snapshot);
       h.librarySettingsBaseline = h.librarySettingsBaseline || h.settingsBaseline;
       if (!h.settingsSources.includes("Saved application profile")) h.settingsSources = [...h.settingsSources, "Saved application profile"];
+      await deps.refreshSourceSettings();
     }
   }
 

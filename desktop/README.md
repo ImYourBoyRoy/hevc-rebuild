@@ -19,6 +19,19 @@ metadata-only). Short tests and full rebuilds still use the Python 3 engine. Hos
 
 ## Build
 
+Maintainer builds belong on the sibling Remote_Build server and need a
+reviewed project adapter. No verified HEVC adapter is available as of
+2026-11-29, so do not start a local native release build or submit this
+checkout with a guessed upload task. The command below is a manual owner-run
+fallback; use it only when the remote adapter is unavailable and a local build
+has been explicitly chosen.
+
+Reuse the exact project cache for ordinary changes. A cold rebuild is for
+dependency/toolchain changes, a confirmed cache fault, the configured
+age/high-water threshold, or release acceptance. Cleanup is limited to the
+exact build target after required artifacts are verified; preserve media,
+application state, reports, failed outputs, and resolved work directories.
+
 Build a native package on the target operating system:
 
 ```bash

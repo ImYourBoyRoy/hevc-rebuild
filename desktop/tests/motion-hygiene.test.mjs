@@ -101,3 +101,25 @@ test("every endless loop closes seamlessly", () => {
 test("every documented periodic loop still exists and is used", () => {
   for (const name of Object.keys(periodic)) assert.ok(keyframes.has(name), `${name} is documented as periodic but not defined`);
 });
+
+// A comment without its end silently turns off every rule after it, and nothing else reports that.
+test("every stylesheet closes its comments and its blocks", () => {
+  for (const { path, text } of sources.filter((source) => source.path.endsWith(".css"))) {
+    const bare = text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, "");
+    assert.ok(!bare.includes("/*") && !bare.includes("*/"), `${path}: a comment is not closed`);
+    assert.equal(bare.split("{").length, bare.split("}").length, `${path}: braces do not balance`);
+  }
+});
+
+// An animation that never ends makes the whole window redraw for as long as the app is open. The quiet
+// themes must cost nothing at rest; only the animated instrument and Cinema skins may keep moving.
+test("quiet themes have no endless animation at rest", () => {
+  const shared = sources.filter((source) => /themes\/theme-(motion|ambient|light|dark|oled|dos|shell)\.css$/.test(source.path));
+  assert.ok(shared.length >= 6);
+  for (const { path, text } of shared) {
+    for (const [, selector, body] of text.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^{}]*animation:[^{}]*\binfinite\b[^{}]*)\}/g)) {
+      if (/spin|progress|busy|running|scan|loading|indeterminate/i.test(selector + body)) continue;
+      assert.match(selector, /data-instrument|data-palette="cinema"/, `${path}: ${selector.trim().slice(0, 120)}`);
+    }
+  }
+});

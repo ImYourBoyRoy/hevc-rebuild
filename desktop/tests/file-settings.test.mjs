@@ -6,6 +6,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
+import { queuePathKey } from "../src/lib/queue-paths.ts";
 import { createFileSettings } from "../src/lib/file-settings.ts";
 
 const track = (index, type, over = {}) => ({ index, type, width: 0, height: 0, default: false, attached_picture: false, bit_depth: null, ...over });
@@ -21,6 +22,7 @@ function harness({ hostOver = {}, reviewed = () => undefined } = {}) {
     settings: settings(), queueMovieReviews: {}, queueSources: [], activeRoot: "/lib", selectedRunEntries: [], workflowBusy: false, ...hostOver,
   };
   const host = state;
+  Object.defineProperty(host, "queueSourceByPath", { get: () => new Map(state.queueSources.flatMap((source) => (source.scanResult?.entries ?? []).map((item) => [queuePathKey(item.path), source]))) });
   host.setNotice = (message, kind = "info") => log.push([kind, message]);
   const file = createFileSettings({ host, actions: { reviewedSeriesForPath: reviewed } });
   return { file, host, log };
@@ -123,7 +125,7 @@ test("defaultStreamIndices keeps every real video unless secondary video is drop
   assert.deepEqual(h.file.defaultStreamIndices(item), [1, 3, 4, 5], "the largest video wins and data is dropped");
   h.host.settings = null;
   assert.deepEqual(h.file.defaultStreamIndices(item), [0, 1, 3, 4, 5, 6], "no settings means preserve");
-  assert.deepEqual(h.file.defaultStreamIndices({ profile: null }), []);
+  assert.deepEqual(h.file.defaultStreamIndices({ path: "/lib/none.mkv", profile: null }), []);
 });
 
 test("selectedStreamIndices prefers the saved override and selectedTrackCount counts it", () => {

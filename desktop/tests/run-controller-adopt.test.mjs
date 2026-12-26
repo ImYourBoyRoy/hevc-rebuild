@@ -72,19 +72,19 @@ test("adopting does not disturb a window that has batches queued locally", () =>
   assert.equal(h.host.pendingRunBatches.length, 1);
 });
 
-test("when a followed run ends the saved queue is reloaded, because the other client updated it on disk", async () => {
+test("when a followed run ends its results are read from disk, because the other client saved them there", async () => {
   const h = harness();
   h.controller.adoptActiveRun({ id: "job-7", kind: "media_run" });
   await h.controller.finishRun(finished({ runId: "job-7" }));
   const names = h.calls.map((call) => call[0]);
-  assert.equal(names.filter((name) => name === "loadMediaQueue").length, 1);
-  assert.ok(names.indexOf("loadMediaQueue") > names.indexOf("loadReports"), "reports first, then the queue");
+  assert.equal(names.filter((name) => name === "refreshRunStates").length, 1);
+  assert.ok(names.indexOf("refreshRunStates") > names.indexOf("loadReports"), "reports first, then the queue");
 });
 
-test("a run this window planned and started does not reload the queue from disk when it ends", async () => {
+test("a run this window planned and started does not read the queue from disk when it ends", async () => {
   const h = harness();
   await h.controller.finishRun(finished({ runId: "run-1" }));
-  assert.equal(h.calls.some((call) => call[0] === "loadMediaQueue"), false);
+  assert.equal(h.calls.some((call) => call[0] === "refreshRunStates"), false);
 });
 
 test("a followed run refreshes the queue as each new file starts, not on every progress tick", () => {
@@ -92,9 +92,9 @@ test("a followed run refreshes the queue as each new file starts, not on every p
   h.controller.adoptActiveRun({ id: "job-7", kind: "media_run" });
   h.controller.noteRunProgress(progressEvent({ runId: "job-7", batchNumber: 1, filePercent: 10 }));
   h.controller.noteRunProgress(progressEvent({ runId: "job-7", batchNumber: 1, filePercent: 40 }));
-  assert.equal(h.calls.filter((call) => call[0] === "loadMediaQueue").length, 1, "the first file shows as running");
+  assert.equal(h.calls.filter((call) => call[0] === "refreshRunStates").length, 1, "the first file shows as running");
   h.controller.noteRunProgress(progressEvent({ runId: "job-7", batchNumber: 2, filePercent: 5 }));
-  assert.equal(h.calls.filter((call) => call[0] === "loadMediaQueue").length, 2, "the next file refreshes again");
+  assert.equal(h.calls.filter((call) => call[0] === "refreshRunStates").length, 2, "the next file refreshes again");
 });
 
 test("the next run this window follows starts fresh after the first one ended", async () => {
@@ -102,7 +102,7 @@ test("the next run this window follows starts fresh after the first one ended", 
   h.controller.adoptActiveRun({ id: "job-7", kind: "media_run" });
   await h.controller.finishRun(finished({ runId: "job-7" }));
   assert.equal(h.controller.adoptActiveRun({ id: "job-8", kind: "media_run" }), true);
-  const before = h.calls.filter((call) => call[0] === "loadMediaQueue").length;
+  const before = h.calls.filter((call) => call[0] === "refreshRunStates").length;
   h.controller.noteRunProgress(progressEvent({ runId: "job-8", batchNumber: 1 }));
-  assert.equal(h.calls.filter((call) => call[0] === "loadMediaQueue").length, before + 1, "the new run tracks its own file position");
+  assert.equal(h.calls.filter((call) => call[0] === "refreshRunStates").length, before + 1, "the new run tracks its own file position");
 });

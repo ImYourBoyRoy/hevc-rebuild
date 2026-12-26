@@ -32,7 +32,7 @@ function harness({ desktop = true, invokeImpl = {}, hostOver = {}, persistResult
     return typeof impl === "function" ? impl(args) : impl;
   };
   const persistPreferences = async (patch, message) => { persisted.push([patch, message]); return typeof persistResult === "function" ? persistResult(patch) : persistResult; };
-  const controller = createSettingsController({ invoke, isDesktop: () => desktop, host, persistPreferences });
+  const controller = createSettingsController({ invoke, isDesktop: () => desktop, host, persistPreferences, refreshSourceSettings: async () => { log.push(["refreshSources"]); } });
   return { controller, host, log, invokes, persisted };
 }
 
@@ -134,6 +134,7 @@ test("saveSettings persists a deep copy, updates the baselines and records the s
   assert.equal(h.host.settingsBaseline, JSON.stringify(settings));
   assert.equal(h.host.librarySettingsBaseline, JSON.stringify(settings));
   assert.deepEqual(h.host.settingsSources, ["defaults", "Saved application profile"]);
+  assert.deepEqual(h.log, [["refreshSources"]], "every queued source picks up the new defaults");
   const again = harness({ hostOver: { settings, settingsBaseline: "{}", librarySettingsBaseline: "kept", settingsSources: ["Saved application profile"] } });
   await again.controller.saveSettings();
   assert.deepEqual([again.host.librarySettingsBaseline, again.host.settingsSources], ["kept", ["Saved application profile"]]);

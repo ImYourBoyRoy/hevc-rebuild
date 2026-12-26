@@ -556,3 +556,30 @@ fn scan_stops_after_the_current_file_when_requested() {
             .is_some_and(|text| text.contains("Scan stopped"))));
     fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn rejected_outputs_with_a_log_are_never_new_work() {
+    let root = crate::test_dir("rejected-outputs");
+    for name in [
+        "Movie.mkv",
+        "Movie.error.mkv",
+        "Movie.error.log",
+        "Movie.error.2.mkv",
+        "Movie.error.2.log",
+        "Fatal.error.mkv",
+    ] {
+        fs::write(root.join(name), b"media").unwrap();
+    }
+    let mut found = discover_media_paths(&root, true, 0, &[], &[], None)
+        .unwrap()
+        .into_iter()
+        .map(|path| path.file_name().unwrap().to_string_lossy().into_owned())
+        .collect::<Vec<_>>();
+    found.sort();
+    assert_eq!(
+        found,
+        ["Fatal.error.mkv", "Movie.mkv"],
+        "a file without the rejection log is the user's own"
+    );
+    fs::remove_dir_all(root).unwrap();
+}

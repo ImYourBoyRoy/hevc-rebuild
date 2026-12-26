@@ -22,7 +22,7 @@
 </script>
 <!-- the app stylesheets (src/styles/app) scopes repair-activity, repair-tool, repair-output and repair-log families. -->
   {#if repairSummary}
-    <div class="repair-activity-summary" class:error={repairSummaryIsError} role="status" aria-live="polite">
+    <div class={["repair-activity-summary", { error: repairSummaryIsError }]} role="status" aria-live="polite">
       {#if repairId}<LoaderCircle size={16} class="spin" />{:else if repairSummaryIsError}<AlertTriangle size={16} />{:else}<CheckCircle2 size={16} />{/if}
       <strong>{repairSummary}</strong>
     </div>
@@ -31,7 +31,7 @@
     <details class="repair-tool-results">
       <summary>Tool-by-tool recheck · {repairToolOutcomes.length} executable{repairToolOutcomes.length === 1 ? "" : "s"}</summary>
       <div class="repair-tool-result-list">{#each repairToolOutcomes as outcome (outcome.key)}
-        <article><div><strong>{outcome.label}</strong><span class:success={outcome.status === "Installed" || outcome.status === "Updated or re-resolved"} class:missing={outcome.status === "Still missing"}>{outcome.status}</span></div><small>Before · {outcome.before}</small><small>After · {outcome.after}</small></article>
+        <article><div><strong>{outcome.label}</strong><span class={{ success: outcome.status === "Installed" || outcome.status === "Updated or re-resolved", missing: outcome.status === "Still missing" }}>{outcome.status}</span></div><small>Before · {outcome.before}</small><small>After · {outcome.after}</small></article>
       {/each}</div>
     </details>
   {/if}

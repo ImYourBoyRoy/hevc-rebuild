@@ -26,7 +26,6 @@
             <Modal open={libraryRenameOpen} class="metadata-review-dialog library-rename-dialog" bind:element={libraryRenameDialog} labelId="library-rename-title" onClose={onClose} initialFocus=".metadata-review-dialog-header button">
               <header class="metadata-review-dialog-header">
                 <div class="metadata-review-dialog-title">
-                  <span class="eyebrow">RENAME</span>
                   <h2 id="library-rename-title">{libraryRenameEntries().length === 1 ? "Name this file" : `Name ${libraryRenameEntries().length} files`}</h2>
                 </div>
                 <button class="icon-button" type="button" aria-label="Close rename preview" onclick={() => libraryRenameDialog?.close()}><X size={16} /></button>
@@ -35,7 +34,7 @@
                 {#if !libraryRenameEntries().length}
                   <p>Select the files to rename.</p>
                 {:else}
-                  {@const shape = libraryRenameShape()}
+                  {const shape = $derived(libraryRenameShape())}
                   <div class="library-rename-builder">
                     <p>{libraryRenameEntries().length === 1 ? "The file stays in its folder. Only the name changes." : "Every selected file stays in its folder. The same pattern names the batch."}</p>
                     {#if shape !== "episode"}
@@ -66,7 +65,7 @@
                   </div>
                   <div class="library-rename-list">
                     {#each libraryRenameEntries() as entry (entry.path)}
-                      {@const rename = libraryRenameNote(entry, renameDraft)}
+                      {const rename = $derived(libraryRenameNote(entry, renameDraft))}
                       <div class="library-rename-row">
                         <div><span>Original name</span><strong>{entry.name}</strong></div>
                         {#if rename.next}

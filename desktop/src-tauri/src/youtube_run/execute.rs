@@ -132,15 +132,15 @@ pub(super) fn execute(
             .and_then(Value::as_bool)
             == Some(true);
     let work_dir = if inject_hdr10plus {
-        Some(
-            crate::media_work_directory(source, &context.options.work_root)?
-                .join(format!("youtube-hdr10plus-{}", std::process::id())),
-        )
+        Some(Hdr10PlusWorkDir::create(
+            source,
+            &context.options.work_root,
+        )?)
     } else {
         None
     };
     let hdr10plus_json = if inject_hdr10plus {
-        let dir = work_dir.as_ref().expect("inject work dir");
+        let dir = work_dir.as_ref().expect("inject work dir").path();
         (context.line)(format!("{name}: extracting HDR10+ for post-encode inject"));
         Some(extract_youtube_hdr10plus_json(
             tools, source, &profile, dir,
@@ -149,6 +149,7 @@ pub(super) fn execute(
         None
     };
 
+    check_abort(options)?;
     let plan = plan_resources(
         &options.settings,
         &profile,
@@ -195,17 +196,16 @@ pub(super) fn execute(
             live,
         );
         (context.line)(format!("{name}: injecting HDR10+ into the YouTube MP4"));
-        inject_youtube_hdr10plus(tools, &temp_path, json, dir)?;
+        inject_youtube_hdr10plus(tools, &temp_path, json, dir.path())?;
         hdr10plus_note = Some(
             "HDR10+ dynamic metadata was preserved after encode with hdr10plus_tool inject.".into(),
         );
-        let _ = fs::remove_file(json);
-        let _ = fs::remove_dir(dir);
     }
     if let Some(note_text) = hdr10plus_note {
         row.insert("hdr10plus_note".into(), json!(note_text));
     }
 
+    check_abort(options)?;
     emit(context, frame, "Validating output", 0.95, Some(100.0), live);
     let codec_label = if matches!(color_mode, "hdr10" | "hlg") {
         "HEVC Main 10/AAC"
@@ -233,6 +233,7 @@ pub(super) fn execute(
         validated.get("width").and_then(Value::as_i64).unwrap_or(0),
         validated.get("height").and_then(Value::as_i64).unwrap_or(0),
     );
+    check_abort(options)?;
     emit(context, frame, "Installing output", 0.98, Some(100.0), live);
     let installed = transactions::install_export_output(&temp_path, destination)?;
     *temporary = None;

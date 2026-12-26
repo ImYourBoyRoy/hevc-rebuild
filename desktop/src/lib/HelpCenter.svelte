@@ -41,8 +41,7 @@
 <section class="help-page">
   <header class="page-heading">
     <div>
-      <div class="eyebrow">HEVC REBUILD STUDIO</div>
-      <h1>Help & <em>commands.</em></h1>
+      <h1>Help</h1>
       <p>Instructions for scanning, editing, renaming, rebuilding, and using the command-line and MCP interfaces.</p>
     </div>
   </header>
@@ -52,14 +51,13 @@
   <section class="help-grid" aria-label="Application guide">
     <article class="help-card">
       <div class="help-card-icon"><FolderOpen size={18} /></div>
-      <div class="eyebrow">START HERE</div>
       <h2>Build your media queue</h2>
       <ol>
-        <li>Start on <strong>Library</strong>. Drop files or folders, or use Add folder / Add files. Each source is scanned into the same queue. Toolchain status lives in the top bar and in Settings.</li>
+        <li>Start on <strong>Library</strong>. Drop files or folders, or use Add folder / Add files. Each source is scanned into the same queue. Engine status is at the left of the status bar; select it to open the tool settings.</li>
         <li>Scanning starts as each source is added. The app reads tracks, tags, HDR data, and resource estimates; it does not change the media. <strong>Stop scan</strong> finishes the file currently being read, then returns. Files already analyzed stay in the queue.</li>
         <li>Use the <strong>Queue</strong> manager to add or remove folders and files. Drag a handle, or use the arrow buttons, to change source and file order. Removing a file hides it on refresh until you restore hidden items.</li>
         <li>If FFprobe is installed but MediaInfo is missing, scans can still run with partial track details. Rebuild and YouTube jobs stay blocked until their required tools are ready.</li>
-        <li>Search narrows the active source. Large results are shown in pages of 50, 100, or 200 rows; the header checkbox selects the current page, while <strong>Select all matches</strong> includes every filtered result. Your selection remains shared across the queue.</li>
+        <li>Filter by <strong>To rebuild</strong>, <strong>Already HEVC</strong>, <strong>HDR</strong>, <strong>Needs attention</strong> or <strong>Finished</strong>, sort by name, size or status, or search with <kbd>Ctrl</kbd> <kbd>F</kbd>. These change what is shown, never what is queued. Large results are shown in pages of 50, 100, or 200 rows; the header checkbox selects the current page, while <strong>Select all matches</strong> includes every filtered result. Your selection remains shared across the queue.</li>
         <li>Use the checkboxes to select files from different folders. The selection follows you between the media list and metadata workbench. Jobs use selected files, or new and queued files for the chosen task when nothing is selected. Completed, failed, skipped, interrupted, or needs-review files stay out of that task’s default run until you select them.</li>
         <li>Open a file’s track details to choose video, audio, subtitle, and attachment streams.</li>
         <li>The queue status strip counts files that are ready, queued, scanning, renaming, copying streams, rebuilding, validating, complete, skipped, failed, or waiting for review.</li>
@@ -73,7 +71,6 @@
 
     <article class="help-card">
       <div class="help-card-icon"><Layers size={18} /></div>
-      <div class="eyebrow">WHERE THINGS LIVE</div>
       <h2>Find the right screen</h2>
       <dl class="help-map">
         <div><dt>Library</dt><dd>The start screen. Add folders or files to the persistent queue, inspect posters and tracks, and start rename, metadata-only, integrity, or rebuild work. An empty queue opens here.</dd></div>
@@ -81,14 +78,14 @@
         <div><dt>YouTube</dt><dd>Choose a YouTube profile and separate output folder; review HDR and size warnings.</dd></div>
         <div><dt>Run</dt><dd>Choose a job, including native Check only and integrity checks. Encoder settings appear only for short tests and full rebuilds. Review destinations before anything is written.</dd></div>
         <div><dt>Settings</dt><dd>Tool paths, metadata sources, filename filters, and title cleanup.</dd></div>
-        <div><dt>Reports & errors</dt><dd>See each file’s success or failure, with the matching log.</dd></div>
-        <div><dt>Help & commands</dt><dd>Opened from the question mark in the top bar. Same safety rules as the GUI, plus CLI and <code>--mcp</code>.</dd></div>
+        <div><dt>Reports</dt><dd>See each file’s success or failure with the matching log, and how much smaller your rebuilt files are.</dd></div>
+        <div><dt>Search commands</dt><dd>Press <kbd>Ctrl</kbd> <kbd>K</kbd> to find any page, action or appearance by name.</dd></div>
+        <div><dt>Help</dt><dd>Press F8 from anywhere. Same safety rules as the GUI, plus CLI and <code>--mcp</code>.</dd></div>
       </dl>
     </article>
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Layers size={18} /></div>
-      <div class="eyebrow">RENAME WITHOUT REBUILDING</div>
       <h2>Preview names, then apply them</h2>
       <ol>
         <li>In <strong>Library</strong>, review the proposed filename under each matched movie or episode. Public title suggestions stay marked as candidates until you review them.</li>
@@ -104,7 +101,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Video size={18} /></div>
-      <div class="eyebrow">MOVIES, SHOWS, AND ARTWORK</div>
       <h2>Edit details on the scanned item</h2>
       <ol>
         <li>In <strong>Library</strong>, open the title and poster review on the film or an episode from the show. This opens the focused review for that record.</li>
@@ -118,7 +114,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><ShieldCheck size={18} /></div>
-      <div class="eyebrow">NO VIDEO RE-ENCODING</div>
       <h2>Update tags and artwork in a new MKV</h2>
       <ol>
         <li>Review the title, tags, and poster on each movie or show from its card in Library.</li>
@@ -132,7 +127,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Settings2 size={18} /></div>
-      <div class="eyebrow">SETTINGS · NAME RULES</div>
       <h2>Choose what to skip and what to clean</h2>
       <p>In <strong>Settings → Filename filters</strong>, add one include or exclude pattern per row. Matching ignores case. <code>*</code> matches any length and <code>?</code> matches one character. With no include patterns, every supported name is scanned. Excludes override includes. The starting rules skip extras, samples, trailers, and hidden folders; remove a rule or clear the list to scan those names again.</p>
       <p>In <strong>Settings → Title cleanup</strong>, add blocked-text patterns such as <code>Movie*Group</code>. They run automatically when imported filenames are parsed for title matching, before public lookup. They also clean rename previews and readable output tags, track names, and chapter titles. Only matching text is removed. Remove a rule with its own button or use <strong>Clear all</strong> for the custom list. The original media filename remains unchanged until you confirm a rename.</p>
@@ -140,7 +134,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Play size={18} /></div>
-      <div class="eyebrow">LIVE RUN STATUS</div>
       <h2>Follow each file while it runs</h2>
       <p>The queue status strip and each file row show the current operation stage: scanning, renaming, copying streams, rebuilding, or validating. Run activity reports the current file, percent complete, encoding speed, and estimated time remaining. It also shows source size, bytes written so far, and a live output-size estimate once enough frames have been processed. That estimate can move as the video changes; the finished report records the actual output size.</p>
       <p>Resource telemetry updates separately with memory, swap, CPU, and disk readings. Use <strong>Stop after this file</strong> to finish the current encode, then stop before the next one. That is the same as <strong>Stop safely</strong>: the current file completes. <strong>Stop now</strong> kills the engine immediately, keeps the source, and does not resume that encode.</p>
@@ -148,7 +141,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><FolderOpen size={18} /></div>
-      <div class="eyebrow">OUTPUT DESTINATIONS</div>
       <h2>Choose where rebuilt files go</h2>
       <ol>
         <li>Set a default destination in <strong>Run → Output folders</strong>. The app mirrors the input folder structure there.</li>
@@ -160,7 +152,6 @@
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Settings2 size={18} /></div>
-      <div class="eyebrow">REQUIRED MEDIA TOOLS · ALL PLATFORMS</div>
       <h2>Check or set up the tools</h2>
       <p>Open <strong>Settings → Environment & capabilities</strong> to see detected paths, tool versions, and capability status. The GUI, queue, drag-and-drop, metadata, reports, CLI, and MCP workflows are shared across Linux, Windows, and macOS. Use the host package manager for setup, or use each executable’s <strong>Browse</strong> button when a tool is installed in a nonstandard location. Custom binary overrides are never replaced by setup.</p>
       <pre><code>sudo apt update
@@ -182,7 +173,6 @@ winget install --exact --id MoritzBunkus.MKVToolNix --accept-source-agreements -
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><BookOpen size={18} /></div>
-      <div class="eyebrow">CLI</div>
       <h2>Use it from a terminal</h2>
       <p>Run a read-only tool check or inspect a media input. A confirmed run can be limited to absolute paths from that analysis.</p>
       <pre><code>hevc-rebuild-studio json environment
@@ -197,7 +187,6 @@ hevc-rebuild-studio cli "/path/to/Media" --recursive --output-dir "/path/to/Rebu
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><HelpCircle size={18} /></div>
-      <div class="eyebrow">MCP · LOCAL STDIO CONNECTION</div>
       <h2>Connect an MCP client</h2>
       <ol>
         <li>Install HEVC Rebuild Studio and note the absolute path to its executable. On Ubuntu, <code>command -v hevc-rebuild-studio</code> prints the PATH location when installed that way.</li>
@@ -212,7 +201,6 @@ hevc-rebuild-studio cli "/path/to/Media" --recursive --output-dir "/path/to/Rebu
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Server size={18} /></div>
-      <div class="eyebrow">HEADLESS · BROWSER · MCP OVER HTTP</div>
       <h2>{headless.title}</h2>
       <p>{headless.summary}</p>
       <dl class="help-map">
@@ -228,7 +216,6 @@ hevc-rebuild-studio serve --root /srv/media --token-file ~/.hevc-serve-token</co
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><ShieldCheck size={18} /></div>
-      <div class="eyebrow">SAFETY</div>
       <h2>{safety.title}</h2>
       <p>{safety.summary}</p>
       <dl class="help-map">
@@ -238,7 +225,6 @@ hevc-rebuild-studio serve --root /srv/media --token-file ~/.hevc-serve-token</co
 
     <article class="help-card help-card-wide">
       <div class="help-card-icon"><Play size={18} /></div>
-      <div class="eyebrow">SUPPORTED DESKTOPS</div>
       <h2>One workflow across Linux, Windows, and macOS</h2>
       <p>The product contract is cross-platform: the GUI, drag-and-drop queue, Library organize view, reports, CLI, and local MCP server use the same behavior on all three desktop hosts. Package managers, app-data paths, process telemetry, and installers are host adapters. Platform builds and native runtime acceptance must still be performed on each operating system before a release is called verified.</p>
     </article>
@@ -254,7 +240,6 @@ hevc-rebuild-studio serve --root /srv/media --token-file ~/.hevc-serve-token</co
   .help-card { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; min-width: 0; padding: 20px; border: 1px solid var(--theme-line); border-radius: 14px; background: var(--theme-surface); box-shadow: var(--theme-shadow); }
   .help-card-wide { grid-column: 1 / -1; }
   .help-card-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--theme-accent-strong); background: var(--theme-raised); }
-  .help-card .eyebrow { color: var(--theme-muted); font-size: 12px; font-weight: 760; letter-spacing: .08em; }
   .help-card h2 { margin: 0; color: var(--theme-text); font-size: 20px; line-height: 1.2; }
   .help-card p, .help-card li, .help-card dd { color: var(--theme-muted); font-size: 14px; line-height: 1.6; }
   .help-card p { margin: 0; }

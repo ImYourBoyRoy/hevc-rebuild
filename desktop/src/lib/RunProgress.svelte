@@ -8,14 +8,15 @@
     openProgressDetails: () => void; stopAfterCurrent: () => unknown; stopNow?: () => unknown;
   }
   let { run, encodeMeasured, overallRunPercent, progressElapsedLabel, batchCount, batchIndex, bytes, duration, openProgressDetails, stopAfterCurrent, stopNow }: Props = $props();
+  let running = $derived(Boolean(run.id || run.starting || run.advancing));
 </script>
 <!-- The shared app stylesheets (src/styles/app) own the explicitly scoped .global-run-progress family, tokens and responsive rules. -->
-    {#if run.id || run.starting}
+    {#if running}
       <section class="global-run-progress" aria-label="Workflow progress" aria-live="polite">
         <div class="global-run-progress-heading">
-          <span class="global-run-indicator" class:running={Boolean(run.id)}></span>
+          <span class={["global-run-indicator", { running: Boolean(run.id || run.advancing) }]}></span>
           <div class="global-run-progress-title">
-            <span>{run.starting ? "STARTING WORKFLOW" : "WORKFLOW IN PROGRESS"}</span>
+            <span>{run.starting ? "STARTING WORKFLOW" : run.advancing ? "BETWEEN SOURCES" : "WORKFLOW IN PROGRESS"}</span>
             <strong>{encodeMeasured ? (run.progress?.fileName ?? run.message ?? "Preparing the selected files…") : (run.progress?.phase || run.message || "Preparing the selected files")}</strong>
             <small>
               {#if run.progress}
@@ -38,15 +39,15 @@
             {#if finiteNumber(run.resources?.swap_used_percent)}<span><small>SWAP USED</small><strong>{run.resources.swap_used_percent.toFixed(0)}%</strong></span>{/if}
           </div>
           <div class="global-run-progress-track" role="progressbar" aria-label="Selected queue progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={encodeMeasured ? overallRunPercent ?? undefined : undefined} aria-busy={!encodeMeasured}>
-            <span class:indeterminate={!encodeMeasured} style={encodeMeasured ? `width:${overallRunPercent ?? 0}%` : ""}></span>
+            <span class={{ indeterminate: !encodeMeasured }} style={encodeMeasured ? `width:${overallRunPercent ?? 0}%` : ""}></span>
           </div>
           <div class="global-run-progress-footer">
             <small>{encodeMeasured ? `Selected queue · ${overallRunPercent?.toFixed(0) ?? 0}%` : "Preparing"}{encodeMeasured && finiteNumber(run.progress?.etaSeconds) ? ` · ${duration(run.progress.etaSeconds)} left` : ""} · {progressElapsedLabel} elapsed</small>
             <div>
               <button class="text-button" type="button" onclick={openProgressDetails}>Open progress details</button>
-              {#if run.id}
+              {#if running}
                 <button class="text-button" type="button" disabled={run.stopAfterCurrent || run.aborting} onclick={stopAfterCurrent}>{run.stopAfterCurrent ? "Stopping after this file…" : "Stop after this file"}</button>
-                {#if stopNow}<button class="text-button" type="button" disabled={run.stopAfterCurrent || run.aborting} onclick={stopNow}>{run.aborting ? "Stopping now…" : "Stop now"}</button>{/if}
+                {#if stopNow}<button class="text-button" type="button" disabled={run.aborting} onclick={stopNow}>{run.aborting ? "Stopping now…" : "Stop now"}</button>{/if}
               {/if}
             </div>
           </div>

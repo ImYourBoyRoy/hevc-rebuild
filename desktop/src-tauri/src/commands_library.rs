@@ -1,8 +1,10 @@
 //! Tauri commands for library artwork, local asset scans, folder organizing and file reveal.
 
+// These functions touch the disk, possibly a sleeping network share. `command(async)` keeps them off
+// the main thread, so the window stays responsive.
 use super::*;
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 #[cfg_attr(not(feature = "desktop"), allow(dead_code))]
 pub(crate) fn open_file_location(path: String) -> Result<(), String> {
     let path = PathBuf::from(path.trim());
@@ -52,7 +54,7 @@ pub(crate) async fn cache_library_artwork(
     library_artwork::save_artwork_to_cache(candidate).await
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn save_local_library_artwork(
     request: library_artwork::LocalArtworkSaveRequest,
 ) -> Result<library_artwork::LocalArtworkSaveResult, String> {
@@ -98,28 +100,28 @@ pub(crate) async fn purge_unused_app_artwork_cache_with(
     result
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn scan_local_library_assets(
     request: library_assets::LocalAssetsRequest,
 ) -> Result<library_assets::LocalAssetsScan, String> {
     library_assets::scan_local_assets(request)
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn read_local_library_artwork_preview(
     request: library_assets::ArtworkPreviewRequest,
 ) -> Result<library_assets::ArtworkPreview, String> {
     library_assets::read_artwork_preview(request)
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn scan_organizer_folder(
     root: String,
 ) -> Result<library_organizer::OrganizerFolderScan, String> {
     library_organizer::scan_organizer_folder(root)
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn preview_library_rename(
     root: String,
     items: Vec<library_organizer::RenameTemplateInput>,
@@ -128,7 +130,7 @@ pub(crate) fn preview_library_rename(
     library_organizer::preview_rename_batch_with_patterns(root, items, text_blacklist_patterns)
 }
 
-#[cfg_attr(feature = "desktop", tauri::command)]
+#[cfg_attr(feature = "desktop", tauri::command(async))]
 pub(crate) fn apply_library_rename(
     root: String,
     items: Vec<library_organizer::RenameTemplateInput>,

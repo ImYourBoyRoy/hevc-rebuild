@@ -85,7 +85,7 @@
   });
 </script>
 
-<canvas bind:this={canvas} class="theme-backdrop" class:shown aria-hidden="true"></canvas>
+<canvas bind:this={canvas} class={["theme-backdrop", { shown }]} aria-hidden="true"></canvas>
 
 <style>
   .theme-backdrop {

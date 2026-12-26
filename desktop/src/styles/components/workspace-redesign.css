@@ -2,10 +2,6 @@
    Library landing, compact scan options, mode-gated Run controls, and
    Stop now confirm chrome. Tokens only; type-scale.css owns the 14px floor. */
 
-.app-shell .sidebar-nav-utility {
-  margin-top: 18px;
-}
-
 .app-shell .icon-button.active-help {
   color: var(--theme-accent-strong);
   background: var(--theme-accent-soft);

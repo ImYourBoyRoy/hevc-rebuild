@@ -6,11 +6,12 @@
 // a plain fake host and a fake `invoke` (pnpm test:queue-controller). No DOM.
 
 import { applyQueueFilePolicy } from './workspace-state.ts';
+import { chooseSelection, dropFromSelection } from './run-selection.ts';
 import type { WorkspaceState } from './workspace-state.ts';
 import { pathIsWithin, queuePathKey } from './queue-paths.ts';
 import {
-  normalizeQueueSource, pruneAfterSourceRemoval, removeEntryFromSources, reorderSourceEntries, reorderSources,
-  restoreExcludedFiles, scanResultWithQueueStatus, withoutQueuePath,
+  normalizeQueueSource, pruneAfterSourceRemoval, queuedPathsAmong, removeEntriesFromSources, reorderSourceEntries, reorderSources,
+  restoreExcludedFiles, scanResultWithQueueStatus, withoutQueuePaths,
 } from './queue-document.ts';
 import { makeQueueRunState } from './queue-run-state.ts';
 import type { createQueuePersistence } from './queue-persistence.ts';
@@ -78,8 +79,8 @@ export function createQueueController(deps: QueueControllerDeps) {
     h.scanResult = active ? scanResultWithQueueStatus(active) : (workspace.queue.activeRoot ? null : h.scanResult);
   }
 
-  function pruneQueuePath(path: string) {
-    const next = withoutQueuePath(path, {
+  function pruneQueuePaths(paths: string[]) {
+    const next = withoutQueuePaths(paths, {
       selectedPaths: workspace.queue.selectedPaths,
       fileTuneOverrides: h.fileTuneOverrides,
       fileStreamOverrides: h.fileStreamOverrides,
@@ -87,7 +88,7 @@ export function createQueueController(deps: QueueControllerDeps) {
       matchSuggestions: h.queueMatchSuggestions,
       movieReviews: h.queueMovieReviews,
     });
-    workspace.queue.selectedPaths = next.selectedPaths;
+    dropFromSelection(workspace.queue, next.selectedPaths);
     h.fileTuneOverrides = next.fileTuneOverrides;
     h.fileStreamOverrides = next.fileStreamOverrides;
     workspace.queue.runStates = next.runStates;
@@ -95,10 +96,44 @@ export function createQueueController(deps: QueueControllerDeps) {
     h.queueMovieReviews = next.movieReviews;
   }
 
+  /** Edited but unsaved encode settings stay with their source when another one is opened, so its run uses them. */
+  function keepEditedSettings() {
+    if (!h.settingsChanged || !h.settings || h.settingsRoot !== workspace.queue.activeRoot) return;
+    const edited = JSON.parse(JSON.stringify(h.settings)) as Settings;
+    workspace.queue.sources = workspace.queue.sources.map((source) => source.root === h.settingsRoot && source.scanResult
+      ? { ...source, scanResult: { ...source.scanResult, settings: edited } }
+      : source);
+  }
+
+  /** Re-read the effective settings of every scanned source after the saved defaults changed. */
+  async function refreshSourceSettings() {
+    const loaded = new Map<string, { settings: Settings; sources: string[] }>();
+    await Promise.all(workspace.queue.sources.filter((source) => source.scanResult).map(async (source) => {
+      try {
+        loaded.set(source.root, await invoke<{ settings: Settings; sources: string[] }>("load_settings", { root: source.root }));
+      } catch (error) {
+        h.setNotice(`Could not update the settings of ${source.root}: ${String(error)}`, "error");
+      }
+    }));
+    if (!loaded.size) return;
+    workspace.queue.sources = workspace.queue.sources.map((source) => {
+      const fresh = loaded.get(source.root);
+      return fresh && source.scanResult
+        ? { ...source, scanResult: { ...source.scanResult, settings: fresh.settings, settings_sources: fresh.sources } }
+        : source;
+    });
+    void persistence.persistQueueSources();
+  }
+
   function activateQueueSource(sourceRoot: string) {
     const source = workspace.queue.sources.find((item) => item.root === sourceRoot);
     if (!source) return;
-    if (workspace.queue.activeRoot !== source.root) h.metadataLookupClaimed = false;
+    const reopened = workspace.queue.activeRoot === source.root;
+    if (!reopened) {
+      h.metadataLookupClaimed = false;
+      keepEditedSettings();
+    }
+    const editedSettings = reopened && h.settingsChanged && h.settingsRoot === source.root;
     workspace.queue.activeRoot = source.root;
     h.root = source.root;
     h.search = "";
@@ -110,12 +145,14 @@ export function createQueueController(deps: QueueControllerDeps) {
       h.recursive = result.recursive;
       h.minimumSizeMib = String(result.minimum_size_mib);
       h.environment = result.environment;
-      h.settings = result.settings;
-      h.settingsSources = result.settings_sources;
-      h.workDirectory = result.work_directory;
-      h.settingsRoot = result.root;
-      h.settingsBaseline = JSON.stringify(result.settings);
-      h.librarySettingsBaseline = h.settingsBaseline;
+      if (!editedSettings) {
+        h.settings = result.settings;
+        h.settingsSources = result.settings_sources;
+        h.workDirectory = result.work_directory;
+        h.settingsRoot = result.root;
+        h.settingsBaseline = JSON.stringify(result.settings);
+        h.librarySettingsBaseline = h.settingsBaseline;
+      }
       h.metadataLookupPending = h.sourceNeedsMetadataLookup(source);
       h.metadataLookupStatus = null;
     } else {
@@ -140,7 +177,7 @@ export function createQueueController(deps: QueueControllerDeps) {
       movieReviews: h.queueMovieReviews,
       seriesReviews: h.queueSeriesReviews,
     });
-    workspace.queue.selectedPaths = next.selectedPaths;
+    dropFromSelection(workspace.queue, next.selectedPaths);
     h.fileTuneOverrides = next.fileTuneOverrides;
     h.fileStreamOverrides = next.fileStreamOverrides;
     workspace.queue.runStates = next.runStates;
@@ -243,7 +280,7 @@ export function createQueueController(deps: QueueControllerDeps) {
       if (!replaced) nextSources.push(updatedSource);
       workspace.queue.sources = nextSources;
       const availablePaths = new Set(workspace.queue.sources.flatMap((source) => source.scanResult?.entries.map((entry) => entry.path) ?? []));
-      workspace.queue.selectedPaths = workspace.queue.selectedPaths.filter((mediaPath) => availablePaths.has(mediaPath));
+      dropFromSelection(workspace.queue, workspace.queue.selectedPaths.filter((mediaPath) => availablePaths.has(mediaPath)));
       h.fileTuneOverrides = Object.fromEntries(Object.entries(h.fileTuneOverrides).filter(([mediaPath]) => availablePaths.has(mediaPath)));
       h.queueMatchSuggestions = Object.fromEntries(Object.entries(h.queueMatchSuggestions).filter(([mediaPath]) => availablePaths.has(mediaPath)));
       const oldEntries = new Map((existing?.scanResult?.entries ?? []).map((entry) => [queuePathKey(entry.path), entry]));
@@ -349,12 +386,13 @@ export function createQueueController(deps: QueueControllerDeps) {
     reorderQueueFiles(sourceRoot, path, target.path);
   }
 
-  function removeQueueEntry(path: string) {
+  /** Take files out of the queue in one step: one save, however many episodes a card holds. */
+  function removeQueueEntries(paths: string[]) {
     if (h.workflowBusy) return;
-    const { sources, removed } = removeEntryFromSources(workspace.queue.sources, path);
-    workspace.queue.sources = sources;
-    if (!removed) return;
-    pruneQueuePath(path);
+    const removed = queuedPathsAmong(workspace.queue.sources, paths);
+    if (!removed.length) return;
+    workspace.queue.sources = removeEntriesFromSources(workspace.queue.sources, removed);
+    pruneQueuePaths(removed);
     syncActiveScanResult();
     void persistence.persistQueueSources();
   }
@@ -370,7 +408,7 @@ export function createQueueController(deps: QueueControllerDeps) {
     try {
       const payload = await invoke<MediaQueueLoadResult>("load_library_queue");
       workspace.queue.sources = (payload.queue.sources ?? []).map(normalizeQueueSource);
-      workspace.queue.selectedPaths = payload.queue.selectedMediaPaths ?? [];
+      chooseSelection(workspace.queue, payload.queue.selectedMediaPaths ?? []);
       h.fileTuneOverrides = payload.queue.fileTuneOverrides ?? {};
       h.fileStreamOverrides = payload.queue.fileStreamOverrides ?? {};
       h.queueMovieReviews = payload.queue.movieReviews ?? {};
@@ -414,9 +452,25 @@ export function createQueueController(deps: QueueControllerDeps) {
     }
   }
 
+  /**
+   * Another client saves each file's result to the queue while this window follows its run. Take the
+   * results and any source this window has never seen; selection, settings and reviews here stay as they are.
+   */
+  async function refreshQueueRunStates() {
+    try {
+      const payload = await invoke<MediaQueueLoadResult>("load_library_queue");
+      workspace.queue.runStates = { ...workspace.queue.runStates, ...payload.queue.runStates };
+      const known = new Set(workspace.queue.sources.map((source) => queuePathKey(source.root)));
+      const added = (payload.queue.sources ?? []).filter((source) => !known.has(queuePathKey(source.root))).map(normalizeQueueSource);
+      if (added.length) workspace.queue.sources = [...workspace.queue.sources, ...added];
+    } catch (error) {
+      h.setNotice(`Could not read the other client's results: ${String(error)}`, "error");
+    }
+  }
+
   return {
     syncActiveScanResult, activateQueueSource, removeQueueSource, scanQueueSource, addQueueSources,
-    reorderQueueSources, moveQueueSource, reorderQueueFiles, moveQueueFile, removeQueueEntry,
-    restoreExcludedQueueFiles, loadMediaQueue,
+    reorderQueueSources, moveQueueSource, reorderQueueFiles, moveQueueFile, removeQueueEntries,
+    restoreExcludedQueueFiles, loadMediaQueue, refreshQueueRunStates, refreshSourceSettings,
   };
 }

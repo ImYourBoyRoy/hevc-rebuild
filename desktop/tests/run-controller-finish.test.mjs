@@ -97,3 +97,34 @@ test("finishing the last batch opens its log, and a queue that cannot be saved s
   assert.deepEqual(failing.calls.at(-1), ["notice", "error", "The report was written, but queue state could not be saved. Later source batches were not started. ro"]);
   assert.deepEqual([failing.host.pendingRunBatches, failing.workspace.run.stopAfterCurrent], [[], false]);
 });
+
+test("between two sources the run still counts as going, and either stop keeps the next source from starting", async () => {
+  for (const stop of ["stopAfterCurrent", "confirmStopNow"]) {
+    const first = source("/r1", ["/r1/a.mkv"]);
+    const second = source("/r2", ["/r2/b.mkv"]);
+    let during;
+    const h = harness({
+      hostOverrides: {
+        mode: "full", pendingRunBatches: [batchOf(first), batchOf(second)], activeRunBatchIndex: 0,
+        loadReports: async () => { during = [h.workspace.run.id, h.workspace.run.advancing]; await h.controller[stop](); },
+      },
+      workspaceSetup: (workspace) => { workspace.run.id = "run-1"; workspace.run.mode = "full"; workspace.queue.sources = [first, second]; },
+    });
+    await h.controller.finishRun(finished());
+    assert.deepEqual(during, ["", true], stop);
+    assert.deepEqual(h.invokes, [], `${stop}: nothing else started`);
+    assert.deepEqual([h.workspace.run.advancing, h.host.pendingRunBatches, h.workspace.run.aborting, h.workspace.run.stopAfterCurrent], [false, [], false, false]);
+    assert.match(h.workspace.run.message, /1 source batch remains queued/);
+  }
+});
+
+test("a stop asked for while the engine is still starting is sent as soon as the run has an id", async () => {
+  const src = source("/r", ["/r/a.mkv"]);
+  const h = harness({
+    hostOverrides: { mode: "full", runBatches: [batchOf(src)] },
+    invokeImpl: async (command) => { if (command === "start_run") { await h.controller.stopAfterCurrent(); return "run-1"; } return null; },
+    workspaceSetup: (workspace) => { workspace.queue.sources = [src]; },
+  });
+  await h.controller.beginQueuedRun(true);
+  assert.deepEqual(h.invokes.map((item) => item.command), ["start_run", "request_stop"]);
+});

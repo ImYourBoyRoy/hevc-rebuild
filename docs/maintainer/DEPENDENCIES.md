@@ -1,6 +1,6 @@
 # Dependency and toolchain record
 
-Last reviewed: 2026-11-04.
+Last reviewed: 2026-12-26.
 
 The repository now records the current compatible stable direct dependencies in
 desktop/package.json and desktop/src-tauri/Cargo.toml. The lockfiles were
@@ -10,23 +10,24 @@ regenerated with the pinned package manager after the manifest update.
 
 | Tool | Repository value | Reason |
 | --- | --- | --- |
-| Node | 24.22.2 via .nvmrc; CI major 24 | Active supported LTS line for the frontend |
-| pnpm | 12.16.1 in packageManager and CI | Current pnpm 12 line; frozen-lockfile installs |
+| Node | 26.15.1 via .nvmrc; CI major 26 | Active supported LTS line for the frontend |
+| pnpm | 12.30.1 in packageManager and CI | Current pnpm 12 line; frozen-lockfile installs |
 | Rust | stable in CI; local toolchain checked during validation | Tauri's current supported MSRV is enforced by the resolved dependency graph |
 | Linux build baseline | Ubuntu 24.04 / glibc baseline | Release AppImage must be rebuilt and tested on the supported baseline |
 
 ## Direct package pins
 
 Frontend direct ranges are synchronized to the current compatible releases:
-Tauri JS API/CLI 2.12.4, Tauri dialog 2.8.4, updater 2.14.1, Svelte 5.57.3,
-SvelteKit 3.1.1, Vite 8.3.5, adapter-static 4.0.1, lucide 1.68.0,
-svelte-check 4.7.8, TypeScript 6.0.3, and the TypeScript-native 7.0.2 lane.
+Tauri JS API 2.13.0 / CLI 2.13.1, Tauri dialog 2.9.0, updater 2.14.1, Svelte
+5.63.0, SvelteKit 3.7.0, Vite 8.4.6, adapter-static 4.0.2, lucide 1.96.0,
+svelte-check 4.8.2, TypeScript 6.0.3, and the TypeScript-native 7.1.2 lane.
 
-Rust direct ranges are synchronized to Tauri 2.12.5/build 2.7.4, dialog 2.8.4,
-updater 2.14.1, rmcp 3.8.0, tokio 1.54.1, libc 0.2.191,
-unicode-normalization 0.1.26, toml 1.2.0, zip 9.3.0, and interprocess 2.4.7
-for the opt-in local walkthrough channel. Other direct ranges remain at the
-latest compatible stable values recorded in the manifest.
+The Rust lockfile resolves Tauri 2.13.1/build 2.8.1, dialog 2.9.0, updater
+2.14.1, rmcp 3.17.0, tokio 1.55.0, libc 0.2.192, serde_json 1.0.157,
+unicode-normalization 0.1.26, toml 1.2.3, zip 9.10.1, and interprocess 2.4.11
+for the opt-in local walkthrough channel. The ranges in Cargo.toml are floors
+and were not raised; the lockfile decides. quick-xml and matchit are held back
+by their parents.
 
 These are compatibility updates, not a security conclusion. The lockfile and
 CI checks remain authoritative for reproducibility. Do not introduce

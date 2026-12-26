@@ -14,7 +14,7 @@
 {#if open && plan}
   <Modal {open} class="confirm-modal" labelId="repair-title" onClose={onClose}>
       <div class="confirm-symbol repair-symbol"><Wrench size={21} /></div><button class="icon-button modal-close" aria-label="Close confirmation" onclick={onClose}><X size={18} /></button>
-      <div class="eyebrow">SYSTEM TOOL SETUP</div><h2 id="repair-title">{plan.blockers.length ? "A few things are needed first" : "Install and update everything?"}</h2>
+<h2 id="repair-title">{plan.blockers.length ? "A few things are needed first" : "Install and update everything?"}</h2>
       {#if plan.blockers.length}
         <p>{managerName} cannot install the media tools until these are in place.</p>
         {#each plan.blockers as blocker (blocker.key)}

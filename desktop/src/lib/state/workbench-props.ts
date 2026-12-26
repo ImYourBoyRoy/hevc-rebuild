@@ -11,6 +11,8 @@ export interface WorkbenchPropsView {
   readonly focusMediaPath: string | null;
   readonly compactItemMode: boolean;
   readonly workbenchActive: boolean;
+  /** The hidden instance that only looks up matches; it must not write the open review back. */
+  readonly backgroundWorker: boolean;
   readonly autoLookupPending: boolean;
   readonly metadataAutoLookup: boolean;
   selectedMediaPaths: string[];

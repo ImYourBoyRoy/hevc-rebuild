@@ -56,7 +56,13 @@ pub(super) fn extract_hdr10plus(
             )?;
             hdr10plus_jsons.insert(*index, metadata_json);
         }
-        match crate::hdr_metadata::hdr10plus_preservation_mode(tools.x265_hdr10plus) {
+        // x265 separates its options with ':', so such a path (any Windows drive path, or a
+        // title like "Alien: Romulus") cannot be handed to the encoder.
+        let encoder_can_read = tools.x265_hdr10plus
+            && !hdr10plus_jsons
+                .values()
+                .any(|path| path.to_string_lossy().contains(':'));
+        match crate::hdr_metadata::hdr10plus_preservation_mode(encoder_can_read) {
             "encode-time" => {
                 (context.line)(
                     "HDR10+ will be preserved during encode (libx265 dhdr10-info).".into(),
@@ -65,8 +71,12 @@ pub(super) fn extract_hdr10plus(
             _ => {
                 hdr10plus_post_inject = true;
                 (context.line)(
-                    "HDR10+ will be preserved after encode with hdr10plus_tool inject (host libx265 lacks HDR10_PLUS)."
-                        .into(),
+                    if tools.x265_hdr10plus {
+                        "HDR10+ will be preserved after encode with hdr10plus_tool inject (x265 cannot read a work path that contains ':')."
+                    } else {
+                        "HDR10+ will be preserved after encode with hdr10plus_tool inject (host libx265 lacks HDR10_PLUS)."
+                    }
+                    .into(),
                 );
             }
         }
@@ -112,16 +122,17 @@ pub(super) fn inject_hdr10plus(
             .hdr10plus
             .as_deref()
             .ok_or("HDR10+ post-inject requires hdr10plus_tool.")?;
-        // Encoded Matroska video ordinals follow encode_video_indices order.
-        // Inject every track that has JSON; remux keeps non-injected videos too.
-        let video_jsons: Vec<(usize, Option<&Path>)> = encode_video_indices
+        // Output video tracks follow the selected-stream order (largest picture first), not the
+        // source stream index, and include tracks that were copied instead of encoded.
+        let video_jsons: Vec<(usize, Option<&Path>)> = plan
+            .real_videos
             .iter()
             .enumerate()
-            .map(|(ordinal, stream_index)| {
-                (
-                    ordinal,
-                    hdr10plus_jsons.get(stream_index).map(PathBuf::as_path),
-                )
+            .map(|(ordinal, stream)| {
+                let json = hdr10plus_jsons
+                    .get(&stream.index)
+                    .filter(|_| encode_video_indices.contains(&stream.index));
+                (ordinal, json.map(PathBuf::as_path))
             })
             .collect();
         crate::hdr_metadata::apply_hdr10plus_injections_to_matroska(

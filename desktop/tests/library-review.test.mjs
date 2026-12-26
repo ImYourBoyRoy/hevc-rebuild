@@ -30,6 +30,7 @@ function harness({ groups = [group()], hostOverrides = {}, entries } = {}) {
     showLibraryReview: async (target) => { calls.push(["show", target]); },
     ...hostOverrides,
   };
+  Object.defineProperty(host, "seriesReviewsByRoot", { get: () => new Map(Object.entries(host.queueSeriesReviews).map(([root, item]) => [queuePathKey(root), item])) });
   const factories = createReviewFactories(() => host.queuedEntries, () => host.queueSeriesReviews, () => host.libraryLocalPosters);
   const posters = createPosterResolvers(() => ({}), () => host.libraryLocalPosters, () => ({}));
   const controller = createLibraryReviewController({

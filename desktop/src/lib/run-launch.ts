@@ -6,6 +6,7 @@
 // controller are injected, so every branch runs in node (pnpm test:run-launch). No DOM.
 
 import { queuePathKey } from './queue-paths.ts';
+import { dropFromSelection } from './run-selection.ts';
 import type { WorkspaceState } from './workspace-state.ts';
 import type { createQueuePersistence } from './queue-persistence.ts';
 import type { RecoveryReviewItem } from './ui-contracts.js';
@@ -34,6 +35,8 @@ export interface RunLaunchHost {
   recoveryProbeAttempted: boolean;
   recoveryAcknowledged: boolean;
   pendingRecoveryFullConfirmed: boolean;
+  /** Start opened the recovery review, so finishing it carries on with the launch. */
+  recoveryStartsRun: boolean;
   recoveryReviewOpen: boolean;
   outputPreview: OutputPreview | null;
   outputPreviewOpen: boolean;
@@ -120,6 +123,7 @@ export function createRunLaunchController(deps: RunLaunchDeps) {
         h.recoveryProbeAttempted = false;
         h.recoveryAcknowledged = false;
         h.pendingRecoveryFullConfirmed = fullRebuildConfirmed;
+        h.recoveryStartsRun = true;
         h.recoveryReviewOpen = true;
         return;
       }
@@ -222,6 +226,8 @@ export function createRunLaunchController(deps: RunLaunchDeps) {
         h.setNotice(`Could not save the reviewed run result. ${workspace.queue.persistenceError}`, "error");
         return;
       }
+      // A file recorded as complete has nothing left to run.
+      dropFromSelection(workspace.queue, workspace.queue.selectedPaths.filter((path) => queuePathKey(path) !== queuePathKey(item.entry.path)));
     } else {
       h.recoveryReviewedPaths = new Set([...h.recoveryReviewedPaths, queuePathKey(item.entry.path)]);
     }
@@ -239,6 +245,8 @@ export function createRunLaunchController(deps: RunLaunchDeps) {
     h.recoveryProbeError = "";
     h.recoveryAcknowledged = false;
     h.setNotice(markCompleted ? "The reviewed successful output was recorded as complete." : "Recovery review is recorded for this session. Output paths will be checked again before the run starts.", "info");
+    // A review opened from the Library only reviews; it launches a run when Start opened it.
+    if (!h.recoveryStartsRun || !h.canStart || !h.runBatches.length) return;
     await launchRun(h.pendingRecoveryFullConfirmed);
   }
 
@@ -271,6 +279,7 @@ export function createRunLaunchController(deps: RunLaunchDeps) {
     h.recoveryProbeAttempted = false;
     h.recoveryAcknowledged = false;
     h.pendingRecoveryFullConfirmed = false;
+    h.recoveryStartsRun = false;
     h.recoveryReviewOpen = true;
   }
 

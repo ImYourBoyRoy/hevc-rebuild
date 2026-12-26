@@ -21,7 +21,7 @@ use crate::media_scan::{
     EngineProfileRequest, EngineTrackProfilesRequest,
 };
 use crate::output_targets::canonicalize_allow_missing;
-use crate::process_output::spawn_owned;
+use crate::process_output::spawn_tied;
 use crate::run_arguments::ToolPaths;
 use crate::run_coordinator::optional_tool;
 use crate::transactions::{install_export_output, rename_no_replace, sync_directory};

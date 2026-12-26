@@ -19,11 +19,12 @@ html[data-instrument="breach"] .app-shell.app-shell .main-panel { background-ima
 
 /* A searchlight of red light passes slowly across the work area. */
 html[data-instrument="breach"] .app-shell.app-shell .main-panel::before {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: 260%; z-index: 0; pointer-events: none; will-change: transform;
-  background: linear-gradient(104deg, transparent 38%, rgb(255 45 74 / 13%) 47%, rgb(255 90 70 / 17%) 50%, rgb(255 45 74 / 13%) 53%, transparent 62%);
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 100%; z-index: 0; pointer-events: none; will-change: transform;
+  background: linear-gradient(104deg, transparent 18%, rgb(255 45 74 / 13%) 42%, rgb(255 90 70 / 17%) 50%, rgb(255 45 74 / 13%) 58%, transparent 82%);
   animation: alarm-pass 9s ease-in-out infinite alternate;
 }
-@keyframes alarm-pass { from { transform: translate3d(-62%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+html[data-instrument="breach"] .app-shell.app-shell .main-panel::after { content: none; animation: none; }
+@keyframes alarm-pass { from { transform: translate3d(-70%, 0, 0); } to { transform: translate3d(70%, 0, 0); } }
 
 /* Hazard tape crawls along the bottom of the top bar. */
 html[data-instrument="breach"] .app-shell.app-shell .topbar { position: relative; }
@@ -39,7 +40,6 @@ html[data-instrument="breach"] .app-shell.app-shell :is(.page-heading h1, .home-
 html[data-instrument="breach"] .app-shell.app-shell :is(.section-title-row h2, .table-header h2, .settings-card-heading h2, .library-queue-heading h2) { text-transform: uppercase; letter-spacing: .08em; }
 html[data-instrument="breach"] .app-shell.app-shell :is(.section-title-row h2, .table-header h2, .settings-card-heading h2, .library-queue-heading h2)::before { content: "\25B2"; margin-right: 8px; font-size: .7em; color: var(--alarm-amber); vertical-align: .12em; }
 html[data-instrument="breach"] .app-shell.app-shell :is(.home-kicker, .eyebrow) { color: var(--alarm-amber); letter-spacing: .2em; }
-html[data-instrument="breach"] .app-shell.app-shell .workspace-label { color: color-mix(in srgb, var(--signal) 75%, #fff); letter-spacing: .22em; }
 
 /* Chamfered caution panels with a thick alarm rail and an amber line on each cut corner. */
 html[data-instrument="breach"] .app-shell.app-shell :is(.library-poster-card, .run-console-card, .settings-card, .metadata-provider-card, .metadata-credential-card, .card-surface, .table-card, .diagnostic-card, .report-item, .report-scrub-card, .hardware-card, .setup-card, .metric-card, .mode-card, .home-panel, .home-action, .empty-state, .run-mode-picker) {

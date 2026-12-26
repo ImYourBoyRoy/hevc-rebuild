@@ -46,6 +46,8 @@ use encode::*;
 use execute::*;
 use optimize::*;
 pub(crate) use options::YoutubeRunOptions;
+#[cfg(test)]
+pub(crate) use policy::temporary_name;
 use policy::*;
 use progress::*;
 pub(crate) use progress::{closing_lines, YoutubeFileResult, YoutubeJobResult, YoutubeProgress};
@@ -61,6 +63,18 @@ enum Halt {
     Skip(String),
     Fail(String),
     Interrupted,
+}
+
+/// Checked between stages and right before the install: "stop now" must never add a file.
+fn check_abort(options: &YoutubeRunOptions) -> Result<(), Halt> {
+    if options
+        .stop_file
+        .as_deref()
+        .is_some_and(stop_control::aborted)
+    {
+        return Err(Halt::Interrupted);
+    }
+    Ok(())
 }
 
 impl From<String> for Halt {
@@ -354,6 +368,12 @@ fn process_one(
         &mut temporary,
         &mut live,
     );
+    // A helper that "stop now" ended reports an ordinary failure; the marker says why. Once the
+    // copy was installed (`temporary` is empty and the outcome is Ok) nothing changes.
+    let outcome = match outcome {
+        Err(Halt::Fail(_)) if check_abort(options).is_err() => Err(Halt::Interrupted),
+        other => other,
+    };
     if let Some(path) = temporary.take() {
         let _ = fs::remove_file(path);
     }

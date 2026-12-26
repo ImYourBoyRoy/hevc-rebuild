@@ -9,11 +9,11 @@ Every tracked or non-ignored project file (except the derived `ARCHITECTURE.md` 
 
 | Measure | Value |
 |---|---|
-| Files | 588 |
-| Text lines | 230,786 |
-| Size on disk | 16899.1 KiB |
+| Files | 603 |
+| Text lines | 233,456 |
+| Size on disk | 18489.0 KiB |
 | Files marked for legacy cleanup | 0 |
-| Files over their advisory line budget | 1 |
+| Files over their advisory line budget | 2 |
 
 ## Over-budget watchlist
 
@@ -22,12 +22,13 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | File | Lines | Budget | Over by |
 |---|---:|---:|---:|
 | `desktop/src-tauri/src/environment.rs` | 1,549 | 1,500 | 49 |
+| `desktop/tests/queue-controller.test.mjs` | 412 | 400 | 12 |
 
 ## File waterfall
 
 ### `/`
 
-15 files · 945 lines · 37.1 KiB
+15 files · 1,036 lines · 43.8 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -35,14 +36,14 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `.gitignore` | 82 | 1.2 KiB | Ignore rules: build output, dependencies, local notes (MEMORY.md, todos.md), artifact drop, credentials. |
 | `.mcp.json` | 8 | 130 B | Claude Code project MCP servers: the local Svelte MCP (svelte-autofixer, docs). |
 | `.nvmrc` | 1 | 8 B | Recommended Node LTS for builds. |
-| `AGENTS.md` | 179 | 9.1 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
-| `CHANGELOG.md` | 67 | 5.7 KiB | User-facing changes since the last published release. |
+| `AGENTS.md` | 221 | 11.5 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
+| `CHANGELOG.md` | 101 | 9.0 KiB | User-facing changes since the last published release. |
 | `CLAUDE.md` | 15 | 821 B | Entry point for Claude: follow AGENTS.md; lists the checks to run before reporting work. |
 | `install.sh` | 78 | 2.4 KiB | Linux source installer that builds and installs the native Rust/Tauri executable. |
 | `LICENSE` | 133 | 4.5 KiB | PolyForm Noncommercial 1.0.0 license text. |
 | `package.json` | 25 | 1.0 KiB | Root package manifest for repository-level scripts (architecture map, release checks). |
 | `pnpm-lock.yaml` | 186 | 5.2 KiB | Root lockfile for repository-level scripts. |
-| `README.md` | 133 | 5.4 KiB | Short public README: features, install, quick use, modes, safety and a map to docs/. |
+| `README.md` | 148 | 6.4 KiB | Short public README: features, install, quick use, modes, safety and a map to docs/. |
 | `todos.md` | 15 | 1.1 KiB | Tracked backlog of unscheduled feature ideas (interactive tutorial guide). |
 | `uninstall.sh` | 18 | 502 B | Linux launcher uninstaller that preserves application data. |
 | `VERSION` | 1 | 6 B | Single-line product version; keep aligned with package.json, Cargo.toml and tauri.conf.json. |
@@ -82,18 +83,18 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/`
 
-9 files · 2,557 lines · 116.4 KiB
+9 files · 2,577 lines · 119.0 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `.gitignore` | 10 | 132 B | Desktop-local ignore rules. |
-| `CSS_CONTRACT.md` | 47 | 14.9 KiB | Theme, cascade and responsive CSS contract. |
-| `package.json` | 118 | 7.8 KiB | Frontend manifest: dependencies, pinned package manager, build and test scripts. |
-| `pnpm-lock.yaml` | 2,149 | 68.5 KiB | Frontend lockfile (committed for reproducible installs). |
+| `CSS_CONTRACT.md` | 57 | 16.3 KiB | Theme, cascade and responsive CSS contract. |
+| `package.json` | 124 | 8.3 KiB | Frontend manifest: dependencies, pinned package manager, build and test scripts. |
+| `pnpm-lock.yaml` | 2,139 | 68.2 KiB | Frontend lockfile (committed for reproducible installs). |
 | `pnpm-workspace.yaml` | 16 | 651 B | pnpm workspace and build-script allowlist. |
-| `README.md` | 115 | 7.4 KiB | Desktop app build, test and architecture guide. |
-| `tsconfig.json` | 11 | 155 B | TypeScript configuration for the SvelteKit frontend. |
-| `UI_OWNERSHIP.md` | 46 | 15.4 KiB | Which component owns which UI state, side effects, CSS and regression boundary. |
+| `README.md` | 128 | 8.1 KiB | Desktop app build, test and architecture guide. |
+| `tsconfig.json` | 12 | 223 B | TypeScript configuration for the SvelteKit frontend. |
+| `UI_OWNERSHIP.md` | 46 | 15.6 KiB | Which component owns which UI state, side effects, CSS and regression boundary. |
 | `vite.config.js` | 45 | 1.5 KiB | Vite and SvelteKit configuration (static adapter) for the Tauri frontend build. |
 
 ### `desktop/.vscode/`
@@ -115,13 +116,13 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/`
 
-11 files · 6,670 lines · 160.2 KiB
+11 files · 6,161 lines · 148.0 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `.gitignore` | 7 | 166 B | Rust build output ignore rules. |
 | `build.rs` | 26 | 1.4 KiB | Tauri build script; also embeds the Windows manifest into every target so the unit-test executable can load Common Controls v6. |
-| `Cargo.lock` | 6,409 | 150.5 KiB | Rust dependency lockfile (committed). |
+| `Cargo.lock` | 5,900 | 138.3 KiB | Rust dependency lockfile (committed). |
 | `Cargo.toml` | 86 | 3.6 KiB | Rust crate manifest: Tauri 2 app, library and dependency floors. |
 | `linux-post-install.sh` | 34 | 1.1 KiB | Debian package post-install hook; preserves the stable launcher and repairs first upgrades from old cleanup behavior. |
 | `linux-post-remove.sh` | 19 | 497 B | Debian package post-remove hook; ignores upgrade callbacks and removes launcher files only on uninstall. |
@@ -258,7 +259,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/`
 
-73 files · 33,346 lines · 1159.7 KiB
+75 files · 33,943 lines · 1181.8 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -268,29 +269,30 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `apt_commands.rs` | 185 | 6.5 KiB | Tauri commands that check, refresh, upgrade and repair Ubuntu packages and install HDR10+ tooling. |
 | `apt_policy.rs` | 9 | 225 B | The fixed Ubuntu package allowlist shared by the GUI, CLI and MCP one-pass setup. |
 | `argument_tests.rs` | 372 | 12.7 KiB | Characterization tests for the engine arguments built from settings, selections and overrides. |
-| `backup_folder.rs` | 143 | 5.5 KiB | Where the originals go after a rebuild. |
+| `backup_folder.rs` | 174 | 6.8 KiB | Where the originals go after a rebuild. |
 | `batch_plan.rs` | 778 | 27.3 KiB | Planning, storage forecasting, and live tracking for unattended library rebuilds started through MCP. |
 | `calibration.rs` | 1,283 | 43.4 KiB | Native benchmark execution and cache policy for x265 thread calibration. |
 | `cli_apt.rs` | 54 | 1.9 KiB | The `json provision-plan` and `json provision --confirm` actions. |
 | `cli_json.rs` | 570 | 19.1 KiB | The installed `json` command: scan, queue, work-directory, artwork-cache, environment and report actions. |
 | `cli_modes.rs` | 238 | 8.8 KiB | Process entry points for the `cli`, `json`, internal, metadata, organizer and MCP command-line modes. |
-| `commands_library.rs` | 146 | 4.9 KiB | Tauri commands for library artwork, local asset scans, folder organizing and file reveal. |
+| `commands_library.rs` | 148 | 5.1 KiB | Tauri commands for library artwork, local asset scans, folder organizing and file reveal. |
 | `commands_logs.rs` | 108 | 4.0 KiB | Tauri commands for reports, tool-setup logs and confined diagnostic log reads. |
 | `commands_metadata.rs` | 221 | 7.7 KiB | Tauri commands for filename clues, public film/TV lookups and TMDb/TVDB credentials. |
 | `commands_queue.rs` | 79 | 3.0 KiB | Tauri commands that load and save the persisted library queue and preview output targets. |
 | `commands_workspace.rs` | 216 | 7.4 KiB | Tauri commands for environment inspection, effective settings, work directory and folder scans. |
 | `content.rs` | 335 | 11.8 KiB | Read-only content genre and x265 tune decisions shared by the scanner and the encoder planning. |
 | `dependencies.rs` | 943 | 35.0 KiB | Read-only cached APT installed/candidate version report. |
-| `encode_plan.rs` | 902 | 33.3 KiB | Rust-owned FFmpeg/x265 argument planning. |
-| `encode_run.rs` | 626 | 21.3 KiB | Native FFmpeg encode supervisor. |
+| `encode_plan.rs` | 904 | 33.5 KiB | Rust-owned FFmpeg/x265 argument planning. |
+| `encode_run.rs` | 634 | 21.7 KiB | Native FFmpeg encode supervisor. |
 | `encode_supervisor.rs` | 320 | 10.6 KiB | Own the FFmpeg child process for media runs launched through the Rust app. |
 | `environment.rs` | 1,549 | 50.7 KiB | **over budget** — Native, read-only host and media-tool inspection. |
 | `executable_lookup.rs` | 146 | 4.8 KiB | PATH lookup used to decide whether a helper tool can be launched. |
-| `hdr_metadata.rs` | 1,193 | 41.3 KiB | HDR10+ extraction/verification and Dolby Vision preservation or fallback eligibility. |
+| `hdr_metadata.rs` | 1,230 | 42.8 KiB | HDR10+ extraction/verification and Dolby Vision preservation or fallback eligibility. |
 | `help_content.rs` | 250 | 9.2 KiB | Shared help for MCP: embeds desktop/src/lib/help-content.json and answers explain_settings and app_guide (CRF bands and size rule, topics, guide sections). |
 | `integrity.rs` | 985 | 31.5 KiB | Native read-only media integrity checks. |
-| `job_state.rs` | 312 | 9.8 KiB | The single active-job slot behind the desktop run controls, the `Events` sink job runners emit into (the desktop window or the headless server's bus), and the e |
-| `lib.rs` | 301 | 11.2 KiB | Crate root: module registry, Tauri command registration (`run`), test helpers and re-exports; behavior lives in the focused modules. |
+| `job_state.rs` | 337 | 10.8 KiB | The single active-job slot behind the desktop run controls, the `Events` sink job runners emit into (the desktop window or the headless server's bus), and the e |
+| `keep_awake.rs` | 138 | 4.4 KiB | Keeps the computer from sleeping during a job, with each system's own mechanism. |
+| `lib.rs` | 309 | 11.5 KiB | Crate root: module registry, Tauri command registration (`run`), test helpers and re-exports; behavior lives in the focused modules. |
 | `library_artwork.rs` | 397 | 15.9 KiB | Confirmed provider/local artwork saves, cache inspection and reviewed purge. |
 | `library_assets.rs` | 628 | 20.4 KiB | Bounded adjacent-artwork inspection (never reads NFO sidecars). |
 | `library_metadata.rs` | 234 | 7.1 KiB | Bounded public-provider requests, title-clue parser and metadata review data. |
@@ -302,38 +304,39 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `matroska_tags.rs` | 871 | 29.5 KiB | Native Matroska global-tag builder. |
 | `matroska_verify.rs` | 298 | 10.6 KiB | Native post-write expectation checks for a metadata-tagged Matroska output (T4.3d). |
 | `media_queue.rs` | 373 | 15.0 KiB | Durable, local queue state for scanned media sources. |
-| `media_scan.rs` | 517 | 18.6 KiB | Rust-owned, read-only media discovery and stream profiling. |
+| `media_scan.rs` | 518 | 18.7 KiB | Rust-owned, read-only media discovery and stream profiling. |
 | `metadata_credentials.rs` | 208 | 7.6 KiB | OS credential-manager storage for TMDB/TheTVDB secrets (desktop UI only). |
 | `metadata_run.rs` | 405 | 12.6 KiB | Native Metadata-only MKV run coordinator. |
 | `metadata_text.rs` | 619 | 19.7 KiB | Case-insensitive glob cleanup and release-group suffix policy for metadata text. |
 | `output_targets.rs` | 559 | 20.7 KiB | Read-only output planning shared by the desktop UI, JSON CLI, and MCP. |
 | `packet_verify.rs` | 497 | 16.3 KiB | Streams FFmpeg framehash output into fixed-size packet digests. |
-| `process_output.rs` | 225 | 8.1 KiB | Process output readers stop on the first I/O error and preserve prior lines. |
+| `process_output.rs` | 268 | 10.0 KiB | Process output readers stop on the first I/O error and preserve prior lines. |
 | `profile_cache.rs` | 82 | 2.5 KiB | Bounded process-local profile cache. |
 | `provision_run.rs` | 476 | 15.9 KiB | Runs a `ProvisionPlan` for the GUI, CLI and MCP with one implementation: the package step for the host's manager (apt under one administrator prompt, Homebrew a |
 | `provision.rs` | 1,309 | 47.0 KiB | One-pass toolchain provisioning: a pure plan for "install and update everything" that needs at most one administrator prompt. |
 | `quality_gate.rs` | 432 | 14.6 KiB | Sampled picture-quality check (SSIM) used before an output replaces its source. |
-| `rebuild_run.rs` | 506 | 16.3 KiB | Native Short-Test and Full Rebuild coordinator: discovery, profiling, stream selection, HDR/DV policy, calibration, encode with memory retries, metadata, validation, and durable install. |
+| `rebuild_run.rs` | 539 | 17.5 KiB | Native Short-Test and Full Rebuild coordinator: discovery, profiling, stream selection, HDR/DV policy, calibration, encode with memory retries, metadata, validation, and durable install. |
 | `reports.rs` | 696 | 24.7 KiB | CSV run-report schema, locked atomic append, history listing and reading. |
 | `resource_monitor.rs` | 583 | 18.8 KiB | Live resource observations for native desktop and MCP media-run jobs. |
 | `resource_plan.rs` | 570 | 20.7 KiB | Shared Rust profile-aware resource planning for preflight and engine runs. |
 | `run_arguments.rs` | 464 | 18.1 KiB | Validated engine request arguments shared by GUI and MCP callers. |
-| `run_checks.rs` | 342 | 11.9 KiB | Integrity and tool-check runs started from the desktop run controls. |
-| `run_commands.rs` | 429 | 15.6 KiB | Tauri commands that start, stop and abort a desktop run. |
+| `run_checks.rs` | 344 | 12.0 KiB | Integrity and tool-check runs started from the desktop run controls. |
+| `run_commands.rs` | 430 | 15.7 KiB | Tauri commands that start, stop and abort a desktop run. |
 | `run_coordinator.rs` | 554 | 18.6 KiB | Native media-run coordinator. |
-| `run_native.rs` | 223 | 7.4 KiB | Native job runners that drive metadata, YouTube and rebuild runs for the desktop window. |
+| `run_native.rs` | 224 | 7.5 KiB | Native job runners that drive metadata, YouTube and rebuild runs for the desktop window. |
 | `runtime_guard.rs` | 465 | 16.1 KiB | Stateful live memory and disk guard policy for encode runs. |
 | `runtime.rs` | 58 | 1.9 KiB | The one place that picks the async runtime for blocking work: Tauri's in the window build, Tokio's in the headless build. |
 | `settings_arguments.rs` | 316 | 10.3 KiB | Validated settings-to-engine CLI contract shared by GUI and MCP. |
 | `settings.rs` | 629 | 20.1 KiB | Effective-settings resolver: built-in, user TOML, app profile, folder TOML. |
-| `stop_control.rs` | 153 | 5.3 KiB | Private per-job safe-stop marker; no predictable shared /tmp file is opened. |
+| `stop_control.rs` | 196 | 6.9 KiB | Private per-job safe-stop marker; no predictable shared /tmp file is opened. |
 | `tool_diagnostics.rs` | 346 | 12.0 KiB | Private, persistent diagnostics for reviewed toolchain setup operations. |
 | `transactions.rs` | 610 | 22.8 KiB | No-overwrite file commit for validated media outputs. |
 | `validation.rs` | 249 | 8.4 KiB | Selected-stream, copied-payload, timing, disposition, chapter and HDR output validation. |
+| `window_guard.rs` | 202 | 7.1 KiB | Window behaviour around a job: close confirmation, taskbar or dock progress, attention request. |
 | `work_directory.rs` | 241 | 9.1 KiB | Resolution and preview of the per-source work directory shared by the GUI, CLI and MCP. |
 | `youtube_arguments.rs` | 79 | 2.6 KiB | Engine arguments for the YouTube mode and tuning choices shared by the GUI and MCP. |
 | `youtube_optimize.rs` | 878 | 30.0 KiB | Lossless-first YouTube "Optimize" planning for sources already at 1440p+. |
-| `youtube_run.rs` | 410 | 13.6 KiB | Native YouTube upload-copy coordinator. |
+| `youtube_run.rs` | 430 | 14.3 KiB | Native YouTube upload-copy coordinator. |
 | `youtube.rs` | 1,101 | 40.2 KiB | Rust-owned YouTube output policy, FFmpeg arguments, and MP4 validation. |
 
 ### `desktop/src-tauri/src/library_artwork/`
@@ -363,28 +366,28 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/library_organizer/`
 
-7 files · 1,989 lines · 69.4 KiB
+7 files · 2,043 lines · 71.3 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `apply.rs` | 301 | 11.2 KiB | Collision-safe rename application with per-parent grouping and rollback. |
+| `apply.rs` | 318 | 11.9 KiB | Collision-safe rename application with per-parent grouping and rollback. |
 | `cli.rs` | 74 | 3.1 KiB | The `organizer` command-line mode: plan documents in, preview or applied results out. |
 | `plan.rs` | 479 | 18.4 KiB | Builds and previews a rename plan: companions, collisions, directory moves and fingerprints. |
 | `scan.rs` | 247 | 8.6 KiB | Names-only folder scan: season folders, episode ids and episode-number gaps. |
 | `template.rs` | 201 | 7.1 KiB | Template shortcodes and portable path-component rules. |
-| `tests.rs` | 565 | 17.4 KiB | Tests for templates, rename planning, collision-safe apply and rollback, and folder scans. |
+| `tests.rs` | 602 | 18.6 KiB | Tests for templates, rename planning, collision-safe apply and rollback, and folder scans. |
 | `types.rs` | 122 | 3.6 KiB | Rename templates, plans, previews, results and folder-scan records. |
 
 ### `desktop/src-tauri/src/mcp_server/`
 
-10 files · 4,908 lines · 196.4 KiB
+10 files · 4,912 lines · 196.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `apt.rs` | 38 | 1.4 KiB | The one-pass setup job: the host's package step (one prompt at most), then the user-space helper. |
 | `batch_tool_tests.rs` | 432 | 16.1 KiB | Tests for the unattended batch tools, driven through the same methods the router calls. |
 | `batch.rs` | 227 | 8.6 KiB | Planning helpers for unattended library batches: which files, how much disk, what free-space floor, and whether a plan can still start. |
-| `exec.rs` | 688 | 24.5 KiB | Job executors: run a prepared request on the native Rust engines, publish live progress and per-file results into the job registry, and set the final status. |
+| `exec.rs` | 692 | 24.8 KiB | Job executors: run a prepared request on the native Rust engines, publish live progress and per-file results into the job registry, and set the final status. |
 | `mod.rs` | 1,429 | 67.1 KiB | Typed local stdio MCP server: tool router, tracked jobs, bounded output, startup. |
 | `params.rs` | 273 | 11.4 KiB | Request parameter types for the MCP tools. |
 | `prepare.rs` | 475 | 18.7 KiB | Turns a tool request into validated engine arguments (`prepare_media_run`) and checks a queue of such runs together before anything starts. |
@@ -394,40 +397,40 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/media_queue/`
 
-5 files · 2,082 lines · 75.7 KiB
+5 files · 2,097 lines · 76.6 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `model.rs` | 216 | 6.8 KiB | The persisted queue document and the per-source, review and run-state records inside it. |
 | `queue_validation.rs` | 513 | 20.5 KiB | Bounds and consistency checks applied to a queue document before it is saved or loaded. |
-| `recovery.rs` | 382 | 12.3 KiB | Reconciles queue entries left running by an interrupted process: finish, clean up owned partial outputs, or requeue. |
-| `tests.rs` | 828 | 30.5 KiB | Tests for queue persistence, validation, partial saves and interrupted-run recovery. |
+| `recovery.rs` | 388 | 12.7 KiB | Reconciles queue entries left running by an interrupted process: finish, clean up owned partial outputs, or requeue. |
+| `tests.rs` | 837 | 31.0 KiB | Tests for queue persistence, validation, partial saves and interrupted-run recovery. |
 | `updates.rs` | 143 | 5.5 KiB | Partial queue saves (selection, run states, reviews, suggestions) that re-read the stored document under the write lock. |
 
 ### `desktop/src-tauri/src/media_scan/`
 
-9 files · 2,936 lines · 103.0 KiB
+9 files · 2,981 lines · 104.4 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `color.rs` | 365 | 11.1 KiB | Bit depth, chroma, color-description, mastering-display and Dolby Vision helpers for profiles. |
-| `discovery.rs` | 474 | 16.2 KiB | Bounded, read-only discovery of candidate media files and the filename include/exclude filters. |
+| `discovery.rs` | 492 | 16.9 KiB | Bounded, read-only discovery of candidate media files and the filename include/exclude filters. |
 | `disk_space.rs` | 178 | 6.7 KiB | Free and total space of the volume holding a path, on Linux, macOS and Windows. |
 | `engine_profile.rs` | 337 | 12.1 KiB | `engine-profile` and `engine-profile-tracks` requests that build source profiles for the encode engine. |
 | `mediainfo.rs` | 197 | 5.4 KiB | Matching MediaInfo tracks to FFprobe streams and selecting the fields the profile keeps. |
 | `profile.rs` | 420 | 16.8 KiB | Builds the per-video source profile from FFprobe and MediaInfo data. |
-| `tests.rs` | 558 | 22.1 KiB | Tests for discovery, profiling, packet counting and the engine profile requests. |
+| `tests.rs` | 585 | 22.9 KiB | Tests for discovery, profiling, packet counting and the engine profile requests. |
 | `tool_json.rs` | 360 | 11.3 KiB | Bounded FFprobe/MediaInfo process runs, packet counting and raw JSON capture. |
 | `values.rs` | 47 | 1.2 KiB | Lenient JSON number parsing used when reading tool output. |
 
 ### `desktop/src-tauri/src/metadata_run/`
 
-7 files · 1,927 lines · 67.2 KiB
+7 files · 1,944 lines · 67.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `artifacts.rs` | 213 | 7.7 KiB | Installing finished outputs and retaining `.error.mkv`/`.error.log` review artifacts after a failure. |
-| `execute.rs` | 483 | 16.8 KiB | Runs one file end to end: remux with `mkvmerge`, embed reviewed metadata and posters, validate, and verify tags. |
+| `artifacts.rs` | 214 | 7.7 KiB | Installing finished outputs and retaining `.error.mkv`/`.error.log` review artifacts after a failure. |
+| `execute.rs` | 499 | 17.3 KiB | Runs one file end to end: remux with `mkvmerge`, embed reviewed metadata and posters, validate, and verify tags. |
 | `options.rs` | 353 | 13.3 KiB | Parses the engine-style argument vector into `MetadataRunOptions`, falling back to the effective settings. |
 | `output.rs` | 159 | 5.3 KiB | Output paths, destination checks, work directories and the storage preflight for metadata-only runs. |
 | `progress.rs` | 125 | 3.5 KiB | Progress events, per-file and per-job results, and the closing summary lines. |
@@ -436,24 +439,24 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/rebuild_run/`
 
-14 files · 4,950 lines · 173.1 KiB
+14 files · 5,020 lines · 176.1 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `analysis.rs` | 525 | 17.0 KiB | Per-file analysis: source profile, content tune, Dolby Vision/HDR10+ policy and the recorded plan. |
-| `artifacts.rs` | 198 | 6.9 KiB | Releasing temporary outputs and retaining `.error.mkv`/`.error.log` review artifacts after a failure. |
+| `artifacts.rs` | 201 | 7.0 KiB | Releasing temporary outputs and retaining `.error.mkv`/`.error.log` review artifacts after a failure. |
 | `calibrate.rs` | 322 | 12.3 KiB | Optional hardware calibration that picks encoder settings before the encode. |
 | `encode.rs` | 251 | 9.2 KiB | The supervised video encode with adaptive memory retries. |
 | `finalize.rs` | 422 | 14.0 KiB | After the encode: metadata embedding, output validation and the durable install. |
-| `hdr10plus.rs` | 145 | 5.0 KiB | HDR10+ dynamic-metadata extraction from the source and injection into the new output. |
+| `hdr10plus.rs` | 156 | 5.6 KiB | HDR10+ dynamic-metadata extraction from the source and injection into the new output. |
 | `model.rs` | 230 | 7.0 KiB | Per-run and per-file working state: tools, context, stream references, resource and file plans. |
 | `options.rs` | 754 | 29.9 KiB | Parses the engine-style argument vector into `RebuildRunOptions` and resolves per-file effective settings. |
 | `output.rs` | 354 | 12.1 KiB | Output and backup paths, destination checks, work directories and the storage preflight. |
 | `progress.rs` | 91 | 2.6 KiB | Live progress events and the closing summary lines. |
 | `resources.rs` | 162 | 5.6 KiB | Memory and thread planning for an encode, and tool resolution. |
 | `status.rs` | 216 | 6.9 KiB | File phases, run and batch status, the failure-streak halt policy, and progress and result records. |
-| `streams.rs` | 295 | 11.9 KiB | Source stream inventory, primary-video choice, per-file stream selection and plan-profile conversion. |
-| `tests.rs` | 985 | 32.7 KiB | Tests for rebuild option parsing, halt policy, stream selection and the end-to-end short test and full rebuild. |
+| `streams.rs` | 298 | 12.1 KiB | Source stream inventory, primary-video choice, per-file stream selection and plan-profile conversion. |
+| `tests.rs` | 1,038 | 34.7 KiB | Tests for rebuild option parsing, halt policy, stream selection and the end-to-end short test and full rebuild. |
 
 ### `desktop/src-tauri/src/resource_monitor/`
 
@@ -496,51 +499,55 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src-tauri/src/youtube_run/`
 
-7 files · 2,038 lines · 72.5 KiB
+7 files · 2,062 lines · 73.1 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `encode.rs` | 124 | 4.6 KiB | Supervised FFmpeg encode with adaptive memory-aware retries, shared by the upscale and optimize paths. |
-| `execute.rs` | 262 | 9.5 KiB | Exports one file as a YouTube upscale copy: plan, encode, validate and install. |
-| `optimize.rs` | 391 | 15.1 KiB | Optimizes one file for YouTube: copy a healthy stream or shrink an oversized one, behind the SSIM gate. |
+| `execute.rs` | 263 | 9.4 KiB | Exports one file as a YouTube upscale copy: plan, encode, validate and install. |
+| `optimize.rs` | 389 | 14.9 KiB | Optimizes one file for YouTube: copy a healthy stream or shrink an oversized one, behind the SSIM gate. |
 | `options.rs` | 335 | 13.2 KiB | Parses the engine-style argument vector into `YoutubeRunOptions`, falling back to the effective settings. |
-| `policy.rs` | 320 | 10.5 KiB | Output naming, per-file HDR/Dolby Vision source policy, HDR10+ carry-over, resource planning and tool resolution. |
+| `policy.rs` | 345 | 11.3 KiB | Output naming, per-file HDR/Dolby Vision source policy, HDR10+ carry-over, resource planning and tool resolution. |
 | `progress.rs` | 120 | 3.5 KiB | Progress events, per-file and per-job results, and the closing summary lines. |
 | `tests.rs` | 486 | 16.2 KiB | Tests for YouTube run options, output naming, source policy and the end-to-end exports. |
 
 ### `desktop/src/lib/`
 
-88 files · 13,523 lines · 723.8 KiB
+95 files · 14,106 lines · 753.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `app-boot.ts` | 338 | 17.1 KiB | App boot and native listener wiring extracted from the route: initialize() (preferences, legacy migration, window restore, queue, startup loads), browser-preview preferences, the mount sequence, scan/run/repair/drag-drop/resize/agent-control listeners, cleanup and the external-link handler; typed AppBootHost with injected DOM, window, storage and Tauri APIs. |
-| `app-input.ts` | 249 | 10.3 KiB | Global keyboard shortcuts, the native agent-control channel and the native context menus extracted from the route; typed AppInputHost with injected DOM, window, menu API and actions. |
+| `app-commands.ts` | 61 | 3.9 KiB | Builds the command list (pages, actions, appearances) from route callbacks and state. |
+| `app-input.ts` | 264 | 11.1 KiB | Global keyboard shortcuts, the native agent-control channel and the native context menus extracted from the route; typed AppInputHost with injected DOM, window, menu API and actions. |
 | `app-navigation.ts` | 63 | 2.6 KiB | Page navigation extracted from the route (active sidebar item, page switch with the YouTube run mode, progress details jump, open Settings at a provider credential field); typed AppNavigationHost, injected DOM and frame timing. |
 | `app-version.ts` | 6 | 259 B | The application version for display, read from package.json at build time so the sidebar can never drift from the release number. |
 | `artwork-controller.ts` | 144 | 5.9 KiB | Queue poster previews (library-root check, 24-entry cache, lazy observer loading) and the app artwork cache inspect/purge flow extracted from the route; typed ArtworkHost, injected bridge and observer. |
 | `artwork-save.ts` | 247 | 11.7 KiB | Poster saving extracted from MetadataWorkbench (stage and plan a provider poster, save beside media or into the cache and attach it to reviewed selections, choose and save a local film poster, film poster shortcuts, selected artwork lookups); typed ArtworkSaveHost, injected bridge and dialog; tested by test:artwork-save. |
 | `browser-preferences.ts` | 110 | 8.6 KiB | Parser for the browser-preview preferences in localStorage (older shapes, per-field validation, legacy keys, never throws) extracted from the route; tested by test:browser-preferences. |
+| `command-palette.ts` | 42 | 1.8 KiB | Pure matching, ranking and keyboard stepping for the command palette. |
+| `CommandPalette.svelte` | 53 | 2.8 KiB | Ctrl+K command search dialog: filters and runs the commands it is given. |
 | `credentials-controller.ts` | 190 | 7.2 KiB | TMDB token and TheTVDB key/PIN status, save, reveal, show/hide and remove extracted from the route; typed CredentialsHost, injected bridge. |
 | `entry-display.ts` | 82 | 3.8 KiB | Pure display helpers extracted from the route (profile and media-info lines, durations, HDR10+ signal and consent text, metadata value formatting, status labels, stream classification, animation hint); tested by test:entry-display. |
 | `explanations.ts` | 123 | 4.9 KiB | Plain-language help for the encoder settings, written for people who have never heard of CRF, presets or film grain. |
 | `file-pickers.ts` | 137 | 5.8 KiB | Native file and folder pickers extracted from the route (add folder or files to the queue, YouTube, default rebuild and per-file output folders, typed-path analyze, rescan, open file location, cancel scan); typed FilePickersHost, injected dialog and bridge. |
-| `file-settings.ts` | 249 | 12.6 KiB | Per-file run settings extracted from the route (YouTube estimates, resource forecasts, tune overrides, effective settings, default and chosen streams, run-settings editor, current-run overrides, HDR10+ loss approvals); typed FileSettingsHost. |
+| `file-settings.ts` | 248 | 12.6 KiB | Per-file run settings extracted from the route (YouTube estimates, resource forecasts, tune overrides, effective settings, default and chosen streams, run-settings editor, current-run overrides, HDR10+ loss approvals); typed FileSettingsHost. |
 | `filename-template.ts` | 133 | 5.6 KiB | Organizer filename templating ({token:02}, [[optional]] groups), proposed names and destination preview extracted from the route; tested by test:filename-template. |
 | `format.ts` | 26 | 1017 B | Byte, duration and disk-floor display formatters extracted from the route; tested by test:format. |
 | `help-content.json` | 291 | 16.1 KiB | Single source of the plain-language settings help and the application guide; read by explanations.ts (GUI) and help_content.rs (MCP). |
-| `HelpCenter.svelte` | 284 | 28.6 KiB | Help view: workflow guidance and command examples. |
-| `HomeDashboard.svelte` | 239 | 9.9 KiB | Home view: environment status, counts, recent activity. |
+| `HelpCenter.svelte` | 269 | 28.1 KiB | Help view: workflow guidance and command examples. |
+| `HomeDashboard.svelte` | 238 | 9.9 KiB | Home view: environment status, counts, recent activity. |
 | `InfoTip.svelte` | 25 | 1.2 KiB | The small "i" help popover that explains a setting in plain language. |
 | `latest-outcomes.ts` | 54 | 2.6 KiB | Which failures still count. |
 | `library-actions.ts` | 175 | 8.7 KiB | Library actions extracted from the route (visible and filtered bulk selection, files to review, metadata lookup need, review dialog open, poster image choice, library poster open, review media entries and location); typed LibraryActionsHost, injected dialog and actions. |
 | `library-browse.ts` | 232 | 8.1 KiB | Groups a scanned TV folder into series, seasons, and episodes for the library. |
-| `library-cards.ts` | 312 | 16.0 KiB | Poster-card builders for the Library grid (media, series, season, episode cards, animation/selection tri-states, browse views, breadcrumbs, lookup banner) extracted from the route; route state read through injected getters. |
+| `library-cards.ts` | 320 | 16.3 KiB | Poster-card builders for the Library grid (media, series, season, episode cards, animation/selection tri-states, browse views, breadcrumbs, lookup banner) extracted from the route; route state read through injected getters. |
+| `library-organize.ts` | 118 | 5.3 KiB | Pure library filters, sorting and counts. |
 | `library-rename.ts` | 346 | 16.2 KiB | Library rename dialog helpers, applyLibraryRename, task shortcuts, metadata-only organizer selection, queue-state remap after renames and the metadata review dialog open/close extracted from the route; typed LibraryRenameHost, injected bridge and actions. |
-| `library-review.ts` | 249 | 13.1 KiB | Library review controller (ensure/patch series, season, episode and movie reviews, open review dialogs, poster selection, comment rules) extracted from the route; typed LibraryReviewHost; tested by test:library-review. |
-| `LibraryPosterGrid.svelte` | 276 | 11.8 KiB | Poster-card library grid and per-file actions. |
-| `LibraryQueueStatus.svelte` | 189 | 9.3 KiB | Compact queue status and recovery call-to-action. |
-| `LibraryRenameDialog.svelte` | 92 | 7.3 KiB | Single-file rename preview/confirm dialog. |
+| `library-review.ts` | 251 | 13.2 KiB | Library review controller (ensure/patch series, season, episode and movie reviews, open review dialogs, poster selection, comment rules) extracted from the route; typed LibraryReviewHost; tested by test:library-review. |
+| `LibraryPosterGrid.svelte` | 272 | 12.2 KiB | Poster-card library grid and per-file actions. |
+| `LibraryQueueStatus.svelte` | 195 | 9.5 KiB | Compact queue status and recovery call-to-action. |
+| `LibraryRenameDialog.svelte` | 91 | 7.2 KiB | Single-file rename preview/confirm dialog. |
 | `LibraryTvReview.svelte` | 188 | 8.0 KiB | TV series/season/episode review editor. |
 | `local-assets.ts` | 112 | 5.6 KiB | Local artwork discovery extracted from MetadataWorkbench (scan folders for artwork beside media, reset on root change, ignore stale scans, per-file and per-folder lookup, poster preview loading); typed LocalAssetsHost over the component's state, injected native bridge; tested by test:local-assets. |
 | `match-assignments.ts` | 262 | 12.0 KiB | Saved matches and assignments extracted from MetadataWorkbench (saved suggestions as match sets, search need and label, poster choices, automatic and seeded movie and series assignments, filename drafts for films, catalog and season text for a series); typed MatchAssignmentsHost over the workbench state and bindable props, injected bridge and local-asset scan; tested by test:match-assignments. |
@@ -548,8 +555,8 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `metadata-candidates.ts` | 184 | 8.2 KiB | Pure candidate and artwork helpers extracted from MetadataWorkbench (saved suggestions as results and match sets, scan fingerprint, artwork de-duplication and review filtering, safe URLs, artwork file targets, provider labels, episode text readiness); tested by test:metadata-candidates. |
 | `metadata-match.ts` | 184 | 6.6 KiB | Pure scoring of provider candidates against filename clues. |
 | `metadata-workbench-types.ts` | 82 | 4.9 KiB | Types shared by the metadata workbench and the modules extracted from it (providers, search results, filename clues, match suggestions, provider details, organizer files and scans, local assets, artwork saves, rename previews); moved verbatim from MetadataWorkbench.svelte. |
-| `MetadataWorkbench.svelte` | 368 | 35.9 KiB | Metadata review workbench: provider lookup, associations, organizer and rename previews. |
-| `Modal.svelte` | 96 | 3.4 KiB | Native-dialog modal primitive (focus return, Escape, inert background). |
+| `MetadataWorkbench.svelte` | 369 | 35.9 KiB | Metadata review workbench: provider lookup, associations, organizer and rename previews. |
+| `Modal.svelte` | 95 | 3.4 KiB | Native-dialog modal primitive (focus return, Escape, inert background). |
 | `normalizers.ts` | 50 | 2.0 KiB | Saved-preference normalizers (theme, page, tool paths) and page labels extracted from the route; tested by test:normalizers. |
 | `organizer-analysis.ts` | 198 | 9.0 KiB | Pure organizer analysis helpers extracted from MetadataWorkbench (path normalizing and joining, season and episode recognition, series grouping of an analyzed scan, episode gaps, the organizer scan built from an analysis); tested by test:organizer-analysis. |
 | `organizer-rename.ts` | 296 | 14.5 KiB | Organizer selection and rename flow extracted from MetadataWorkbench (selected files, episode lookups, show years, assigning a film, the rename request with its safety checks, preview and apply with path and assignment moves); typed OrganizerRenameHost, injected bridge and callbacks; tested by test:organizer-rename. |
@@ -557,33 +564,36 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `outcomes.ts` | 28 | 1.1 KiB | Report outcome classification and labels extracted from the route; tested by test:outcomes. |
 | `poster-selection.ts` | 150 | 6.1 KiB | Poster choices extracted from MetadataWorkbench (series, season and film poster toggles, provider and local choices, batch apply of a local poster); typed PosterSelectionHost; tested by test:poster-selection. |
 | `poster-urls.ts` | 92 | 4.1 KiB | Poster/artwork URL resolvers (https, local preview, season precedence) extracted from the route; state read through getters; tested by test:poster-urls. |
-| `provider-details.ts` | 309 | 17.4 KiB | Provider detail loading extracted from MetadataWorkbench (open a match with one branch per provider and kind, load a series catalog into its assignment, apply TMDB film details to a draft, review shortcuts for a film, a series or the open search target); typed ProviderDetailsHost over the workbench state and props, injected bridge and component actions; tested by test:provider-details. |
+| `provider-details.ts` | 321 | 17.9 KiB | Provider detail loading extracted from MetadataWorkbench (open a match with one branch per provider and kind, load a series catalog into its assignment, apply TMDB film details to a draft, review shortcuts for a film, a series or the open search target); typed ProviderDetailsHost over the workbench state and props, injected bridge and component actions; tested by test:provider-details. |
 | `provider-search.ts` | 138 | 6.6 KiB | Provider title search extracted from MetadataWorkbench (which sources are asked for a movie or series, row mapping per provider, skipped-source warnings, partial and total failures, de-duplication and the result cap, filename clue call); typed ProviderSearchHost over the component's props, injected native bridge; tested by test:provider-search. |
-| `queue-controller.ts` | 422 | 20.5 KiB | Queue controller (scan, activate, remove, reorder, restore) extracted from the route; reaches route state through one typed QueueHost of accessors; tested by test:queue-controller. |
-| `queue-document.ts` | 173 | 7.9 KiB | Pure queue document construction and list edits (reorder, remove, restore, prune) extracted from the route; tested by test:queue-document. |
+| `queue-controller.ts` | 476 | 23.4 KiB | Queue controller (scan, activate, remove, reorder, restore) extracted from the route; reaches route state through one typed QueueHost of accessors; tested by test:queue-controller. |
+| `queue-document.ts` | 177 | 8.3 KiB | Pure queue document construction and list edits (reorder, remove, restore, prune) extracted from the route; tested by test:queue-document. |
 | `queue-paths.ts` | 72 | 3.5 KiB | Pure queue path helpers (normalize, containment, remap, display name) extracted from the route; tested by test:queue-paths. |
 | `queue-persistence.ts` | 138 | 5.6 KiB | Queue persistence controller (serialized write chain, full and targeted saves) with injected invoke and state getters; tested by test:queue-persistence. |
 | `queue-run-state.ts` | 48 | 1.9 KiB | Queue run-state labels, state construction and progress-phase classification extracted from the route; tested by test:queue-run-state. |
 | `RecoveryReview.svelte` | 78 | 6.7 KiB | Interrupted/needs-review recovery inspection dialog. |
 | `rename-template.ts` | 6 | 467 B | Rename-template token insertion and rendering helpers. |
 | `report-view.ts` | 38 | 1.9 KiB | Pure report presentation helpers (metadata cleanup changes, Optimize summary). |
-| `ReportBrowser.svelte` | 100 | 12.3 KiB | Run-report history and per-file outcomes, including YouTube Optimize decisions. |
+| `ReportBrowser.svelte` | 111 | 13.1 KiB | Run-report history and per-file outcomes, including YouTube Optimize decisions. |
 | `reports-controller.ts` | 116 | 3.8 KiB | Report history and diagnostic log helpers extracted from the route (load, permanent delete with confirmation, choose report, read and copy log, interrupted-session recovery); typed ReportsHost, injected bridge and clipboard. |
 | `ResourceTelemetry.svelte` | 42 | 3.7 KiB | Live CPU/RAM/swap/disk telemetry panel. |
 | `review-factories.ts` | 93 | 3.6 KiB | Blank series/season review factories, review key lookup, container tags and episode drafts extracted from the route; tested by test:review-factories. |
 | `review-notes.ts` | 202 | 11.3 KiB | Pure library-review helpers (inherited certificates/comments and their notes, field patching, poster choices, review lookup, headings) extracted from the route; tested by test:review-notes. |
-| `run-controller.ts` | 477 | 24.8 KiB | Run controller (queue a run, start/finish source batches, safe and immediate stop, progress to queue state, retry/skip/diagnostics) extracted from the route; typed RunHost of accessors; tested by test:run-controller. |
-| `run-launch.ts` | 278 | 12.3 KiB | Run launch controller (pre-start checks, output-preview review, interrupted-file recovery review) extracted from the route; typed RunLaunchHost; tested by test:run-launch. |
+| `run-controller.ts` | 536 | 27.3 KiB | Run controller (queue a run, start/finish source batches, safe and immediate stop, progress to queue state, retry/skip/diagnostics) extracted from the route; typed RunHost of accessors; tested by test:run-controller. |
+| `run-launch.ts` | 287 | 12.9 KiB | Run launch controller (pre-start checks, output-preview review, interrupted-file recovery review) extracted from the route; typed RunLaunchHost; tested by test:run-launch. |
 | `run-overrides.ts` | 111 | 6.0 KiB | Per-file poster and metadata overrides sent to the engine with start_run, extracted from the route; review state injected; tested by test:run-overrides. |
-| `RunConsole.svelte` | 13 | 1.1 KiB | Run activity console card. |
-| `RunModePicker.svelte` | 80 | 3.6 KiB | Segmented processing-task picker (check, test, metadata, rebuild). |
-| `RunProgress.svelte` | 56 | 4.4 KiB | Run progress bar, ETA and stage display. |
-| `RunSettingsEditor.svelte` | 230 | 13.8 KiB | Per-file tune and stream-selection override editor. |
+| `run-selection.ts` | 61 | 2.7 KiB | Pure rules for which files a start would run, and when an emptied selection blocks it. |
+| `RunConsole.svelte` | 14 | 1.1 KiB | Run activity console card. |
+| `RunModePicker.svelte` | 79 | 3.5 KiB | Segmented processing-task picker (check, test, metadata, rebuild). |
+| `RunProgress.svelte` | 57 | 4.5 KiB | Run progress bar, ETA and stage display. |
+| `RunSettingsEditor.svelte` | 229 | 13.8 KiB | Per-file tune and stream-selection override editor. |
 | `ScanProgressBar.svelte` | 26 | 1.0 KiB | Scan progress bar with cancel. |
 | `search-panel.ts` | 174 | 6.7 KiB | Title search panel extracted from MetadataWorkbench (open a search for a movie or series record, run it with its guards and resets, close it, series year mismatch, collapsed candidate lists, reviewed series root); typed SearchPanelHost over the workbench state instances, injected provider calls; tested by test:search-panel. |
-| `settings-controller.ts` | 194 | 8.9 KiB | Effective-settings load/reset/save, work-directory preview, metadata language draft and provider toggles, title-cleanup blacklist and filename filters extracted from the route; typed SettingsHost, injected bridge and persistence. |
+| `SelectionLostNotice.svelte` | 11 | 825 B | Explains why a start is blocked after the selection was emptied, and offers the ways forward. |
+| `settings-controller.ts` | 200 | 9.2 KiB | Effective-settings load/reset/save, work-directory preview, metadata language draft and provider toggles, title-cleanup blacklist and filename filters extracted from the route; typed SettingsHost, injected bridge and persistence. |
 | `SettingsPreferences.svelte` | 348 | 34.8 KiB | Settings view: preferences, provider credentials, artwork cache. |
 | `setup-updates.ts` | 32 | 1.7 KiB | Turns the one-pass setup plan into the header notice for missing or out-of-date tools, and names how often the app re-checks. |
+| `space-history.ts` | 65 | 2.8 KiB | Pure totals of rebuilt files and a size forecast from past rebuilds (needs at least five). |
 | `telemetry-format.ts` | 14 | 988 B | Number/byte/percent formatting for telemetry. |
 | `theme-transition.ts` | 87 | 3.1 KiB | Runs a theme switch as a smooth cross-fade instead of a hard cut. |
 | `ThemeBackdrop.svelte` | 103 | 4.5 KiB | Decorative animated canvas behind the work area for the themed skins (matrix rain, plasma, sparks, projector); drives lib/backdrop and pauses when hidden or under reduced motion. |
@@ -599,9 +609,9 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `window-state-controller.ts` | 145 | 6.3 KiB | Theme publishing, serialized preference writes and native window restore/save (monitor clamping, debounce) extracted from the route; native bridge, window and timers injected; tested by test:window-state-controller. |
 | `workbench-constants.ts` | 4 | 264 B | Constants shared by the metadata workbench and its views (TMDB attribution logo). |
 | `WorkflowIllustration.svelte` | 194 | 14.4 KiB | Source-to-validated-copy illustration (calm plus HUD variants). |
-| `workspace-state.ts` | 105 | 4.7 KiB | Pure queue/run workspace state shape and transitions. |
+| `workspace-state.ts` | 109 | 5.0 KiB | Pure queue/run workspace state shape and transitions. |
 | `workspace.svelte.ts` | 3 | 253 B | Reactive owner of workspace state. |
-| `YouTubePreparation.svelte` | 91 | 18.6 KiB | YouTube prep view: Upscale/Optimize mode picker and tuning controls. |
+| `YouTubePreparation.svelte` | 95 | 18.9 KiB | YouTube prep view: Upscale/Optimize mode picker and tuning controls. |
 
 ### `desktop/src/lib/backdrop/`
 
@@ -631,21 +641,21 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/src/lib/state/`
 
-24 files · 1,452 lines · 78.3 KiB
+24 files · 1,449 lines · 77.4 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `app-derived.svelte.ts` | 367 | 21.0 KiB | Rune class holding every route-level derived value (visible and paged entries, queue and run batches, selection and disk budgets, library cards and crumbs, workflow flags, setup labels, progress); state instances and a few route helpers are injected and each field is computed lazily. |
+| `app-derived.svelte.ts` | 357 | 19.6 KiB | Rune class holding every route-level derived value (visible and paged entries, queue and run batches, selection and disk budgets, library cards and crumbs, workflow flags, setup labels, progress); state instances and a few route helpers are injected and each field is computed lazily. |
 | `app-effects.svelte.ts` | 254 | 13.3 KiB | installAppEffects registers the route's effects (local-poster scan, automatic poster downloads, paging clamp, select-all state, debounced queue persistence, artwork-cache refresh, progress clock) from one call in the component script. |
 | `app-state.svelte.ts` | 25 | 2.0 KiB | Rune class for application-wide state: page, theme, saved preferences, boot flags, library root, scan options and tool path drafts. |
 | `artwork-state.svelte.ts` | 18 | 983 B | Rune class for the queue poster preview cache and the app artwork cache review state. |
 | `bind-host.ts` | 35 | 1.7 KiB | withGetters attaches read-only members to a state instance; composeHost presents several state instances plus route-derived members as one typed controller host. |
 | `credentials-state.svelte.ts` | 19 | 1.1 KiB | Rune class for metadata-provider credential drafts, visibility and busy flags. |
 | `defaults.ts` | 18 | 802 B | Default organizer templates and filename exclude patterns shared by the route and the state classes. |
-| `library-ui-state.svelte.ts` | 26 | 1.4 KiB | Rune class for Library page state: search and paging, browse position, drop highlight, local posters, run logs and the rename dialog. |
+| `library-ui-state.svelte.ts` | 29 | 1.6 KiB | Rune class for Library page state: search and paging, browse position, drop highlight, local posters, run logs and the rename dialog. |
 | `reports-state.svelte.ts` | 14 | 598 B | Rune class for report history, selection, diagnostic log and delete confirmation. |
 | `review-state.svelte.ts` | 18 | 1.1 KiB | Rune class for title/poster reviews, match suggestions, lookup status and the metadata review dialog. |
-| `run-ui-state.svelte.ts` | 38 | 1.9 KiB | Rune class for run flow state: mode, pending batches, output preview, recovery review, per-file overrides, run-settings editor and the progress clock. |
+| `run-ui-state.svelte.ts` | 40 | 1.9 KiB | Rune class for run flow state: mode, pending batches, output preview, recovery review, per-file overrides, run-settings editor and the progress clock. |
 | `scan-state.svelte.ts` | 11 | 516 B | Rune class for scan activity, progress and the visible scan result. |
 | `settings-state.svelte.ts` | 28 | 1.3 KiB | Rune class for the effective settings draft and baselines, work-directory preview and filter/blacklist drafts. |
 | `tool-setup-state.svelte.ts` | 41 | 2.0 KiB | Rune class for the environment inspection result and the package-repair job, logs and outcomes. |
@@ -655,62 +665,63 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `workbench-local-assets-state.svelte.ts` | 14 | 838 B | Rune class for the metadata workbench local artwork (scanned assets, scan error and generation, poster preview cache with errors and busy flags); also the typed host of local-assets.ts. |
 | `workbench-lookup-state.svelte.ts` | 18 | 1.0 KiB | Rune class for the metadata workbench automatic match lookup (saved movie and series suggestions, open editors, progress and message). |
 | `workbench-organizer-state.svelte.ts` | 15 | 927 B | Rune class for the metadata workbench organizer (scanned folder or analysis, source, chosen series root, rename scope, episode assignments, selected artwork). |
-| `workbench-props.ts` | 21 | 922 B | Typed view of the metadata workbench props that its derived values and effects read or write (getters, and setters for the bindable props). |
+| `workbench-props.ts` | 23 | 1.0 KiB | Typed view of the metadata workbench props that its derived values and effects read or write (getters, and setters for the bindable props). |
 | `workbench-rename-state.svelte.ts` | 13 | 648 B | Rune class for the metadata workbench rename (preview, error, message, busy flag, confirmation step). |
 | `workbench-search-state.svelte.ts` | 23 | 1.2 KiB | Rune class for the metadata workbench title search (provider, media kind, query, results, warnings, search target, selected result and detail). |
 | `youtube-state.svelte.ts` | 18 | 990 B | Rune class for YouTube preparation choices and HDR10+ loss approvals. |
 
 ### `desktop/src/lib/views/`
 
-11 files · 1,797 lines · 182.3 KiB
+12 files · 1,836 lines · 186.3 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `EnvironmentPanel.svelte` | 112 | 13.7 KiB | Settings environment panel (toolchain health, executable overrides, APT/Homebrew/winget setup, repair activity) extracted from the route snippet; pure view with controller callbacks. |
-| `LibraryView.svelte` | 179 | 14.0 KiB | Library page view (scan options, queue status, warnings, poster grid, rename dialog, pagination, empty state) extracted from the route; pure props and callbacks, state stays route-owned. |
-| `MediaTable.svelte` | 268 | 31.5 KiB | Paged media table (selection, profile, track choices, review, run state, YouTube estimates) extracted from the route snippet and rendered inside the YouTube page; pure view with route callbacks. |
-| `MetadataReviewDialog.svelte` | 203 | 14.6 KiB | Compact media-file/series/season/episode review dialog around the metadata workbench and LibraryTvReview, extracted from the route; every edit is a route callback. |
-| `OutputPreviewDialog.svelte` | 93 | 7.3 KiB | Review-before-start dialog (destinations, collisions, disk budget, rebuild acknowledgement) extracted from the route; the route owns the preview, flags and start action. |
-| `RunView.svelte` | 208 | 26.9 KiB | Run page view (task picker, output folder, per-file review, rebuild parameters, queue plan, launch card) extracted from the route; pure props and callbacks, state stays route-owned. |
-| `ShellHeader.svelte` | 65 | 4.0 KiB | Breadcrumb, appearance picker, engine status pill, refresh/help buttons and the dismissible notice extracted from the route; pure view with route callbacks. |
-| `ShellSidebar.svelte` | 72 | 3.7 KiB | Brand lockup, main/utility navigation, active-library chip and engine status extracted from the route; navigation and the folder picker are route callbacks. |
-| `StopNowDialog.svelte` | 28 | 1.6 KiB | Stop-now confirmation dialog extracted from the route; the route owns the open flag and the stop action. |
-| `WorkbenchDetailPanel.svelte` | 319 | 37.8 KiB | Metadata workbench detail card (selected match, seasons and episodes, artwork choices, organizer rename plan) extracted from MetadataWorkbench; state instances, derived values and controller functions arrive as props, the bindable assignments and templates are bound. |
-| `WorkbenchMoviesPanel.svelte` | 250 | 27.2 KiB | Metadata workbench analyzed-movies panels (focused film review and the scanned movie list with batch poster choice) extracted from MetadataWorkbench; state instances, derived values and controller functions arrive as props. |
+| `EnvironmentPanel.svelte` | 112 | 13.6 KiB | Settings environment panel (toolchain health, executable overrides, APT/Homebrew/winget setup, repair activity) extracted from the route snippet; pure view with controller callbacks. |
+| `LibraryView.svelte` | 202 | 15.6 KiB | Library page view (scan options, queue status, warnings, poster grid, rename dialog, pagination, empty state) extracted from the route; pure props and callbacks, state stays route-owned. |
+| `MediaTable.svelte` | 269 | 31.7 KiB | Paged media table (selection, profile, track choices, review, run state, YouTube estimates) extracted from the route snippet and rendered inside the YouTube page; pure view with route callbacks. |
+| `MetadataReviewDialog.svelte` | 203 | 14.8 KiB | Compact media-file/series/season/episode review dialog around the metadata workbench and LibraryTvReview, extracted from the route; every edit is a route callback. |
+| `OutputPreviewDialog.svelte` | 97 | 8.0 KiB | Review-before-start dialog (destinations, collisions, disk budget, rebuild acknowledgement) extracted from the route; the route owns the preview, flags and start action. |
+| `RunView.svelte` | 213 | 27.3 KiB | Run page view (task picker, output folder, per-file review, rebuild parameters, queue plan, launch card) extracted from the route; pure props and callbacks, state stays route-owned. |
+| `ShellHeader.svelte` | 67 | 4.5 KiB | Window toolbar: active library button, command search, appearance picker, tool warnings, refresh and help, plus the dismissible notice; actions are route callbacks. |
+| `ShellSidebar.svelte` | 51 | 2.6 KiB | Compact main navigation with the failed-report badge; navigation is a route callback. |
+| `ShellStatusBar.svelte` | 27 | 1.4 KiB | Bottom status bar: engine state (opens tool settings), queue, selection and size totals, and the app version. |
+| `StopNowDialog.svelte` | 27 | 1.5 KiB | Stop-now confirmation dialog extracted from the route; the route owns the open flag and the stop action. |
+| `WorkbenchDetailPanel.svelte` | 318 | 37.8 KiB | Metadata workbench detail card (selected match, seasons and episodes, artwork choices, organizer rename plan) extracted from MetadataWorkbench; state instances, derived values and controller functions arrive as props, the bindable assignments and templates are bound. |
+| `WorkbenchMoviesPanel.svelte` | 250 | 27.3 KiB | Metadata workbench analyzed-movies panels (focused film review and the scanned movie list with batch poster choice) extracted from MetadataWorkbench; state instances, derived values and controller functions arrive as props. |
 
 ### `desktop/src/routes/`
 
-3 files · 528 lines · 48.5 KiB
+3 files · 541 lines · 50.9 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `+layout.svelte` | 27 | 1.1 KiB | Root layout; imports the global stylesheet once. |
+| `+layout.svelte` | 28 | 1.1 KiB | Root layout; imports the global stylesheet once. |
 | `+layout.ts` | 5 | 290 B | Static-adapter prerender/SSR settings for Tauri. |
-| `+page.svelte` | 496 | 47.2 KiB | Application route and coordinator: navigation, native IPC, queue/run orchestration, preferences, and most UI state (scheduled for segregation). |
+| `+page.svelte` | 508 | 49.5 KiB | Application route and coordinator: navigation, native IPC, queue/run orchestration, preferences, and most UI state (scheduled for segregation). |
 
 ### `desktop/src/styles/`
 
-1 file · 498 lines · 12.6 KiB
+1 file · 430 lines · 12.3 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `type-scale.css` | 498 | 12.6 KiB | Shared reading scale for Light, Dark, Phosphor, Ion, and Breach. |
+| `type-scale.css` | 430 | 12.3 KiB | Shared reading scale for Light, Dark, Phosphor, Ion, and Breach. |
 
 ### `desktop/src/styles/app/`
 
-5 files · 2,123 lines · 200.1 KiB
+5 files · 2,081 lines · 196.5 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `app-base.css` | 450 | 55.5 KiB | Shared application CSS, part 1 of 5 (loaded first by +layout.svelte): root tokens and fallbacks, global resets, the 360px viewport floor and the base shell and form rules. |
-| `app-design-system-1.css` | 416 | 33.1 KiB | Shared application CSS, part 2 of 5: the product design system, first third (readable type, calmer surfaces, theme palettes, shell and navigation). |
-| `app-design-system-2.css` | 423 | 42.9 KiB | Shared application CSS, part 3 of 5: the product design system, middle third (run, upload and settings families, keyframes). |
+| `app-base.css` | 418 | 53.3 KiB | Shared application CSS, part 1 of 5 (loaded first by +layout.svelte): root tokens and fallbacks, global resets, the 360px viewport floor and the base shell and form rules. |
+| `app-design-system-1.css` | 410 | 32.4 KiB | Shared application CSS, part 2 of 5: the product design system, first third (readable type, calmer surfaces, theme palettes, shell and navigation). |
+| `app-design-system-2.css` | 419 | 42.2 KiB | Shared application CSS, part 3 of 5: the product design system, middle third (run, upload and settings families, keyframes). |
 | `app-design-system-3.css` | 408 | 49.7 KiB | Shared application CSS, part 4 of 5: the product design system, last third (reports, repair, recovery and responsive overrides). |
 | `app-metadata-setup.css` | 426 | 18.9 KiB | Shared application CSS, part 5 of 5: metadata provider setup and the item-focused metadata review over the library. |
 
 ### `desktop/src/styles/components/`
 
-8 files · 1,239 lines · 28.9 KiB
+8 files · 1,235 lines · 28.8 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -720,35 +731,36 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `library-poster-grid-2.css` | 280 | 4.9 KiB | Library poster grid CSS, part 2 of 2: browse bars, selection controls and responsive rules. |
 | `metadata-review.css` | 124 | 5.8 KiB | Poster-first review used when a library card opens one film. |
 | `run-mode.css` | 114 | 2.1 KiB | Compact processing-task tabs for Run setup. |
-| `workspace-redesign.css` | 116 | 2.4 KiB | Library landing, compact scan options, mode-gated Run controls, and Stop now confirm chrome. |
+| `workspace-redesign.css` | 112 | 2.4 KiB | Library scan options, mode-gated Run controls and the Stop now confirmation; tokens only. |
 | `youtube-mode.css` | 59 | 1.4 KiB | YouTube prep mode picker (Upscale / Optimize) and the wrapping settings grid. |
 
 ### `desktop/src/styles/instrument/`
 
-2 files · 657 lines · 26.0 KiB
+2 files · 644 lines · 25.3 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `instrument-1.css` | 350 | 13.8 KiB | Instrument theme CSS, part 1 of 2 (loaded after the app parts): instrument theme tokens and shell overrides. |
-| `instrument-2.css` | 307 | 12.2 KiB | Instrument theme CSS, part 2 of 2: instrument theme overrides for pages and controls. |
+| `instrument-1.css` | 340 | 13.1 KiB | Instrument theme CSS, part 1 of 2 (loaded after the app parts): instrument theme tokens and shell overrides. |
+| `instrument-2.css` | 304 | 12.2 KiB | Instrument theme CSS, part 2 of 2: instrument theme overrides for pages and controls. |
 
 ### `desktop/src/styles/themes/`
 
-12 files · 1,006 lines · 97.2 KiB
+13 files · 1,266 lines · 126.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `theme-ambient.css` | 31 | 4.1 KiB | Theme layer: quiet ambient motion for the palette themes (daylight, aurora, projector beam with grain, travelling OLED rail); none for High contrast. |
+| `theme-ambient.css` | 18 | 2.0 KiB | Theme layer: quiet ambient motion for the palette themes (daylight, aurora, projector beam with grain, travelling OLED rail); none for High contrast. |
 | `theme-breach.css` | 78 | 9.1 KiB | Theme layer: the Breach instrument identity (heavy alarm type, chamfered controls, alarm-rail panels, hazard-stripe cap, distinct ready status). |
-| `theme-cinema.css` | 142 | 16.0 KiB | Theme layer: the Cinema palette (warm amber on near-black, serif titles; extends Dark). |
-| `theme-core.css` | 93 | 8.8 KiB | Theme layer, shared part (loaded last): shape, depth, focus and motion tokens plus the rules that consume them; scoped away from the instrument skins. |
-| `theme-dark.css` | 48 | 3.4 KiB | Theme layer: the Dark theme (four-step charcoal ramp, mint accent, visible secondary controls). |
-| `theme-dos.css` | 171 | 14.5 KiB | Theme layer: the DOS palette (blue VGA text-mode interface: double-line frames, block shadows, gray menu bar; extends Dark). |
+| `theme-cinema.css` | 142 | 18.9 KiB | Theme layer: the Cinema palette (warm amber on near-black, serif titles; extends Dark). |
+| `theme-core.css` | 92 | 8.0 KiB | Theme layer, shared part (loaded last): shape, depth, focus and motion tokens plus the rules that consume them; scoped away from the instrument skins. |
+| `theme-dark.css` | 53 | 4.6 KiB | Theme layer: the Dark theme (four-step charcoal ramp, mint accent, visible secondary controls). |
+| `theme-dos.css` | 168 | 14.1 KiB | Theme layer: the DOS palette (blue VGA text-mode interface: double-line frames, block shadows, gray menu bar; extends Dark). |
 | `theme-ion.css` | 66 | 7.1 KiB | Theme layer: the Ion instrument identity (HUD type, diamond markers, reticle-corner panels, glowing ring controls). |
-| `theme-light.css` | 46 | 2.9 KiB | Theme layer: the Light theme (warm paper surfaces, forest sidebar, layered elevation). |
-| `theme-motion.css` | 58 | 5.1 KiB | Theme layer: the shared motion system (easing/duration tokens, theme-switch cross-fade, page, card, notice and dialog entrances); transform and opacity only, off under reduced motion. |
+| `theme-light.css` | 51 | 4.0 KiB | Theme layer: the Light theme (warm paper surfaces, forest sidebar, layered elevation). |
+| `theme-motion.css` | 52 | 4.4 KiB | Theme layer: the shared motion system (easing/duration tokens, theme-switch cross-fade, page, card, notice and dialog entrances); transform and opacity only, off under reduced motion. |
 | `theme-oled.css` | 80 | 5.1 KiB | Theme layer: the OLED palette (true black, hairline borders, ice-blue accent; extends Dark). |
-| `theme-phosphor.css` | 90 | 9.0 KiB | Theme layer: the Phosphor instrument identity (monospace terminal, bracketed commands, prompt glyphs, cursor, scan beam). |
+| `theme-phosphor.css` | 89 | 8.8 KiB | Theme layer: the Phosphor instrument identity (monospace terminal, bracketed commands, prompt glyphs, cursor, scan beam). |
+| `theme-shell.css` | 274 | 27.9 KiB | Theme layer, loaded last: desktop shell geometry and controls for all themes (toolbar, status bar, lists, dialogs, palette). |
 | `theme-structure.css` | 103 | 12.1 KiB | Theme layer: the shared structure of the library queue, toolbar, source rows, file list, search box, tables and status tags for the skinned themes (padding, hairline rows, compact buttons); each skin supplies the --q-* tokens. |
 
 ### `desktop/static/`
@@ -765,44 +777,46 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/tests/`
 
-81 files · 11,035 lines · 736.1 KiB
+85 files · 11,398 lines · 758.4 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `app-boot.test.mjs` | 397 | 25.2 KiB | Node tests for app-boot.ts with fake DOM, window, storage, listen/window API and route actions. |
-| `app-input.test.mjs` | 263 | 15.7 KiB | Node tests for app-input.ts with fake DOM, window, menu API and route actions. |
+| `app-input.test.mjs` | 289 | 17.4 KiB | Node tests for app-input.ts with fake DOM, window, menu API and route actions. |
 | `app-navigation.test.mjs` | 84 | 4.6 KiB | Node tests for app-navigation.ts with fake DOM and host. |
-| `app-version.test.mjs` | 21 | 1.1 KiB | The version shown in the sidebar must come from package.json, never a typed-in number that drifts from the release (it once read v1.3.0 in a 1.4.1 build). |
+| `app-version.test.mjs` | 21 | 1.1 KiB | The version shown in the status bar must come from package.json, never a typed-in number that drifts from the release (it once read v1.3.0 in a 1.4.1 build). |
 | `artwork-controller.test.mjs` | 212 | 11.9 KiB | Node tests for artwork-controller.ts with fake invoke, host and intersection observer. |
 | `artwork-save.test.mjs` | 213 | 19.3 KiB | Node tests for artwork-save.ts with a fake bridge and dialog (staging, planned paths, attaching saved posters, local posters, film shortcuts). |
 | `backdrop.test.mjs` | 244 | 13.6 KiB | Contract for the themed canvas backdrop (src/lib/backdrop/): which theme gets which scene, the pure state each scene advances, and the engine loop (frame cap, p |
 | `browser-contract-runner.mjs` | 97 | 4.1 KiB | Real-browser acceptance; tool-only Playwright dependency stays outside runtime. |
 | `browser-preferences.test.mjs` | 127 | 8.8 KiB | Node tests for browser-preferences.ts. |
 | `browser-server.mjs` | 18 | 904 B | Isolated browser fixtures; native IPC, user profiles and media are never mounted. |
+| `command-palette.test.mjs` | 46 | 2.7 KiB | Matching, ranking and keyboard movement of the command palette. |
 | `credentials-controller.test.mjs` | 201 | 14.3 KiB | Node tests for credentials-controller.ts with fake invoke and host drafts. |
 | `entry-display.test.mjs` | 102 | 6.1 KiB | Node tests for entry-display.ts. |
 | `explanations.test.mjs` | 183 | 9.7 KiB | Plain-language help for encoder settings and the advisories shown beside them. |
 | `file-pickers.test.mjs` | 175 | 9.8 KiB | Node tests for file-pickers.ts with fake dialog, invoke, host and actions. |
-| `file-settings.test.mjs` | 227 | 15.5 KiB | Node tests for file-settings.ts with a fake host. |
+| `file-settings.test.mjs` | 229 | 15.8 KiB | Node tests for file-settings.ts with a fake host. |
 | `filename-template.test.mjs` | 127 | 8.9 KiB | Node characterization tests for filename-template.ts, including pinned quirks. |
 | `format.test.mjs` | 48 | 1.7 KiB | Node characterization tests for format.ts (unit and hour rollover boundaries). |
 | `home-help-contract.mjs` | 28 | 2.4 KiB | Browser contract: Home and Help. |
 | `info-tip-css.test.mjs` | 46 | 2.4 KiB | Static test that the help popover is hidden with visibility (row styles override display) and opens only on hover, focus or pin. |
 | `latest-outcomes.test.mjs` | 79 | 5.2 KiB | Contract for which failures still count (src/lib/latest-outcomes.ts): a file is failed only when its most recent decisive outcome is a failure. |
 | `library-actions.test.mjs` | 201 | 15.2 KiB | Node tests for library-actions.ts with a fake host and actions. |
-| `library-cards.test.mjs` | 299 | 22.3 KiB | Node tests for library-cards.ts with injected getters (card fields, match states, poster precedence, browse views, crumbs). |
+| `library-cards.test.mjs` | 306 | 22.8 KiB | Node tests for library-cards.ts with injected getters (card fields, match states, poster precedence, browse views, crumbs). |
 | `library-contract.mjs` | 33 | 3.5 KiB | Browser contract: Library grid, selection and review. |
+| `library-organize.test.mjs` | 35 | 2.5 KiB | Library filters with counts, sort orders and paging by card. |
 | `library-rename.test.mjs` | 334 | 24.6 KiB | Node tests for library-rename.ts with fake invoke, host and actions. |
-| `library-review.test.mjs` | 250 | 17.5 KiB | Node tests for library-review.ts with a fake host. |
+| `library-review.test.mjs` | 251 | 17.6 KiB | Node tests for library-review.ts with a fake host. |
 | `linux-package-hooks.test.mjs` | 101 | 5.0 KiB | Fail-closed isolated Debian launcher lifecycle tests, including legacy-upgrade recovery and metadata parity with the Tauri bundle config. |
 | `local-assets.test.mjs` | 128 | 8.7 KiB | Node tests for local-assets.ts with a fake bridge and host (scan merge and skip, root reset, stale scans, preview limits and failures). |
 | `match-assignments.test.mjs` | 209 | 18.5 KiB | Node tests for match-assignments.ts with a plain-object host and fakes (match sets, assignments, drafts, catalog and season text against the real fill helpers). |
 | `match-lookup.test.mjs` | 301 | 24.7 KiB | Node tests for match-lookup.ts with a plain-object host and fake actions (guards, skip rules, cache, association, failures, progress, stopping). |
 | `metadata-candidates.test.mjs` | 180 | 13.9 KiB | Node tests for metadata-candidates.ts (suggestion results and match sets, fingerprints, artwork filtering, URLs, targets, episode text checks). |
 | `metadata-match.test.mjs` | 101 | 3.7 KiB | Unit tests for metadata candidate matching. |
-| `modal-contract.mjs` | 51 | 3.7 KiB | Browser contract: modal focus, Escape and background inertness. |
-| `motion-hygiene.test.mjs` | 103 | 5.1 KiB | Static guard for animation quality across every stylesheet and component. |
-| `normalizers.test.mjs` | 46 | 2.8 KiB | Node characterization tests for normalizers.ts (legacy hacker theme, home page, legacy ffmpeg path). |
+| `modal-contract.mjs` | 54 | 4.0 KiB | Browser contract: modal focus, Escape and background inertness. |
+| `motion-hygiene.test.mjs` | 125 | 6.5 KiB | Static guard for animation quality across every stylesheet and component. |
+| `normalizers.test.mjs` | 46 | 2.7 KiB | Node characterization tests for normalizers.ts (legacy hacker theme, home page, legacy ffmpeg path). |
 | `organizer-analysis.test.mjs` | 171 | 11.5 KiB | Node tests for organizer-analysis.ts (paths, season and episode names, series roots and ambiguity, gaps, organizer scans). |
 | `organizer-rename.test.mjs` | 274 | 24.6 KiB | Node tests for organizer-rename.ts with a fake bridge and callbacks (every rename check, preview, apply and failure report). |
 | `organizer-session.test.mjs` | 250 | 24.6 KiB | Node tests for organizer-session.ts with a fake bridge, dialog and actions. |
@@ -810,10 +824,10 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `performance-contract.mjs` | 33 | 2.2 KiB | Browser contract: performance budgets. |
 | `poster-selection.test.mjs` | 128 | 9.6 KiB | Node tests for poster-selection.ts with a plain-object host. |
 | `poster-urls.test.mjs` | 164 | 8.0 KiB | Node characterization tests for poster-urls.ts (host matching, precedence, lazy state). |
-| `provider-details.test.mjs` | 232 | 22.4 KiB | Node tests for provider-details.ts with fake provider payloads and a plain-object host (each provider branch, series merging and poster rules, film detail merging, review shortcuts). |
+| `provider-details.test.mjs` | 244 | 23.1 KiB | Node tests for provider-details.ts with fake provider payloads and a plain-object host (each provider branch, series merging and poster rules, film detail merging, review shortcuts). |
 | `provider-search.test.mjs` | 113 | 9.8 KiB | Node tests for provider-search.ts with a fake bridge and host (source selection, row mapping, warnings, failures, caps). |
-| `queue-controller.test.mjs` | 361 | 21.7 KiB | Node tests for queue-controller.ts with a fake host and fake invoke (scan flow, busy guards, interruption, refresh policy, removal, restore). |
-| `queue-document.test.mjs` | 160 | 9.0 KiB | Node characterization tests for queue-document.ts. |
+| `queue-controller.test.mjs` | 412 | 24.8 KiB | **over budget** — Node tests for queue-controller.ts with a fake host and fake invoke (scan flow, busy guards, interruption, refresh policy, removal, restore). |
+| `queue-document.test.mjs` | 160 | 9.1 KiB | Node characterization tests for queue-document.ts. |
 | `queue-paths.test.mjs` | 87 | 4.4 KiB | Node characterization tests for queue-paths.ts (POSIX, Windows drive and UNC paths). |
 | `queue-persistence.test.mjs` | 136 | 6.8 KiB | Node tests for queue-persistence.ts using a fake invoke (ordering, errors, debounce). |
 | `queue-run-state.test.mjs` | 84 | 4.4 KiB | Node characterization tests for queue-run-state.ts, including the pinned Encoding-phase quirk. |
@@ -823,19 +837,21 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `responsive-contract.mjs` | 45 | 4.3 KiB | Browser contract: six-width responsive snapshots across all themes. |
 | `review-factories.test.mjs` | 113 | 6.1 KiB | Node characterization tests for review-factories.ts. |
 | `review-notes.test.mjs` | 221 | 16.0 KiB | Node tests for review-notes.ts. |
-| `route-golden-contract.mjs` | 117 | 7.0 KiB | Route-level golden: accessibility tree and DOM fingerprint of the real route in browser-preview mode and with a fake Tauri bridge (populated queue, reviews, posters), every page plus review and queue-edit, refresh-scan and run-lifecycle, launch-dialog (output preview, collisions, recovery review, stop-now) review-editing (series, season, episode, film) and window/preferences (restore clamp, resize, maximize, themes, legacy browser preferences) flows (engine events played by the contract) with recorded queue writes, start/stop calls and per-file overrides, light/dark, 360/1024 px. The scenario sections live in `desktop/tests/route-golden/` and are serialized into the contract. |
+| `route-golden-contract.mjs` | 159 | 9.0 KiB | Route-level golden: accessibility tree and DOM fingerprint of the real route in browser-preview mode and with a fake Tauri bridge (populated queue, reviews, posters), every page plus review and queue-edit, refresh-scan and run-lifecycle, launch-dialog (output preview, collisions, recovery review, stop-now) review-editing (series, season, episode, film) and window/preferences (restore clamp, resize, maximize, themes, legacy browser preferences) flows (engine events played by the contract) with recorded queue writes, start/stop calls and per-file overrides, light/dark, 360/1024 px. The scenario sections live in `desktop/tests/route-golden/` and are serialized into the contract. |
 | `route-server.mjs` | 18 | 948 B | Vite server for the real SvelteKit route in browser-preview mode (no Tauri bridge); used by the route golden. |
 | `run-contract.mjs` | 15 | 1.9 KiB | Browser contract: Run setup and progress. |
 | `run-controller-adopt.test.mjs` | 108 | 6.0 KiB | Run controller tests for following a run another client started (adoptActiveRun). |
-| `run-controller-finish.test.mjs` | 99 | 6.7 KiB | Run controller: finishing a batch, report-row mapping and moving to the next source. |
+| `run-controller-finish.test.mjs` | 130 | 8.4 KiB | Run controller: finishing a batch, report-row mapping and moving to the next source. |
 | `run-controller-progress.test.mjs` | 87 | 5.3 KiB | Run controller: progress-to-queue-state mapping, rename state and safe/immediate stop. |
 | `run-controller-retry.test.mjs` | 108 | 8.1 KiB | Run controller: manual retry, skip, report and diagnostics lookups. |
 | `run-controller-start.test.mjs` | 151 | 9.9 KiB | Run controller: queueing a run and starting source batches (start_run request, early events, failures). |
-| `run-launch.test.mjs` | 273 | 18.0 KiB | Node tests for run-launch.ts with a fake host and fake invoke (preview request, collisions, recovery review, mark-complete rules). |
+| `run-launch.test.mjs` | 284 | 18.8 KiB | Node tests for run-launch.ts with a fake host and fake invoke (preview request, collisions, recovery review, mark-complete rules). |
 | `run-overrides.test.mjs` | 108 | 7.7 KiB | Node tests for run-overrides.ts (poster precedence, season resolution, comment and certificate rules, bounded text). |
+| `run-selection.test.mjs` | 44 | 2.7 KiB | What the next run covers: explicit selections, a selection that emptied itself, and the YouTube rule. |
 | `search-panel.test.mjs` | 185 | 13.6 KiB | Node tests for search-panel.ts with a plain-object host and fake provider calls (target setup, stale clue guard, search guards and failures, ranking, year mismatch, candidate lists). |
-| `settings-controller.test.mjs` | 260 | 15.9 KiB | Node tests for settings-controller.ts with fake invoke, host and persistence. |
+| `settings-controller.test.mjs` | 261 | 16.1 KiB | Node tests for settings-controller.ts with fake invoke, host and persistence. |
 | `setup-updates.test.mjs` | 44 | 2.7 KiB | The header notice for tools that are missing or out of date. |
+| `space-history.test.mjs` | 29 | 1.6 KiB | Size totals and the forecast from saved reports. |
 | `support-contract.mjs` | 35 | 5.1 KiB | Browser contract: reports, settings, repair, recovery. |
 | `theme-contrast-contract.mjs` | 60 | 4.7 KiB | Browser contract: every visible piece of text on the Home, Library (with its queue, toolbar, file list and search expanded) and Reports table screens meets WCAG |
 | `theme-transition.test.mjs` | 122 | 4.9 KiB | Contract for the theme-switch transition runner (src/lib/theme-transition.ts): a cross-fade through the View Transitions API when the webview has it, a CSS tran |
@@ -853,39 +869,39 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/tests/browser/`
 
-11 files · 360 lines · 44.8 KiB
+11 files · 371 lines · 45.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `HomeHelpHarness.svelte` | 41 | 3.5 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
 | `index.html` | 1 | 232 B | Browser fixture host page. |
 | `LibraryHarness.svelte` | 27 | 5.9 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
-| `main.js` | 33 | 2.0 KiB | Browser fixture entry that mounts the selected harness. |
+| `main.js` | 34 | 2.0 KiB | Browser fixture entry that mounts the selected harness. |
 | `ModalHarness.svelte` | 52 | 2.9 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
 | `RenameHarness.svelte` | 23 | 2.7 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
 | `RunHarness.svelte` | 22 | 3.2 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
-| `SupportHarness.svelte` | 36 | 10.0 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
-| `ThemeChromeHarness.svelte` | 99 | 10.9 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
+| `SupportHarness.svelte` | 36 | 10.1 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
+| `ThemeChromeHarness.svelte` | 109 | 11.6 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
 | `ThemeGalleryHarness.svelte` | 12 | 767 B | Isolated synthetic-prop fixture harness for a browser component contract. |
 | `YouTubeHarness.svelte` | 14 | 2.7 KiB | Isolated synthetic-prop fixture harness for a browser component contract. |
 
 ### `desktop/tests/golden/`
 
-3 files · 37,686 lines · 4374.2 KiB
+3 files · 37,682 lines · 4407.5 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `make-route-fixtures.mjs` | 62 | 5.9 KiB | Regenerates route-fixtures.json from a real json scan of a synthetic library (paths, timestamps and host data sanitized). |
 | `route-fixtures.json` | 3,900 | 119.1 KiB | Sanitized fixtures for the fake Tauri bridge: a real json scan of a synthetic three-file library, queue, reviews, settings, preferences. |
-| `route-golden.json` | 33,724 | 4249.2 KiB | Stored route golden snapshots (406); refresh only for an intended UI change with pnpm test:route-golden -- --update. |
+| `route-golden.json` | 33,720 | 4282.4 KiB | Stored route golden snapshots (406); refresh only for an intended UI change with pnpm test:route-golden -- --update. |
 
 ### `desktop/tests/route-golden/`
 
-14 files · 782 lines · 64.6 KiB
+14 files · 783 lines · 64.6 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `bridge.mjs` | 194 | 17.3 KiB | Route golden section (T10.3): the fake Tauri bridge: blocks external requests and answers every native command from the fixtures. |
+| `bridge.mjs` | 195 | 17.4 KiB | Route golden section (T10.3): the fake Tauri bridge: blocks external requests and answers every native command from the fixtures. |
 | `page-helpers.mjs` | 38 | 1.9 KiB | Route golden section (T10.3): DOM fingerprint and the settle wait used by every snapshot. |
 | `preview-preferences.mjs` | 30 | 2.9 KiB | Route golden section (T10.3): browser-preview preferences: older saved shapes, legacy keys, corrupt storage and what a theme change writes. |
 | `seeded-boot-input.mjs` | 47 | 3.1 KiB | Route golden section (T10.3): Boot and input: keyboard shortcuts, the agent-control channel, drag-and-drop and external events. |
@@ -911,54 +927,54 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `docs/`
 
-14 files · 78,774 lines · 2668.5 KiB
+14 files · 79,875 lines · 2701.8 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `architecture-descriptions.json` | 326 | 50.0 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
-| `interaction-map.json` | 63,765 | 1939.0 KiB | Generated machine-readable Svelte interaction inventory, handler traces, task click budgets and redundancy groups. |
-| `interaction-map.md` | 853 | 180.2 KiB | Generated human-readable UI click-flow map, task minimums and redundancy hotspots. |
+| `architecture-descriptions.json` | 338 | 51.5 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
+| `interaction-map.json` | 64,913 | 1973.2 KiB | Generated machine-readable Svelte interaction inventory, handler traces, task click budgets and redundancy groups. |
+| `interaction-map.md` | 876 | 182.3 KiB | Generated human-readable UI click-flow map, task minimums and redundancy hotspots. |
 | `interaction-tasks.json` | 320 | 9.8 KiB | Reviewed task journey selectors used to compute shortest click paths and over-tap deltas. |
-| `interaction-waterfall.json` | 10,333 | 335.9 KiB | Generated machine-readable state inventories, source-resolved waterfall steps, click formulas and native/system boundaries. |
-| `interaction-waterfall.md` | 769 | 68.1 KiB | Generated human-readable multiflow waterfall map with active controls, transitions and minimum click formulas. |
+| `interaction-waterfall.json` | 10,247 | 332.1 KiB | Generated machine-readable state inventories, source-resolved waterfall steps, click formulas and native/system boundaries. |
+| `interaction-waterfall.md` | 769 | 67.0 KiB | Generated human-readable multiflow waterfall map with active controls, transitions and minimum click formulas. |
 | `interaction-waterfalls.json` | 1,579 | 42.4 KiB | Reviewed state/action/flow configuration for the reusable Svelte/Tauri interaction waterfall tool. |
 | `PLATFORM-SUPPORT.md` | 77 | 4.6 KiB | Platform support contract |
 | `PROJECT-STRUCTURE.md` | 60 | 3.2 KiB | Project structure |
-| `RELEASE.md` | 114 | 6.1 KiB | Release and update workflow |
+| `RELEASE.md` | 117 | 6.4 KiB | Release and update workflow |
 | `SUPPORT.md` | 41 | 1.8 KiB | Support and troubleshooting |
 | `THEMES.md` | 25 | 1.5 KiB | Gallery of the eight application themes with screenshots. |
 | `TOOLS.md` | 156 | 7.8 KiB | Installation and external tools |
-| `USAGE.md` | 356 | 18.1 KiB | Human usage guide |
+| `USAGE.md` | 357 | 18.2 KiB | Human usage guide |
 
 ### `docs/maintainer/`
 
-8 files · 805 lines · 43.6 KiB
+8 files · 809 lines · 43.8 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `DEPENDENCIES.md` | 60 | 2.6 KiB | Dependency and toolchain record |
+| `DEPENDENCIES.md` | 61 | 2.6 KiB | Dependency and toolchain record |
 | `PERFORMANCE.md` | 26 | 2.6 KiB | Measured performance — 2026-10-12 |
 | `python-rust-convert.md` | 74 | 3.4 KiB | Retired runtime cleanup record |
 | `README.md` | 15 | 654 B | Maintainer notes |
 | `REVIEW.md` | 93 | 3.8 KiB | Review and release evidence |
 | `RUST_MIGRATION.md` | 92 | 4.8 KiB | Native Rust architecture record |
 | `SERVE_MODE.md` | 267 | 16.8 KiB | Design and safety model of the headless server mode, with stages and open owner questions. |
-| `TECHNICAL.md` | 178 | 9.0 KiB | Technical architecture |
+| `TECHNICAL.md` | 181 | 9.2 KiB | Technical architecture |
 
 ### `docs/screenshots/`
 
-9 files · 0 lines · 2663.7 KiB
+9 files · 0 lines · 4076.2 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `HEVC-Rebuild-Studio-breach.png` | — | 325.2 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-cinema.png` | — | 626.0 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-dark.png` | — | 256.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-dos.png` | — | 149.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-ion.png` | — | 485.6 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-light.png` | — | 315.4 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-oled.png` | — | 195.5 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
-| `HEVC-Rebuild-Studio-phosphor.png` | — | 256.9 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-breach.png` | — | 386.2 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-cinema.png` | — | 860.0 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-dark.png` | — | 749.7 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-dos.png` | — | 216.5 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-ion.png` | — | 586.6 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-light.png` | — | 681.3 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-oled.png` | — | 201.3 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
+| `HEVC-Rebuild-Studio-phosphor.png` | — | 342.3 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
 | `HEVC-Rebuild-Studio-setup.png` | — | 52.3 KiB | Themed application screenshots used by the README, THEMES.md and TOOLS.md. |
 
 ### `tests/fixtures/`
@@ -971,13 +987,13 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `tools/`
 
-15 files · 1,810 lines · 89.2 KiB
+15 files · 1,811 lines · 89.3 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `architecture-map.mjs` | 244 | 11.5 KiB | Generates ARCHITECTURE.md: the directory waterfall of every tracked or non-ignored project file with line count, size and a one-line description. |
 | `interaction-map-analysis.mjs` | 173 | 8.1 KiB | Builds the source-derived control inventory, task click budgets, and redundancy groups. |
-| `interaction-map-ast.mjs` | 263 | 10.9 KiB | Shared Svelte AST helpers for extracting controls, labels, guards, events, and component bindings. |
+| `interaction-map-ast.mjs` | 264 | 11.0 KiB | Shared Svelte AST helpers for extracting controls, labels, guards, events, and component bindings. |
 | `interaction-map-report.mjs` | 78 | 7.3 KiB | Renders the human-readable interaction inventory, task budgets, and redundancy hotspots as Markdown. |
 | `interaction-map-trace.mjs` | 156 | 8.1 KiB | Traces event handlers and static component callback bindings to pages, dialogs, native commands, and external destinations. |
 | `interaction-map.mjs` | 74 | 3.5 KiB | CLI entry point that generates or checks the interaction map and click-budget report. |
