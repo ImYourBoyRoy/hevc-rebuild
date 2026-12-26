@@ -6,8 +6,8 @@ the release-only config enables them in CI.
 
 ## Published packages
 
-`v1.5.1` is the current published release:
-https://github.com/ImYourBoyRoy/hevc-rebuild/releases/tag/v1.5.1 (`v1.5.0` is the
+`v1.6.1` is the current published release:
+https://github.com/ImYourBoyRoy/hevc-rebuild/releases/tag/v1.6.1 (`v1.5.1` is the
 previous one). Its 13 release assets cover Windows x64 NSIS, macOS Intel and Apple Silicon DMG/updater bundles,
 Linux x64 AppImage/deb, updater signatures, and `latest.json`. The release
 workflow verified the signed manifest against four platform entries and
@@ -108,14 +108,23 @@ prepared.
 
 No release tag or upload is performed by local development builds.
 
+## When GitHub has no macOS machine
+
+A macOS arm64 job can end without running a single step ("The job was not
+acquired by Runner"). That is a capacity shortage, not a test result. Rerun it
+with `gh run rerun <run> --failed`, but only after confirming that every
+unsuccessful job has zero steps; anything else is a real failure to fix.
+
 ## Current validation boundary
 
-The v1.5.1 release workflow (run 46079579323, all 14 jobs) and v1.5.0 before it passed Rust and frontend contracts, Linux source
+The v1.6.1 release workflow (run 52004820519, all 14 jobs; three reruns were
+needed, see below) and the earlier published releases passed Rust and frontend contracts, Linux source
 installation, native compile lanes for Windows/macOS/Linux, the Ubuntu 24.04
 AppImage rebuild-and-launch gate, and all four platform packaging lanes. The
 Windows NSIS artifact and macOS DMGs were produced without MSI or Apple
 code-signing/notarization inputs. The signed `latest.json` manifest was verified
-against the uploaded assets. This does not replace clean installation of the
+against the uploaded assets, for v1.6.1 including all nine signatures against
+the file bytes, before and after publishing. This does not replace clean installation of the
 published packages, native GUI walkthroughs, real-media, accessibility, Apple
 signing/notarization, or live updater installation evidence.
 

@@ -10,8 +10,8 @@ Every tracked or non-ignored project file (except the derived `ARCHITECTURE.md` 
 | Measure | Value |
 |---|---|
 | Files | 604 |
-| Text lines | 233,633 |
-| Size on disk | 18498.9 KiB |
+| Text lines | 233,642 |
+| Size on disk | 18499.4 KiB |
 | Files marked for legacy cleanup | 0 |
 | Files over their advisory line budget | 2 |
 
@@ -928,7 +928,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `docs/`
 
-14 files · 79,883 lines · 2702.5 KiB
+14 files · 79,892 lines · 2703.0 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -941,7 +941,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `interaction-waterfalls.json` | 1,579 | 42.4 KiB | Reviewed state/action/flow configuration for the reusable Svelte/Tauri interaction waterfall tool. |
 | `PLATFORM-SUPPORT.md` | 77 | 4.6 KiB | Platform support contract |
 | `PROJECT-STRUCTURE.md` | 60 | 3.2 KiB | Project structure |
-| `RELEASE.md` | 125 | 7.0 KiB | Release and update workflow |
+| `RELEASE.md` | 134 | 7.5 KiB | Release and update workflow |
 | `SUPPORT.md` | 41 | 1.8 KiB | Support and troubleshooting |
 | `THEMES.md` | 25 | 1.5 KiB | Gallery of the eight application themes with screenshots. |
 | `TOOLS.md` | 156 | 7.8 KiB | Installation and external tools |
