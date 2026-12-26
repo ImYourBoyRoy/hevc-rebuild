@@ -59,7 +59,9 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Rebuild the AppImage
         working-directory: desktop
-        run: pnpm tauri build --bundles appimage --config src-tauri/tauri.conf.json
+        # The same wrapper as the release lane, so a packaging fault stops here
+        # instead of after the other platforms have been built and uploaded.
+        run: bash ../tools/tauri-linux-release.sh build --bundles appimage --config src-tauri/tauri.conf.json
       - name: Inspect and launch the rebuilt AppImage CLI
         working-directory: .
         run: |
@@ -202,6 +204,6 @@ jobs:
             --jq '.[] | select(.tag_name == env.RELEASE_TAG and .draft == true)' \
             > release-check/release.json
           node -e "const fs=require('node:fs'); const p='release-check/release.json'; const text=fs.readFileSync(p,'utf8').trim(); if (!text) { console.error('Could not find the draft release for ' + process.env.RELEASE_TAG); process.exit(1); } JSON.parse(text);"
-          gh release download "${tag}" --repo "${GITHUB_REPOSITORY}" --pattern latest.json --dir release-check
-      - name: Verify signed platform entries and reject MSI assets
-        run: node tools/verify-release-manifest.mjs release-check/latest.json release-check/release.json
+          gh release download "${tag}" --repo "${GITHUB_REPOSITORY}" --dir release-check/assets
+      - name: Verify every updater signature against its file and reject MSI assets
+        run: node tools/verify-release-manifest.mjs release-check/assets/latest.json release-check/release.json release-check/assets

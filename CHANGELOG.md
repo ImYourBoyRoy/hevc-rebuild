@@ -2,7 +2,20 @@
 
 All notable changes to HEVC Rebuild Studio. The newest version is first.
 
+## 1.6.1
+
+The first published 1.6 release. It contains everything listed under 1.6.0, which was tagged but never published because its Linux package failed to build.
+
+### Fixed
+- **Linux AppImage updates from inside the app.** Every earlier AppImage was published with a signature that did not match the file, so **Install & restart** refused it. The published file is now the one that is signed.
+- Linux packages build again with Tauri CLI 2.13, which stores its packaging tools in a different folder.
+
+### Security
+- A release is now checked by validating every updater signature against the file it belongs to and the key built into the app, not only by checking that a signature is present.
+
 ## 1.6.0
+
+Tagged, not published; see 1.6.1.
 
 ### Added
 - **Search commands (Ctrl+K).** Find any page, action or appearance by name and run it from the keyboard.

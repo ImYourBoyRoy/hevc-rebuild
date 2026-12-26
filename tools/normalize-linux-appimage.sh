@@ -74,8 +74,19 @@ if [ -e "$appdir/.DirIcon" ] || [ -L "$appdir/.DirIcon" ]; then
 fi
 ln -s "$identifier.png" "$appdir/.DirIcon"
 
+# Tauri CLI 2.13 keeps each tool in its own versioned cache folder; 2.12 kept
+# them side by side.  Look one level down as well, and prefer the folder form so
+# a stale file left by an older CLI is never chosen over the current one.
 cache_dir=${XDG_CACHE_HOME:-${HOME:?}/.cache}/tauri
-appimage_plugin=$(find "$cache_dir" -maxdepth 1 -type f -name 'linuxdeploy-plugin-appimage*.AppImage' -print -quit)
+appimage_plugin=""
+for candidate in \
+    "$cache_dir"/linuxdeploy-plugin-appimage-x86_64/linuxdeploy-plugin-appimage*.AppImage \
+    "$cache_dir"/linuxdeploy-plugin-appimage*.AppImage; do
+    if [ -f "$candidate" ]; then
+        appimage_plugin=$candidate
+        break
+    fi
+done
 if [ -z "$appimage_plugin" ]; then
     echo "Tauri's linuxdeploy AppImage plugin was not found in $cache_dir" >&2
     exit 1
@@ -89,20 +100,28 @@ fi
 
 LDAI_OUTPUT="$appimage" ARCH=x86_64 "$appimage_plugin" --appimage-extract-and-run --appdir "$appdir"
 
-# Tauri's updater consumes the compressed AppImage, not the standalone file.
-# Rebuild the archive after the desktop identity patch.  Its existing .sig is
-# replaced below when an updater private key is available.
+# Tauri signed the AppImage it built, not the one just written over it, so that
+# signature no longer matches and the in-app updater would reject the download.
+# Sign what is actually published.  Older updater formats also use a .tar.gz.
+artifacts=("$appimage")
 updater_archive="$appimage.tar.gz"
 if [ -f "$updater_archive" ]; then
     archive_tmp="$updater_archive.rebuilt"
     tar -czf "$archive_tmp" -C "$(dirname "$appimage")" "$(basename "$appimage")"
     mv "$archive_tmp" "$updater_archive"
-
-    if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
-        signer=("$repo_root/desktop/node_modules/.bin/tauri" signer sign "$updater_archive" --app-version "$version")
-        "${signer[@]}"
-    fi
+    artifacts+=("$updater_archive")
 fi
+
+for artifact in "${artifacts[@]}"; do
+    if [ -n "${TAURI_SIGNING_PRIVATE_KEY:-}" ]; then
+        rm -f "$artifact.sig"
+        "$repo_root/desktop/node_modules/.bin/tauri" signer sign "$artifact" --app-version "$version" </dev/null >/dev/null
+        test -s "$artifact.sig"
+    elif [ -f "$artifact.sig" ]; then
+        echo "Refusing to leave an outdated signature beside $artifact: no signing key is available" >&2
+        exit 1
+    fi
+done
 
 rm -rf "$appdir/.legacy-desktop-entry"
 echo "Normalized Linux AppImage desktop identity: $desktop_name"

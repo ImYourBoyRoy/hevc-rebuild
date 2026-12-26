@@ -9,9 +9,9 @@ Every tracked or non-ignored project file (except the derived `ARCHITECTURE.md` 
 
 | Measure | Value |
 |---|---|
-| Files | 603 |
-| Text lines | 233,459 |
-| Size on disk | 18489.2 KiB |
+| Files | 604 |
+| Text lines | 233,633 |
+| Size on disk | 18498.9 KiB |
 | Files marked for legacy cleanup | 0 |
 | Files over their advisory line budget | 2 |
 
@@ -28,7 +28,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `/`
 
-15 files · 1,039 lines · 44.0 KiB
+15 files · 1,052 lines · 44.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -37,7 +37,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `.mcp.json` | 8 | 130 B | Claude Code project MCP servers: the local Svelte MCP (svelte-autofixer, docs). |
 | `.nvmrc` | 1 | 8 B | Recommended Node LTS for builds. |
 | `AGENTS.md` | 224 | 11.7 KiB | Binding rules for AI assistants and contributors: architecture ownership, safety invariants, docs and tasklist upkeep. |
-| `CHANGELOG.md` | 101 | 9.0 KiB | User-facing changes since the last published release. |
+| `CHANGELOG.md` | 114 | 9.7 KiB | User-facing changes since the last published release. |
 | `CLAUDE.md` | 15 | 821 B | Entry point for Claude: follow AGENTS.md; lists the checks to run before reporting work. |
 | `install.sh` | 78 | 2.4 KiB | Linux source installer that builds and installs the native Rust/Tauri executable. |
 | `LICENSE` | 133 | 4.5 KiB | PolyForm Noncommercial 1.0.0 license text. |
@@ -66,12 +66,12 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `.github/workflows/`
 
-2 files · 456 lines · 17.2 KiB
+2 files · 458 lines · 17.4 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
 | `ci.yml` | 249 | 8.6 KiB | CI: source gates (Rust fmt/clippy/tests, frontend check, browser contracts) on every push and pull request. |
-| `release.yml` | 207 | 8.6 KiB | Release pipeline: builds, signs and publishes platform bundles and updater artifacts. |
+| `release.yml` | 209 | 8.8 KiB | Release pipeline: builds, signs and publishes platform bundles and updater artifacts. |
 
 ### `App/`
 
@@ -777,7 +777,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `desktop/tests/`
 
-85 files · 11,398 lines · 758.4 KiB
+86 files · 11,484 lines · 763.1 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -809,6 +809,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `library-rename.test.mjs` | 334 | 24.6 KiB | Node tests for library-rename.ts with fake invoke, host and actions. |
 | `library-review.test.mjs` | 251 | 17.6 KiB | Node tests for library-review.ts with a fake host. |
 | `linux-package-hooks.test.mjs` | 101 | 5.0 KiB | Fail-closed isolated Debian launcher lifecycle tests, including legacy-upgrade recovery and metadata parity with the Tauri bundle config. |
+| `linux-release-signing.test.mjs` | 86 | 4.8 KiB | A throwaway key and a stand-in for linuxdeploy: the real signer runs, the real signing key is never needed. |
 | `local-assets.test.mjs` | 128 | 8.7 KiB | Node tests for local-assets.ts with a fake bridge and host (scan merge and skip, root reset, stale scans, preview limits and failures). |
 | `match-assignments.test.mjs` | 209 | 18.5 KiB | Node tests for match-assignments.ts with a plain-object host and fakes (match sets, assignments, drafts, catalog and season text against the real fill helpers). |
 | `match-lookup.test.mjs` | 301 | 24.7 KiB | Node tests for match-lookup.ts with a plain-object host and fake actions (guards, skip rules, cache, association, failures, progress, stopping). |
@@ -927,11 +928,11 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `docs/`
 
-14 files · 79,875 lines · 2701.8 KiB
+14 files · 79,883 lines · 2702.5 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
-| `architecture-descriptions.json` | 338 | 51.5 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
+| `architecture-descriptions.json` | 338 | 51.6 KiB | Descriptions, legacy-cleanup markers, and line budgets that drive ARCHITECTURE.md. |
 | `interaction-map.json` | 64,913 | 1973.2 KiB | Generated machine-readable Svelte interaction inventory, handler traces, task click budgets and redundancy groups. |
 | `interaction-map.md` | 876 | 182.3 KiB | Generated human-readable UI click-flow map, task minimums and redundancy hotspots. |
 | `interaction-tasks.json` | 320 | 9.8 KiB | Reviewed task journey selectors used to compute shortest click paths and over-tap deltas. |
@@ -940,7 +941,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `interaction-waterfalls.json` | 1,579 | 42.4 KiB | Reviewed state/action/flow configuration for the reusable Svelte/Tauri interaction waterfall tool. |
 | `PLATFORM-SUPPORT.md` | 77 | 4.6 KiB | Platform support contract |
 | `PROJECT-STRUCTURE.md` | 60 | 3.2 KiB | Project structure |
-| `RELEASE.md` | 117 | 6.4 KiB | Release and update workflow |
+| `RELEASE.md` | 125 | 7.0 KiB | Release and update workflow |
 | `SUPPORT.md` | 41 | 1.8 KiB | Support and troubleshooting |
 | `THEMES.md` | 25 | 1.5 KiB | Gallery of the eight application themes with screenshots. |
 | `TOOLS.md` | 156 | 7.8 KiB | Installation and external tools |
@@ -987,7 +988,7 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 
 ### `tools/`
 
-15 files · 1,811 lines · 89.3 KiB
+15 files · 1,876 lines · 92.7 KiB
 
 | File | Lines | Size | Description |
 |---|---:|---:|---|
@@ -1000,9 +1001,9 @@ Budgets are advisory (see `budgets` in `docs/architecture-descriptions.json`). S
 | `interaction-waterfall-analysis.mjs` | 223 | 10.2 KiB | Resolves reviewed UI states and waterfall actions against the shared Svelte control inventory. |
 | `interaction-waterfall-report.mjs` | 133 | 9.3 KiB | Renders state control inventories and multiflow click waterfalls as Markdown. |
 | `interaction-waterfall.mjs` | 69 | 3.3 KiB | CLI entry point that generates or checks the state-oriented interaction waterfall map. |
-| `normalize-linux-appimage.sh` | 108 | 3.9 KiB | Post-processes the Linux AppImage for portability. |
+| `normalize-linux-appimage.sh` | 127 | 4.6 KiB | Gives the Linux AppImage its canonical desktop identity and signs the final file. |
 | `package-headless.sh` | 39 | 1.8 KiB | Builds the headless server (no webkit/GTK) and the GUI and assembles the install tree and tarball the server discovers by itself. |
 | `serve-setup-sandbox.sh` | 69 | 4.3 KiB | Real privileged setup through the headless server as a namespace root (bubblewrap) on private apt copies; verifies plan, apt-get run, events and that the host apt state is unchanged. |
 | `tasklist-check.mjs` | 113 | 4.4 KiB | Validates dated tasklists (newest wins), lists open items, flags missing Files/Open questions/Supersedes. |
 | `tauri-linux-release.sh` | 16 | 519 B | Builds the Linux release bundles. |
-| `verify-release-manifest.mjs` | 52 | 2.1 KiB | Verifies release manifest hashes and artifact names. |
+| `verify-release-manifest.mjs` | 98 | 4.7 KiB | Verifies release manifest entries, asset names and updater signatures. |

@@ -13,9 +13,16 @@ Linux x64 AppImage/deb, updater signatures, and `latest.json`. The release
 workflow verified the signed manifest against four platform entries and
 confirmed no MSI asset is present. The `v1.4.0` tag remains an unreleased,
 superseded candidate because its frontend responsive contract failed; the tag
-was preserved and no GitHub Release was created for it.
+was preserved and no GitHub Release was created for it. The `v1.6.0` tag is
+likewise preserved and unpublished: its Linux lane failed because Tauri CLI 2.13
+moved the AppImage tool that `tools/normalize-linux-appimage.sh` runs.
 
-Version 1.6.0 lays the window out as a desktop application, reworks all eight
+AppImages up to and including `v1.5.1` carry an updater signature made before
+the file was normalized, so it does not match and in-app updating **to** those
+versions is refused. From `v1.6.1` the script signs the final file and the
+release workflow validates every signature against its asset.
+
+Version 1.6.1 is the first published 1.6 release and adds the Linux packaging and signing fixes above. Version 1.6.0 lays the window out as a desktop application, reworks all eight
 themes, adds command search, library filters and space-saved totals, keeps the
 computer awake during jobs, and fixes stop-now, organizer rollback and orphaned
 encoders; see `CHANGELOG.md`. Version 1.5.1 is a maintenance release: dependency and toolchain updates (Node 26,
@@ -94,7 +101,8 @@ prepared.
 5. The workflow runs CI, performs a clean native source-install check, rebuilds
    and launches a Linux AppImage CLI on Ubuntu 24.04/glibc, then builds the four native release lanes, creates a draft
    GitHub Release, uploads the signed `latest.json`, and verifies that all
-   updater URLs map to uploaded assets and that no MSI asset exists.
+   updater URLs map to uploaded assets, that every signature matches the bytes
+   of its asset and the key in the app, and that no MSI asset exists.
 6. Inspect the draft assets and publish the draft manually. Publishing the
    release makes it visible to the in-app updater.
 
