@@ -165,7 +165,7 @@ impl Sampler {
         let pressure_cpu = read_psi("cpu");
         let disk = disk_path.and_then(disk_stats);
         let disk_free_percent = disk
-            .and_then(|(total, _, free)| (total > 0).then(|| free as f64 / total as f64 * 100.0));
+            .and_then(|(total, _, free)| (total > 0).then_some(free as f64 / total as f64 * 100.0));
 
         RuntimeResourceSnapshot {
             sampled_at_unix_ms: SystemTime::now()

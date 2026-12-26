@@ -75,7 +75,7 @@ pub(crate) fn tree_memory(rows: &[ProcessRow], root: u32, limit: usize) -> TreeM
     }
     TreeMemory {
         engine_rss_gib: engine.map(|bytes| bytes as f64 / GIB),
-        ffmpeg_rss_gib: ffmpeg_found.then(|| ffmpeg_bytes as f64 / GIB),
+        ffmpeg_rss_gib: ffmpeg_found.then_some(ffmpeg_bytes as f64 / GIB),
     }
 }
 
